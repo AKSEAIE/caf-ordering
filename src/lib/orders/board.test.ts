@@ -1,0 +1,58 @@
+import { describe, expect, it } from "vitest";
+import { alertSummary, elapsedMinutes, groupBoard, type BoardOrder } from "./board";
+import type { OrderStatus } from "./status";
+
+const order = (n: number, status: OrderStatus, createdAt: string): BoardOrder => ({
+  id: `o${n}`,
+  short_number: n,
+  source: "link",
+  status,
+  customer_name: null,
+  customer_phone: "0501234567",
+  building_flat: "Bldg 1",
+  lat: null,
+  lng: null,
+  total_aed: 10,
+  created_at: createdAt,
+  order_items: [],
+});
+
+describe("staff board", () => {
+  it("puts orders in their columns, oldest first", () => {
+    const cols = groupBoard([
+      order(3, "new", "2026-12-19T10:03:00Z"),
+      order(1, "new", "2026-12-19T10:01:00Z"),
+      order(2, "accepted", "2026-12-19T10:02:00Z"),
+      order(4, "out_for_delivery", "2026-12-19T09:00:00Z"),
+      order(5, "delivered", "2026-12-19T08:00:00Z"),
+    ]);
+    expect(cols.new.map((o) => o.short_number)).toEqual([1, 3]);
+    expect(cols.preparing.map((o) => o.short_number)).toEqual([2]);
+    expect(cols.out_for_delivery.map((o) => o.short_number)).toEqual([4]);
+  });
+
+  it("alerts on the newest unaccepted order and counts the rest", () => {
+    const summary = alertSummary([
+      order(1, "new", "2026-12-19T10:01:00Z"),
+      order(2, "new", "2026-12-19T10:05:00Z"),
+      order(3, "accepted", "2026-12-19T10:09:00Z"),
+    ]);
+    expect(summary?.newest.short_number).toBe(2);
+    expect(summary?.count).toBe(2);
+  });
+
+  it("does not alert for phone orders staff typed in themselves", () => {
+    const phone = { ...order(1, "new", "2026-12-19T10:01:00Z"), source: "phone" as const };
+    expect(alertSummary([phone])).toBeNull();
+  });
+
+  it("stops alerting once nothing is waiting", () => {
+    expect(alertSummary([order(1, "accepted", "2026-12-19T10:01:00Z")])).toBeNull();
+  });
+
+  it("shows whole minutes since the order came in", () => {
+    const now = Date.parse("2026-12-19T10:09:59Z");
+    expect(elapsedMinutes("2026-12-19T10:00:00Z", now)).toBe(9);
+    expect(elapsedMinutes("2026-12-19T10:10:30Z", now)).toBe(0); // clock skew
+  });
+});
