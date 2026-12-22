@@ -1,0 +1,88 @@
+{
+  "common": {
+    "language": "زبان",
+    "appName": "کیفے ٹیریا",
+    "listSeparator": "، ",
+    "notFound": "یہ صفحہ موجود نہیں ہے۔ لنک یا QR کوڈ چیک کریں۔"
+  },
+  "staff": {
+    "login": {
+      "title": "اسٹاف لاگ اِن",
+      "email": "ای میل",
+      "password": "پاس ورڈ",
+      "submit": "لاگ اِن کریں",
+      "submitting": "لاگ اِن ہو رہا ہے…",
+      "invalid": "ای میل یا پاس ورڈ غلط ہے۔"
+    },
+    "notLinked": "یہ اکاؤنٹ کسی کیفے ٹیریا سے منسلک نہیں ہے۔ ایڈمن سے شامل کرنے کو کہیں۔",
+    "signOut": "لاگ آؤٹ",
+    "board": {
+      "title": "{name} · کاؤنٹر",
+      "columns": {
+        "new": "نئے ({count})",
+        "preparing": "تیار ہو رہے ہیں ({count})",
+        "out_for_delivery": "ڈیلیوری پر ({count})"
+      },
+      "empty": "کوئی آرڈر نہیں",
+      "offline": "کنکشن ٹوٹ گیا۔ دوبارہ جوڑ رہے ہیں…",
+      "alert": "نیا آرڈر #{number} · {source}",
+      "alertMore": "{count, plural, one {+# اور} other {+# اور}}",
+      "alertHint": "قبول کرنے تک الارم بجتا رہے گا"
+    },
+    "source": {
+      "link": "لنک",
+      "phone": "فون"
+    },
+    "order": {
+      "number": "#{number}",
+      "justNow": "ابھی",
+      "minutes": "{count} منٹ",
+      "pin": "لوکیشن",
+      "total": "نقد · {total}",
+      "accept": "قبول کریں",
+      "reject": "انکار کریں",
+      "confirmReject": "انکار کے لیے دوبارہ دبائیں",
+      "outForDelivery": "ڈیلیوری پر بھیجیں",
+      "delivered": "ڈیلیور ہو گیا",
+      "updateFailed": "تبدیلی محفوظ نہیں ہوئی۔ دوبارہ کوشش کریں۔"
+    },
+    "phoneOrder": {
+      "open": "+ فون آرڈر",
+      "title": "نیا فون آرڈر",
+      "cancel": "منسوخ",
+      "callerPhone": "کال کرنے والے کا فون",
+      "looking": "تلاش ہو رہی ہے…",
+      "regular": "{count, plural, one {پرانا گاہک · # پچھلا آرڈر} other {پرانا گاہک · # پچھلے آرڈر}}",
+      "lastOrder": "پچھلا آرڈر: {items}",
+      "repeatLast": "پچھلا آرڈر دہرائیں",
+      "newCaller": "نیا گاہک: پتہ لکھیں",
+      "buildingFlat": "بلڈنگ / فلیٹ",
+      "name": "نام (اختیاری)",
+      "tapToAdd": "شامل کرنے کے لیے دبائیں",
+      "soldOut": "ختم",
+      "order": "آرڈر",
+      "empty": "شامل کرنے کے لیے آئٹم دبائیں",
+      "total": "نقد · {total}",
+      "save": "محفوظ کریں ← نئے آرڈر",
+      "saving": "محفوظ ہو رہا ہے…",
+      "addOne": "ایک {name} اور شامل کریں",
+      "removeOne": "ایک {name} کم کریں",
+      "errors": {
+        "invalid_phone": "فون نمبر چیک کریں۔",
+        "missing_address": "بلڈنگ اور فلیٹ لکھیں۔",
+        "invalid_items": "ایک آئٹم اب دستیاب نہیں۔ آرڈر چیک کریں۔",
+        "empty_cart": "کم از کم ایک آئٹم شامل کریں۔",
+        "generic": "محفوظ نہیں ہوا۔ دوبارہ کوشش کریں۔"
+      }
+    },
+    "shift": {
+      "title": "شفٹ شروع کریں",
+      "body": "آرڈر کا الارم چالو کرنے اور اسکرین جاگتی رکھنے کے لیے دبائیں۔",
+      "start": "شفٹ شروع کریں"
+    },
+    "meta": {
+      "counter": "کاؤنٹر",
+      "phoneOrder": "فون آرڈر"
+    }
+  }
+}

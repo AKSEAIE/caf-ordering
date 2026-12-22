@@ -1,0 +1,91 @@
+{
+  "common": {
+    "language": "اللغة",
+    "languageName": {
+      "en": "EN",
+      "ar": "عربي",
+      "ml": "മലയാളം",
+      "hi": "हिन्दी",
+      "ur": "اردو"
+    },
+    "appName": "كافتيريا",
+    "listSeparator": "، ",
+    "notFound": "هذه الصفحة غير موجودة. تحقّق من الرابط أو رمز QR."
+  },
+  "customer": {
+    "header": {
+      "open": "مفتوح · التوصيل خلال {min}–{max} دقيقة",
+      "closed": "مغلق الآن"
+    },
+    "menu": {
+      "search": "ابحث في القائمة",
+      "add": "أضف {name}",
+      "soldOut": "نفدت الكمية",
+      "noResults": "لا توجد أصناف مطابقة لبحثك",
+      "closedBanner": "الكافتيريا مغلقة الآن. يمكنك تصفح القائمة.",
+      "cartSummary": "{count, plural, zero {لا أصناف} one {صنف واحد} two {صنفان} few {# أصناف} many {# صنفًا} other {# صنف}} · {total}",
+      "viewCart": "عرض السلة",
+      "trackOrder": "تتبع طلبك الأخير"
+    },
+    "checkout": {
+      "title": "طلبك",
+      "total": "المجموع",
+      "increase": "أضف واحدًا من {name}",
+      "decrease": "احذف واحدًا من {name}",
+      "empty": "سلتك فارغة.",
+      "backToMenu": "العودة إلى القائمة",
+      "locationLabel": "موقع التوصيل",
+      "locationHint": "اضغط على الخريطة لتحديد موقعك",
+      "useMyLocation": "استخدم موقعي",
+      "locating": "جارٍ تحديد موقعك…",
+      "locationFailed": "تعذّر تحديد موقعك. اضغط على الخريطة بدلًا من ذلك.",
+      "buildingFlat": "المبنى / الشقة",
+      "buildingFlatPlaceholder": "مبنى 12، شقة 304",
+      "name": "اسمك",
+      "phone": "رقم الهاتف",
+      "phonePlaceholder": "05X XXX XXXX",
+      "cashOnDelivery": "الدفع نقدًا عند الاستلام",
+      "placeOrder": "أرسل الطلب · {total}",
+      "placing": "جارٍ إرسال طلبك…",
+      "errors": {
+        "invalid_items": "بعض الأصناف لم تعد متوفرة. يرجى مراجعة طلبك.",
+        "cafeteria_closed": "الكافتيريا مغلقة الآن.",
+        "cafeteria_not_found": "رابط الكافتيريا غير صالح.",
+        "invalid_phone": "يرجى إدخال رقم هاتف إماراتي صحيح.",
+        "invalid_name": "يرجى إدخال اسمك.",
+        "missing_address": "يرجى إدخال المبنى والشقة.",
+        "empty_cart": "سلتك فارغة.",
+        "generic": "حدث خطأ ما. يرجى المحاولة مرة أخرى."
+      }
+    },
+    "order": {
+      "title": {
+        "new": "تم إرسال الطلب",
+        "accepted": "تم قبول الطلب",
+        "out_for_delivery": "في الطريق",
+        "delivered": "تم التوصيل",
+        "rejected": "لم يتم قبول الطلب"
+      },
+      "subtitle": {
+        "new": "بانتظار قبول الكافتيريا…",
+        "accepted": "يتم تحضير طلبك",
+        "out_for_delivery": "غادر طلبك الكافتيريا",
+        "delivered": "بالهناء والشفاء!",
+        "rejected": "عذرًا، لم تتمكن الكافتيريا من قبول هذا الطلب. يرجى الاتصال بهم."
+      },
+      "steps": {
+        "sent": "تم الإرسال",
+        "accepted": "تم القبول",
+        "onTheWay": "في الطريق",
+        "delivered": "تم التوصيل"
+      },
+      "summary": "الطلب رقم {number} · نقدًا · {total}",
+      "call": "اتصل بالكافتيريا",
+      "orderAgain": "اطلب مرة أخرى"
+    },
+    "poster": {
+      "scan": "امسح للطلب",
+      "hint": "توصيل إلى شقتك · الدفع نقداً"
+    }
+  }
+}

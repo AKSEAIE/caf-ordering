@@ -1,0 +1,293 @@
+{
+  "common": {
+    "language": "Language",
+    "languageName": {
+      "en": "EN",
+      "ar": "عربي",
+      "ml": "മലയാളം",
+      "hi": "हिन्दी",
+      "ur": "اردو"
+    },
+    "appName": "Cafeteria",
+    "listSeparator": ", ",
+    "notFound": "This page doesn’t exist. Check the link or QR code."
+  },
+  "customer": {
+    "header": {
+      "open": "Open · delivery {min}–{max} min",
+      "closed": "Closed now"
+    },
+    "menu": {
+      "search": "Search the menu",
+      "add": "Add {name}",
+      "soldOut": "Sold out",
+      "noResults": "No items match your search",
+      "closedBanner": "The cafeteria is closed right now. You can still look at the menu.",
+      "cartSummary": "{count, plural, one {# item} other {# items}} · {total}",
+      "viewCart": "View cart",
+      "trackOrder": "Track your last order"
+    },
+    "checkout": {
+      "title": "Your order",
+      "total": "Total",
+      "increase": "Add one {name}",
+      "decrease": "Remove one {name}",
+      "empty": "Your cart is empty.",
+      "backToMenu": "Back to menu",
+      "locationLabel": "Delivery location",
+      "locationHint": "Tap the map to drop your pin",
+      "useMyLocation": "Use my location",
+      "locating": "Finding you…",
+      "locationFailed": "Couldn't get your location. Tap the map instead.",
+      "buildingFlat": "Building / flat",
+      "buildingFlatPlaceholder": "Bldg 12, Flat 304",
+      "name": "Your name",
+      "phone": "Phone",
+      "phonePlaceholder": "05X XXX XXXX",
+      "cashOnDelivery": "Cash on delivery",
+      "placeOrder": "Place order · {total}",
+      "placing": "Sending your order…",
+      "errors": {
+        "invalid_items": "Some items are no longer available. Please check your order.",
+        "cafeteria_closed": "The cafeteria is closed right now.",
+        "cafeteria_not_found": "This cafeteria link is not valid.",
+        "invalid_phone": "Please enter a valid UAE phone number.",
+        "invalid_name": "Please enter your name.",
+        "missing_address": "Please enter your building and flat.",
+        "empty_cart": "Your cart is empty.",
+        "generic": "Something went wrong. Please try again."
+      }
+    },
+    "order": {
+      "title": {
+        "new": "Order sent",
+        "accepted": "Order accepted",
+        "out_for_delivery": "On the way",
+        "delivered": "Delivered",
+        "rejected": "Order not accepted"
+      },
+      "subtitle": {
+        "new": "Waiting for the cafeteria to accept…",
+        "accepted": "Your food is being prepared",
+        "out_for_delivery": "Your order left the cafeteria",
+        "delivered": "Enjoy your meal!",
+        "rejected": "Sorry, the cafeteria couldn't take this order. Please call them."
+      },
+      "steps": {
+        "sent": "Sent",
+        "accepted": "Accepted",
+        "onTheWay": "On the way",
+        "delivered": "Delivered"
+      },
+      "summary": "Order #{number} · Cash · {total}",
+      "call": "Call the cafeteria",
+      "orderAgain": "Order again"
+    },
+    "poster": {
+      "scan": "Scan to order",
+      "hint": "Delivered to your flat · Pay cash"
+    }
+  },
+  "staff": {
+    "login": {
+      "title": "Staff sign in",
+      "email": "Email",
+      "password": "Password",
+      "submit": "Sign in",
+      "submitting": "Signing in…",
+      "invalid": "Wrong email or password."
+    },
+    "notLinked": "This account is not linked to a cafeteria. Ask the admin to add it.",
+    "signOut": "Sign out",
+    "board": {
+      "title": "{name} · Counter",
+      "columns": {
+        "new": "New ({count})",
+        "preparing": "Preparing ({count})",
+        "out_for_delivery": "Out for delivery ({count})"
+      },
+      "empty": "No orders",
+      "offline": "Connection lost. Reconnecting…",
+      "alert": "NEW ORDER #{number} from {source}",
+      "alertMore": "{count, plural, one {+# more} other {+# more}}",
+      "alertHint": "Alert repeats until accepted"
+    },
+    "source": {
+      "link": "Link",
+      "phone": "Phone"
+    },
+    "order": {
+      "number": "#{number}",
+      "justNow": "just now",
+      "minutes": "{count} min",
+      "pin": "location pin",
+      "total": "Cash · {total}",
+      "accept": "Accept",
+      "reject": "Reject",
+      "confirmReject": "Tap again to reject",
+      "outForDelivery": "Out for delivery",
+      "delivered": "Delivered",
+      "updateFailed": "Couldn't update. Try again."
+    },
+    "phoneOrder": {
+      "open": "+ Phone order",
+      "title": "New phone order",
+      "cancel": "Cancel",
+      "callerPhone": "Caller phone",
+      "looking": "Looking up…",
+      "regular": "{count, plural, one {Regular customer · # past order} other {Regular customer · # past orders}}",
+      "lastOrder": "Last order: {items}",
+      "repeatLast": "Same as last order",
+      "newCaller": "New caller: enter their address",
+      "buildingFlat": "Building / flat",
+      "name": "Name (optional)",
+      "tapToAdd": "tap to add",
+      "soldOut": "sold out",
+      "order": "Order",
+      "empty": "Tap items to add them",
+      "total": "Cash · {total}",
+      "save": "Save → New orders",
+      "saving": "Saving…",
+      "errors": {
+        "invalid_phone": "Check the phone number.",
+        "missing_address": "Enter the building and flat.",
+        "invalid_items": "An item is no longer available. Check the order.",
+        "empty_cart": "Add at least one item.",
+        "generic": "Couldn't save. Try again."
+      },
+      "addOne": "Add one {name}",
+      "removeOne": "Remove one {name}"
+    },
+    "shift": {
+      "title": "Start your shift",
+      "body": "Tap to turn on the order alert sound and keep the screen awake.",
+      "start": "Start shift"
+    },
+    "meta": {
+      "counter": "Counter",
+      "phoneOrder": "Phone order"
+    }
+  },
+  "admin": {
+    "title": "Cafeteria admin",
+    "signOut": "Sign out",
+    "saved": "Saved",
+    "save": "Save",
+    "saving": "Saving…",
+    "back": "← All cafeterias",
+    "list": {
+      "title": "Cafeterias",
+      "empty": "No cafeterias yet.",
+      "open": "Open",
+      "closed": "Closed",
+      "items": "{count, plural, one {# item} other {# items}}"
+    },
+    "cafeteria": {
+      "newTitle": "New cafeteria",
+      "create": "Create cafeteria",
+      "settings": "Settings",
+      "name": "Name",
+      "slug": "Link name",
+      "slugHint": "Lowercase letters, numbers and dashes. Left empty, it is made from the name. Changing it breaks printed QR codes.",
+      "phone": "Phone (shown to customers)",
+      "minutes": "Delivery time (minutes)",
+      "minMinutes": "From",
+      "maxMinutes": "To",
+      "staffLang": "Staff language for new devices",
+      "isOpen": "Taking orders",
+      "customerLink": "Customer menu",
+      "qr": "QR code"
+    },
+    "menu": {
+      "title": "Menu",
+      "empty": "No items yet. Add the first one below.",
+      "nameEn": "Name (English)",
+      "nameAr": "Name (Arabic)",
+      "name": "Name ({lang})",
+      "categoryEn": "Category (English)",
+      "categoryAr": "Category (Arabic)",
+      "price": "Price (AED)",
+      "sort": "Order",
+      "staffNames": "Staff language names",
+      "available": "Available",
+      "soldOut": "Sold out",
+      "markSoldOut": "Mark sold out",
+      "markAvailable": "Mark available",
+      "delete": "Delete",
+      "confirmDelete": "Delete {name}? Past orders keep their copy.",
+      "addTitle": "Add item",
+      "add": "Add item"
+    },
+    "staff": {
+      "title": "Staff logins",
+      "empty": "No staff logins yet. Staff can’t see orders until you add one.",
+      "email": "Email",
+      "password": "Password",
+      "passwordHint": "At least 8 characters. Tell the staff member in person.",
+      "add": "Add login",
+      "newPassword": "New password",
+      "setPassword": "Set password",
+      "remove": "Remove",
+      "confirmRemove": "Remove {email}? That login loses access to orders right away."
+    },
+    "qr": {
+      "title": "QR code",
+      "print": "Print",
+      "download": "Download SVG",
+      "localWarning": "This QR points to {url}, which phones can’t open. Set NEXT_PUBLIC_SITE_URL to the live address before printing."
+    },
+    "errors": {
+      "invalid_name": "Enter a name (up to 80 characters).",
+      "invalid_slug": "Link name: use lowercase English letters, numbers and dashes.",
+      "slug_taken": "That link name is already used by another cafeteria.",
+      "invalid_phone": "Phone: digits only, with an optional + in front.",
+      "invalid_minutes": "Delivery time: whole minutes, “To” no smaller than “From”.",
+      "invalid_lang": "Pick a staff language.",
+      "missing_name_en": "The English name is required.",
+      "missing_category_en": "The English category is required.",
+      "invalid_price": "Price: a number like 8 or 2.50.",
+      "invalid_email": "Enter a valid email.",
+      "weak_password": "Password must be at least 8 characters.",
+      "email_taken": "That email already has a login.",
+      "generic": "Couldn’t save. Try again."
+    },
+    "loginTitle": "Admin sign in",
+    "stats": {
+      "title": "Orders",
+      "shareNow": "Link share, last {days} days",
+      "sharePrevious": "{share} in the {days} days before",
+      "noOrders": "No orders in the last {days} days yet.",
+      "date": "Day",
+      "link": "Link",
+      "phone": "Phone",
+      "total": "Total",
+      "share": "Link share",
+      "rejected": "Rejected",
+      "today": "Today",
+      "allDays": "{days} days",
+      "footnote": "Link share = link orders ÷ (link + phone). Rejected orders are left out. Days run midnight to midnight, Dubai time.",
+      "verdict": {
+        "rethink": {
+          "label": "Under 5% · rethink",
+          "body": "Customers are still calling. Check the QR is visible and staff mention the link on calls."
+        },
+        "weak": {
+          "label": "5–15% · weak",
+          "body": "Some customers use the link. Keep pushing it and watch whether it climbs."
+        },
+        "early": {
+          "label": "Over 15% · too early to tell",
+          "body": "No orders in the week before to compare with. Check again next week to see if it is rising."
+        },
+        "watch": {
+          "label": "Over 15% · not rising",
+          "body": "A good share, but flat or falling against the week before. Wait for another week."
+        },
+        "build": {
+          "label": "Over 15% and rising · build",
+          "body": "Customers are switching to the link. This is the signal to keep building."
+        }
+      }
+    }
+  }
+}

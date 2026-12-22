@@ -1,0 +1,88 @@
+{
+  "common": {
+    "language": "भाषा",
+    "appName": "कैफ़ेटेरिया",
+    "listSeparator": ", ",
+    "notFound": "यह पेज मौजूद नहीं है। लिंक या QR कोड जाँचें।"
+  },
+  "staff": {
+    "login": {
+      "title": "स्टाफ़ लॉगिन",
+      "email": "ईमेल",
+      "password": "पासवर्ड",
+      "submit": "लॉगिन करें",
+      "submitting": "लॉगिन हो रहा है…",
+      "invalid": "ईमेल या पासवर्ड ग़लत है।"
+    },
+    "notLinked": "यह खाता किसी कैफ़ेटेरिया से नहीं जुड़ा है। एडमिन से जोड़ने को कहें।",
+    "signOut": "लॉग आउट",
+    "board": {
+      "title": "{name} · काउंटर",
+      "columns": {
+        "new": "नए ({count})",
+        "preparing": "बन रहे हैं ({count})",
+        "out_for_delivery": "डिलीवरी पर ({count})"
+      },
+      "empty": "कोई ऑर्डर नहीं",
+      "offline": "कनेक्शन टूट गया। फिर से जोड़ रहे हैं…",
+      "alert": "नया ऑर्डर #{number} · {source}",
+      "alertMore": "{count, plural, one {+# और} other {+# और}}",
+      "alertHint": "स्वीकार करने तक घंटी बजती रहेगी"
+    },
+    "source": {
+      "link": "लिंक",
+      "phone": "फ़ोन"
+    },
+    "order": {
+      "number": "#{number}",
+      "justNow": "अभी",
+      "minutes": "{count} मिनट",
+      "pin": "लोकेशन",
+      "total": "नकद · {total}",
+      "accept": "स्वीकार करें",
+      "reject": "मना करें",
+      "confirmReject": "मना करने के लिए फिर दबाएँ",
+      "outForDelivery": "डिलीवरी पर भेजें",
+      "delivered": "डिलीवर हो गया",
+      "updateFailed": "बदलाव सेव नहीं हुआ। फिर कोशिश करें।"
+    },
+    "phoneOrder": {
+      "open": "+ फ़ोन ऑर्डर",
+      "title": "नया फ़ोन ऑर्डर",
+      "cancel": "रद्द करें",
+      "callerPhone": "कॉल करने वाले का फ़ोन",
+      "looking": "ढूँढ रहे हैं…",
+      "regular": "{count, plural, one {पुराना ग्राहक · # पिछला ऑर्डर} other {पुराना ग्राहक · # पिछले ऑर्डर}}",
+      "lastOrder": "पिछला ऑर्डर: {items}",
+      "repeatLast": "पिछला ऑर्डर दोहराएँ",
+      "newCaller": "नया ग्राहक: पता लिखें",
+      "buildingFlat": "बिल्डिंग / फ़्लैट",
+      "name": "नाम (ज़रूरी नहीं)",
+      "tapToAdd": "जोड़ने के लिए दबाएँ",
+      "soldOut": "ख़त्म",
+      "order": "ऑर्डर",
+      "empty": "जोड़ने के लिए आइटम दबाएँ",
+      "total": "नकद · {total}",
+      "save": "सेव करें → नए ऑर्डर",
+      "saving": "सेव हो रहा है…",
+      "addOne": "एक {name} और जोड़ें",
+      "removeOne": "एक {name} कम करें",
+      "errors": {
+        "invalid_phone": "फ़ोन नंबर जाँचें।",
+        "missing_address": "बिल्डिंग और फ़्लैट लिखें।",
+        "invalid_items": "एक आइटम अब उपलब्ध नहीं है। ऑर्डर जाँचें।",
+        "empty_cart": "कम से कम एक आइटम जोड़ें।",
+        "generic": "सेव नहीं हुआ। फिर कोशिश करें।"
+      }
+    },
+    "shift": {
+      "title": "शिफ़्ट शुरू करें",
+      "body": "ऑर्डर की घंटी चालू करने और स्क्रीन जगाए रखने के लिए दबाएँ।",
+      "start": "शिफ़्ट शुरू करें"
+    },
+    "meta": {
+      "counter": "काउंटर",
+      "phoneOrder": "फ़ोन ऑर्डर"
+    }
+  }
+}
