@@ -1,0 +1,64 @@
+# Cafeteria Ordering
+
+A commission-free ordering system for small UAE cafeterias, which today take most of their orders by phone. Customers order from a link or QR code. Staff handle link orders and phone calls on one live counter board, in their own language.
+
+**Status:** pilot MVP. It runs locally and is not deployed yet.
+
+## What it does
+
+**Customers** (`/{cafeteria}`), in English and Arabic
+- Browse the menu, drop a map pin and pay cash on delivery. No account or app needed.
+- Follow the order live, from accepted to delivered.
+- Repeat orders are quick: the address and pin are remembered on the device.
+
+**Counter staff** (`/staff`), in English, Malayalam, Hindi and Urdu
+- Three-column board (New, Preparing, Out for delivery) that updates in real time.
+- An alarm and red banner that repeat until each link order is accepted.
+- Phone-order screen that recognises regular callers, fills in their address and can repeat their last order.
+
+**Admin** (`/admin`)
+- Create cafeterias, edit menus and prices, mark items sold out, manage staff logins.
+- Printable QR poster.
+- Daily link vs phone counts, with the link share that decides whether the pilot is working.
+
+## Stack
+
+Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Supabase (Postgres, Auth, Realtime), next-intl, Leaflet, Vitest and pgTAP.
+
+## Design decisions
+
+- **The database enforces the rules.** Row-level security keeps each cafeteria's orders separate, and a trigger rejects invalid status changes, such as skipping from new to delivered.
+- **Prices are never trusted from the browser.** Orders are placed through Postgres functions that check each item and work out the total.
+- **Customers need no login.** Each order has a long random token, used both to read it and to receive its live updates.
+- **Staff can only change an order's status.** Column-level grants block everything else. Menu and settings changes go through admin-only server actions.
+- **Right-to-left is built in.** Arabic and Urdu mirror the whole layout, and a test fails if any language is missing a string.
+
+## Run it locally
+
+You need Node.js and Docker.
+
+```bash
+npm install
+npx supabase start          # applies the migrations and sample data
+cp .env.example .env.local  # fill in the keys from `npx supabase status`
+npm run dev
+```
+
+Set `ADMIN_EMAIL=admin@caf.test` in `.env.local` to use the sample admin login.
+
+| Page | URL |
+| --- | --- |
+| Customer menu | http://localhost:3000/al-noor |
+| Counter board | http://localhost:3000/staff |
+| Admin | http://localhost:3000/admin |
+
+The sample logins are in `supabase/seed.sql`. They are for local use only: never run that file against a live database.
+
+## Tests
+
+```bash
+npm run lint
+npm run typecheck
+npm test         # unit tests
+npm run test:db  # database tests: access rules, status changes, counts
+```
