@@ -1,0 +1,13 @@
+<!-- Used for both new accounts and existing ones (see supabase/config.jsonc). -->
+<div style="font-family: Arial, sans-serif; font-size: 16px; color: #1d1b1a; max-width: 480px">
+  <h1 style="font-size: 22px">Your sign-in link</h1>
+  <p>Press the button to continue to your cafeteria. The link works once, for one hour.</p>
+  <p>
+    <a
+      href="{{ .SiteURL }}/staff/confirm?token_hash={{ .TokenHash }}"
+      style="display: inline-block; padding: 14px 24px; background: #1d1b1a; color: #ffffff; font-weight: bold; text-decoration: none; border-radius: 6px"
+      >Continue</a
+    >
+  </p>
+  <p>If you didn't ask for this, you can ignore this email.</p>
+</div>

@@ -3,7 +3,25 @@ export type Json = string | number | boolean | null | { [key: string]: Json | un
 
 export type Database = {
   
-  "public": {
+  "graphql_public": {
+          Tables: {
+            [_ in never]: never
+          }
+          Views: {
+            [_ in never]: never
+          }
+          Functions: {
+            "graphql":
+{ Args: { "extensions"?: Json,"operationName"?: string,"query"?: string,"variables"?: Json }; Returns: Json
+                           }
+          }
+          Enums: {
+            [_ in never]: never
+          }
+          CompositeTypes: {
+            [_ in never]: never
+          }
+        },"public": {
           Tables: {
             "cafeterias": {
                   Row: {
@@ -133,14 +151,14 @@ isOneToOne: false
                   ]
                 },"staff_users": {
                   Row: {
-                    "cafeteria_id": string,"created_at": string,"user_id": string
+                    "cafeteria_id": string,"created_at": string,"role": string,"user_id": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "cafeteria_id": string,"created_at"?: string,"user_id": string
+                    "cafeteria_id": string,"created_at"?: string,"role"?: string,"user_id": string
                   }
                   Update: {
-                    "cafeteria_id"?: string,"created_at"?: string,"user_id"?: string
+                    "cafeteria_id"?: string,"created_at"?: string,"role"?: string,"user_id"?: string
                   }
                   Relationships: [
                     {
@@ -159,6 +177,9 @@ isOneToOne: false
           Functions: {
             "close_day":
 { Args: { "p_date": string }; Returns: undefined
+                           },
+"create_own_cafeteria":
+{ Args: { "p_accepts_card": boolean,"p_name": string,"p_phone": string,"p_slug": string,"p_staff_lang": string }; Returns: string
                            },
 "create_phone_order":
 { Args: { "p_building_flat": string,"p_items": Json,"p_name"?: string,"p_payment"?: string,"p_phone": string }; Returns: Json
@@ -298,7 +319,11 @@ export type CompositeTypes<
   : never
 
 export const Constants = {
-  "public": {
+  "graphql_public": {
+          Enums: {
+            
+          }
+        },"public": {
           Enums: {
             "order_source": ["link", "phone"],"order_status": ["new", "accepted", "rejected", "out_for_delivery", "delivered", "cancelled"]
           }
