@@ -1,11 +1,12 @@
 import type { ComponentProps } from "react";
 
-// Button variants from the Figma "Components" frame.
 const VARIANTS = {
-  primary: "bg-blue-600 text-white hover:bg-blue-700 disabled:bg-blue-300",
-  secondary: "border border-neutral-300 bg-white text-neutral-900 hover:bg-neutral-50 disabled:text-neutral-400",
-  danger: "bg-red-600 text-white hover:bg-red-700 disabled:bg-red-300",
-  success: "bg-green-600 text-white hover:bg-green-700 disabled:bg-green-300",
+  primary: "bg-ink text-white hover:bg-ink-hover",
+  secondary: "border border-line-strong bg-white text-ink hover:bg-wash",
+  danger: "bg-sign text-white hover:bg-sign-hover",
+  success: "bg-go text-white hover:bg-go-hover",
+  // On the dark top bar.
+  bar: "border border-white/50 text-white hover:bg-ink-hover",
 } as const;
 
 const SIZES = {
@@ -20,7 +21,7 @@ export function buttonClasses(
   size: keyof typeof SIZES = "md",
   extra = "",
 ) {
-  return `inline-flex items-center justify-center gap-2 rounded-lg font-semibold transition-colors disabled:cursor-not-allowed ${VARIANTS[variant]} ${SIZES[size]} ${extra}`;
+  return `inline-flex items-center justify-center gap-2 rounded font-semibold disabled:cursor-not-allowed disabled:opacity-50 ${VARIANTS[variant]} ${SIZES[size]} ${extra}`;
 }
 
 type Props = ComponentProps<"button"> & {

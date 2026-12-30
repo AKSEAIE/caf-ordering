@@ -1,31 +1,29 @@
 import type { Metadata, Viewport } from "next";
-import {
-  Noto_Sans,
-  Noto_Sans_Arabic,
-  Noto_Sans_Devanagari,
-  Noto_Sans_Malayalam,
-} from "next/font/google";
+import { Anek_Devanagari, Anek_Latin, Anek_Malayalam, Noto_Sans_Arabic } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { dirFor } from "@/i18n/locale";
 import "./globals.css";
 
-// One family per script. The browser picks per glyph via unicode-range,
-// so script fonts only download when that script is on screen.
-const latin = Noto_Sans({ subsets: ["latin"], variable: "--font-latin" });
+// Anek covers three of the scripts in one design; it has no Arabic. The browser picks per glyph via unicode-range,
+// so script fonts only download when that script is on screen. No adjusted
+// fallbacks: those are Arial, which would claim the Arabic letters first.
+const latin = Anek_Latin({ subsets: ["latin"], variable: "--font-latin", adjustFontFallback: false });
 const arabic = Noto_Sans_Arabic({
   subsets: ["arabic"],
   variable: "--font-arabic",
   preload: false,
 });
-const devanagari = Noto_Sans_Devanagari({
+const devanagari = Anek_Devanagari({
   subsets: ["devanagari"],
   variable: "--font-devanagari",
+  adjustFontFallback: false,
   preload: false,
 });
-const malayalam = Noto_Sans_Malayalam({
+const malayalam = Anek_Malayalam({
   subsets: ["malayalam"],
   variable: "--font-malayalam",
+  adjustFontFallback: false,
   preload: false,
 });
 

@@ -1,12 +1,76 @@
 @import "tailwindcss";
 
-@theme inline {
-  --font-sans: var(--font-latin), var(--font-arabic), var(--font-devanagari),
-    var(--font-malayalam), system-ui, sans-serif;
+/* The whole palette and scale. Rules for using them: docs/DESIGN.md */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-ink: #1d1b1a;
+  --color-ink-hover: #3a3735;
+  --color-ink-soft: #5c5753;
+  --color-line: #d8d5d2;
+  --color-line-strong: #8a8480;
+  --color-wash: #f3f2f1;
+  --color-sign: #b0171f;
+  --color-sign-hover: #8c1118;
+  --color-sign-tint: #fbe8e7;
+  --color-awning: #f8c524;
+  --color-awning-tint: #fff2c4;
+  --color-go: #1b6b3a;
+  --color-go-hover: #14522c;
+
+  --text-*: initial;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.25rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg: 1.1875rem;
+  --text-lg--line-height: 1.625rem;
+  --text-xl: 1.5rem;
+  --text-xl--line-height: 1.875rem;
+  --text-2xl: 2.125rem;
+  --text-2xl--line-height: 2.375rem;
+  --text-3xl: 3rem;
+  --text-3xl--line-height: 3.25rem;
+
+  --radius-*: initial;
+  --radius: 0.375rem;
+  --shadow-*: initial;
 }
 
-body {
-  background: #ffffff;
-  color: #171717;
-  font-family: var(--font-sans);
+@theme inline {
+  --font-sans: var(--font-latin), var(--font-malayalam), var(--font-devanagari),
+    var(--font-arabic), system-ui, sans-serif;
+}
+
+/* Taller scripts need more room between lines. */
+:root:lang(ar),
+:root:lang(ur),
+:root:lang(hi),
+:root:lang(ml) {
+  --text-sm--line-height: 1.5rem;
+  --text-base--line-height: 1.75rem;
+  --text-lg--line-height: 2rem;
+  --text-xl--line-height: 2.25rem;
+  --text-2xl--line-height: 3rem;
+}
+
+@layer base {
+  body {
+    background: var(--color-white);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+  button:not(:disabled),
+  summary,
+  select {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  .bg-ink :focus-visible,
+  .bg-sign :focus-visible {
+    outline-color: var(--color-white);
+  }
 }
