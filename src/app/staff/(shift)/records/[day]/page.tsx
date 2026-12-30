@@ -97,7 +97,10 @@ export default async function DayPage({ params }: PageProps<"/staff/records/[day
                     </td>
                     <td className="py-3 pe-4">
                       {o.customer_name && <span className="block font-semibold">{o.customer_name}</span>}
-                      <span className="block">{o.building_flat}</span>
+                      <span className="block">
+                        <span className="text-ink-soft">{ts("order.buildingFlat")}:</span> {o.building_flat}
+                      </span>
+                      <span className="text-ink-soft">{ts("order.phoneNumber")}:</span>{" "}
                       <span dir="ltr" className="tabular-nums">
                         {o.customer_phone}
                       </span>

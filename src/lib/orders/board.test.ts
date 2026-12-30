@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { alertSummary, elapsedMinutes, groupBoard, type BoardOrder } from "./board";
+import { alertSummary, elapsedMinutes, groupBoard, mapsUrl, type BoardOrder } from "./board";
 import type { OrderStatus } from "./status";
 
 const order = (n: number, status: OrderStatus, createdAt: string): BoardOrder => ({
@@ -56,4 +56,12 @@ describe("staff board", () => {
     expect(elapsedMinutes("2026-12-19T10:00:00Z", now)).toBe(9);
     expect(elapsedMinutes("2026-12-19T10:10:30Z", now)).toBe(0); // clock skew
   });
+});
+
+it("links to the pin, or searches the typed address when there is none", () => {
+  const url = "https://www.google.com/maps/search/?api=1&query=";
+  expect(mapsUrl({ lat: 25.2, lng: 55.3, building_flat: "Bldg 1" })).toBe(`${url}25.2%2C55.3`);
+  expect(mapsUrl({ lat: null, lng: null, building_flat: "Bldg 1 & 2, Flat #3" })).toBe(
+    `${url}Bldg%201%20%26%202%2C%20Flat%20%233%2C%20UAE`,
+  );
 });

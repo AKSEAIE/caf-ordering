@@ -88,8 +88,7 @@
     "order": {
       "number": "#{number}",
       "justNow": "ابھی",
-      "minutes": "{count} منٹ",
-      "pin": "لوکیشن",
+      "minutes": "{count} منٹ پہلے",
       "accept": "قبول کریں",
       "reject": "انکار کریں",
       "confirmReject": "انکار کے لیے دوبارہ دبائیں",
@@ -98,7 +97,19 @@
       "updateFailed": "تبدیلی محفوظ نہیں ہوئی۔ دوبارہ کوشش کریں۔",
       "bringMachine": "کارڈ مشین ساتھ لے جائیں",
       "cancel": "آرڈر منسوخ کریں",
-      "confirmCancel": "منسوخ کرنے کے لیے دوبارہ دبائیں"
+      "confirmCancel": "منسوخ کرنے کے لیے دوبارہ دبائیں",
+      "items": "آئٹم",
+      "buildingFlat": "بلڈنگ / فلیٹ",
+      "customerName": "گاہک کا نام",
+      "phoneNumber": "فون نمبر",
+      "payment": "ادائیگی",
+      "total": "کل",
+      "openPin": "لوکیشن Google Maps میں کھولیں",
+      "searchAddress": "پتہ Google Maps میں تلاش کریں",
+      "from": {
+        "link": "لنک آرڈر",
+        "phone": "فون آرڈر"
+      }
     },
     "phoneOrder": {
       "open": "فون آرڈر",

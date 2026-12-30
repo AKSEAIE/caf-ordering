@@ -176,8 +176,7 @@
     "order": {
       "number": "#{number}",
       "justNow": "just now",
-      "minutes": "{count} min",
-      "pin": "location pin",
+      "minutes": "{count} min ago",
       "accept": "Accept",
       "reject": "Reject",
       "confirmReject": "Tap again to reject",
@@ -186,7 +185,19 @@
       "updateFailed": "Couldn't update. Try again.",
       "bringMachine": "Take the card machine",
       "cancel": "Cancel order",
-      "confirmCancel": "Tap again to cancel"
+      "confirmCancel": "Tap again to cancel",
+      "items": "Items",
+      "buildingFlat": "Building / flat",
+      "customerName": "Customer name",
+      "phoneNumber": "Phone number",
+      "payment": "Payment",
+      "total": "Total",
+      "openPin": "Open pin in Google Maps",
+      "searchAddress": "Search address in Google Maps",
+      "from": {
+        "link": "Link order",
+        "phone": "Phone order"
+      }
     },
     "phoneOrder": {
       "open": "Phone order",

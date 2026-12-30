@@ -1,8 +1,8 @@
 "use client";
 
 import { useLocale, useTranslations } from "next-intl";
-import { useState } from "react";
-import { Button } from "@/components/ui/button";
+import { useState, type ReactNode } from "react";
+import { Button, buttonClasses } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { Notice } from "@/components/ui/notice";
 import { Tag } from "@/components/ui/tag";
@@ -15,6 +15,16 @@ import type { OrderStatus } from "@/lib/orders/status";
 // whole and staff who go by the icon still see it first.
 const STACKED = "flex-col gap-1 py-2 text-center leading-tight";
 
+// "Phone number: 050 …", one per line.
+function Detail({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-x-4 py-2">
+      <dt className="text-ink-soft">{label}:</dt>
+      <dd className="font-semibold">{children}</dd>
+    </div>
+  );
+}
+
 export function OrderCard({
   order,
   now,
@@ -25,7 +35,6 @@ export function OrderCard({
   onStatus: (status: OrderStatus) => Promise<boolean>;
 }) {
   const t = useTranslations("staff.order");
-  const ts = useTranslations("staff.source");
   const tp = useTranslations("common.payment");
   const locale = useLocale();
   const [busy, setBusy] = useState(false);
@@ -44,6 +53,7 @@ export function OrderCard({
   }
 
   const alerting = needsAttention(order);
+  const hasPin = order.lat !== null && order.lng !== null;
 
   return (
     <article className={`overflow-hidden rounded border-2 bg-white ${alerting ? "border-sign" : "border-line-strong"}`}>
@@ -51,65 +61,57 @@ export function OrderCard({
         <span className="text-2xl font-bold tabular-nums">{t("number", { number: order.short_number })}</span>
         <span className="flex items-center gap-1.5 font-semibold">
           {order.source === "phone" && <Icon name="phone" />}
-          {ts(order.source)}
+          {t(`from.${order.source}`)}
         </span>
         <span className="ms-auto tabular-nums">
           {minutes === 0 ? t("justNow") : t("minutes", { count: minutes })}
         </span>
       </header>
 
-      <div className="flex flex-col gap-2 p-3">
-        <ul className="text-lg font-semibold">
-          {order.order_items.map((item, i) => (
-            <li key={i}>
-              <span className="tabular-nums">{item.qty}×</span> {localized(item.name, locale)}
-            </li>
-          ))}
-        </ul>
-
-        <div>
-          <p className="flex flex-wrap items-center gap-x-3">
-            {order.building_flat}
-            {order.lat !== null && order.lng !== null && (
-              <a
-                href={mapsUrl(order.lat, order.lng)}
-                target="_blank"
-                rel="noreferrer"
-                className="inline-flex min-h-11 items-center gap-1 underline"
-              >
-                <Icon name="pin" />
-                {t("pin")}
-              </a>
-            )}
-          </p>
-          <p className="flex flex-wrap items-center gap-x-3">
-            {order.customer_name}
-            <a href={`tel:${order.customer_phone}`} dir="ltr" className="inline-flex min-h-11 items-center underline">
+      <div className="flex flex-col gap-3 p-3">
+        <dl className="divide-y divide-line">
+          <div className="pb-2">
+            <dt className="text-ink-soft">{t("items")}:</dt>
+            {order.order_items.map((item, i) => (
+              <dd key={i} className="text-lg font-semibold">
+                <span className="tabular-nums">{item.qty}×</span> {localized(item.name, locale)}
+              </dd>
+            ))}
+          </div>
+          <Detail label={t("buildingFlat")}>{order.building_flat}</Detail>
+          {order.customer_name && <Detail label={t("customerName")}>{order.customer_name}</Detail>}
+          <Detail label={t("phoneNumber")}>
+            <a href={`tel:${order.customer_phone}`} dir="ltr" className="-my-2 inline-flex min-h-11 items-center underline">
               {order.customer_phone}
             </a>
-          </p>
-        </div>
-
-        <p className="flex items-center gap-2 border-t border-line pt-2 text-lg font-bold">
-          {order.payment === "card" ? (
-            <Tag tone="look">
-              <Icon name="card" />
-              {tp("card")}
-            </Tag>
-          ) : (
-            <>
-              <Icon name="cash" />
-              {tp("cash")}
-            </>
-          )}
-          <span className="ms-auto tabular-nums">{formatAed(order.total_aed, locale)}</span>
-        </p>
+          </Detail>
+          <Detail label={t("payment")}>
+            {order.payment === "card" ? (
+              <Tag tone="look">
+                <Icon name="card" />
+                {tp("card")}
+              </Tag>
+            ) : (
+              <span className="inline-flex items-center gap-2">
+                <Icon name="cash" />
+                {tp("cash")}
+              </span>
+            )}
+          </Detail>
+          <Detail label={t("total")}>
+            <span className="text-lg font-bold tabular-nums">{formatAed(order.total_aed, locale)}</span>
+          </Detail>
+        </dl>
+        <a href={mapsUrl(order)} target="_blank" rel="noreferrer" className={buttonClasses("secondary")}>
+          <Icon name="pin" />
+          {hasPin ? t("openPin") : t("searchAddress")}
+        </a>
         {order.payment === "card" && order.status === "accepted" && <Notice tone="look">{t("bringMachine")}</Notice>}
 
         {failed && <Notice tone="error">{t("updateFailed")}</Notice>}
 
         {isNew && (
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-[repeat(auto-fit,minmax(8rem,1fr))] gap-3">
             <Button variant="success" size="lg" className={STACKED} disabled={busy} onClick={() => move("accepted")}>
               <Icon name="check" className="size-7" />
               {t("accept")}

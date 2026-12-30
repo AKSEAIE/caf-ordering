@@ -56,6 +56,9 @@ export function alertSummary(orders: BoardOrder[]): { newest: BoardOrder; count:
   return { newest, count: waiting.length };
 }
 
-export function mapsUrl(lat: number, lng: number): string {
-  return `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
+// Google Maps link for the rider: the exact pin when there is one, otherwise a
+// search for the typed address.
+export function mapsUrl({ lat, lng, building_flat }: Pick<BoardOrder, "lat" | "lng" | "building_flat">): string {
+  const query = lat !== null && lng !== null ? `${lat},${lng}` : `${building_flat}, UAE`;
+  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }

@@ -88,8 +88,7 @@
     "order": {
       "number": "#{number}",
       "justNow": "अभी",
-      "minutes": "{count} मिनट",
-      "pin": "लोकेशन",
+      "minutes": "{count} मिनट पहले",
       "accept": "स्वीकार करें",
       "reject": "मना करें",
       "confirmReject": "मना करने के लिए फिर दबाएँ",
@@ -98,7 +97,19 @@
       "updateFailed": "बदलाव सेव नहीं हुआ। फिर कोशिश करें।",
       "bringMachine": "कार्ड मशीन साथ ले जाएँ",
       "cancel": "ऑर्डर रद्द करें",
-      "confirmCancel": "रद्द करने के लिए फिर दबाएँ"
+      "confirmCancel": "रद्द करने के लिए फिर दबाएँ",
+      "items": "आइटम",
+      "buildingFlat": "बिल्डिंग / फ़्लैट",
+      "customerName": "ग्राहक का नाम",
+      "phoneNumber": "फ़ोन नंबर",
+      "payment": "भुगतान",
+      "total": "कुल",
+      "openPin": "लोकेशन Google Maps में खोलें",
+      "searchAddress": "पता Google Maps में खोजें",
+      "from": {
+        "link": "लिंक ऑर्डर",
+        "phone": "फ़ोन ऑर्डर"
+      }
     },
     "phoneOrder": {
       "open": "फ़ोन ऑर्डर",

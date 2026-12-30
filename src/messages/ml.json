@@ -88,8 +88,7 @@
     "order": {
       "number": "#{number}",
       "justNow": "ഇപ്പോൾ",
-      "minutes": "{count} മിനിറ്റ്",
-      "pin": "ലൊക്കേഷൻ",
+      "minutes": "{count} മിനിറ്റ് മുമ്പ്",
       "accept": "സ്വീകരിക്കുക",
       "reject": "നിരസിക്കുക",
       "confirmReject": "നിരസിക്കാൻ വീണ്ടും അമർത്തുക",
@@ -98,7 +97,19 @@
       "updateFailed": "മാറ്റം സേവ് ആയില്ല. വീണ്ടും ശ്രമിക്കുക.",
       "bringMachine": "കാർഡ് മെഷീൻ കൊണ്ടുപോകുക",
       "cancel": "ഓർഡർ റദ്ദാക്കുക",
-      "confirmCancel": "റദ്ദാക്കാൻ വീണ്ടും അമർത്തുക"
+      "confirmCancel": "റദ്ദാക്കാൻ വീണ്ടും അമർത്തുക",
+      "items": "ഐറ്റങ്ങൾ",
+      "buildingFlat": "ബിൽഡിംഗ് / ഫ്ലാറ്റ്",
+      "customerName": "കസ്റ്റമറുടെ പേര്",
+      "phoneNumber": "ഫോൺ നമ്പർ",
+      "payment": "പേയ്‌മെന്റ്",
+      "total": "ആകെ",
+      "openPin": "ലൊക്കേഷൻ Google Maps-ൽ തുറക്കുക",
+      "searchAddress": "വിലാസം Google Maps-ൽ തിരയുക",
+      "from": {
+        "link": "ലിങ്ക് ഓർഡർ",
+        "phone": "ഫോൺ ഓർഡർ"
+      }
     },
     "phoneOrder": {
       "open": "ഫോൺ ഓർഡർ",
