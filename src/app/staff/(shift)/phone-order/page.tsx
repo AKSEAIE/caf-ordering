@@ -14,5 +14,5 @@ export default async function PhoneOrderPage() {
   if (!cafeteria) redirect("/staff");
   const menu = await getMenu(cafeteria.id);
 
-  return <PhoneOrderForm menu={menu} />;
+  return <PhoneOrderForm menu={menu} acceptsCard={cafeteria.accepts_card} />;
 }

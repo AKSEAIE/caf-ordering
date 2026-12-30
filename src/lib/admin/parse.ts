@@ -45,6 +45,7 @@ export type CafeteriaInput = {
   delivery_minutes_max: number;
   default_staff_lang: string;
   is_open: boolean;
+  accepts_card: boolean;
 };
 
 export function parseCafeteria(form: FormData): Parsed<CafeteriaInput> {
@@ -76,6 +77,7 @@ export function parseCafeteria(form: FormData): Parsed<CafeteriaInput> {
       delivery_minutes_max: max,
       default_staff_lang: lang,
       is_open: form.get("is_open") === "on",
+      accepts_card: form.get("accepts_card") === "on",
     },
   };
 }

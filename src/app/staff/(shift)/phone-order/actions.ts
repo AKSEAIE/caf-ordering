@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import type { PaymentMethod } from "@/lib/orders/payment";
 import { createClient } from "@/lib/supabase/server";
 
 export type PhoneOrderInput = {
@@ -8,9 +9,10 @@ export type PhoneOrderInput = {
   phone: string;
   buildingFlat: string;
   name: string;
+  payment: PaymentMethod;
 };
 
-const KNOWN_ERRORS = ["invalid_phone", "missing_address", "invalid_items", "empty_cart"] as const;
+const KNOWN_ERRORS = ["invalid_phone", "missing_address", "invalid_items", "empty_cart", "card_unavailable"] as const;
 export type PhoneOrderError = (typeof KNOWN_ERRORS)[number] | "generic";
 
 // Saves the order (it lands in the board's New column) and returns to the board.
@@ -21,6 +23,7 @@ export async function createPhoneOrder(input: PhoneOrderInput): Promise<{ error:
     p_phone: input.phone,
     p_building_flat: input.buildingFlat,
     p_name: input.name.trim() || undefined,
+    p_payment: input.payment,
   });
 
   if (error) {

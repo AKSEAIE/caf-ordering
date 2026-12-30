@@ -5,10 +5,12 @@ import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useRef, useState } from "react";
 import { createPhoneOrder, type PhoneOrderError } from "@/app/staff/(shift)/phone-order/actions";
 import { QtyStepper } from "@/components/customer/qty-stepper";
+import { PaymentChoice } from "@/components/payment-choice";
 import { Button, buttonClasses } from "@/components/ui/button";
 import { addOne, cartTotal, pruneCart, removeOne, toOrderItems, type Cart } from "@/lib/cart";
 import { formatAed } from "@/lib/format";
 import { localized, type LocalizedText, type MenuItem } from "@/lib/menu";
+import type { PaymentMethod } from "@/lib/orders/payment";
 import { isCompleteForLookup } from "@/lib/phone";
 import { createClient } from "@/lib/supabase/client";
 
@@ -24,7 +26,7 @@ type Lookup = { state: "idle" | "looking" | "new" } | { state: "found"; regular:
 
 // Frame 2:511. Fast path for a returning caller: type the number, tap
 // "Same as last order", tap Save.
-export function PhoneOrderForm({ menu }: { menu: MenuItem[] }) {
+export function PhoneOrderForm({ menu, acceptsCard }: { menu: MenuItem[]; acceptsCard: boolean }) {
   const t = useTranslations("staff.phoneOrder");
   const tc = useTranslations("common");
   const locale = useLocale();
@@ -32,6 +34,7 @@ export function PhoneOrderForm({ menu }: { menu: MenuItem[] }) {
   const [phone, setPhone] = useState("");
   const [buildingFlat, setBuildingFlat] = useState("");
   const [name, setName] = useState("");
+  const [payment, setPayment] = useState<PaymentMethod>("cash");
   const [cart, setCart] = useState<Cart>({});
   const [lookup, setLookup] = useState<Lookup>({ state: "idle" });
   const [saving, setSaving] = useState(false);
@@ -74,7 +77,7 @@ export function PhoneOrderForm({ menu }: { menu: MenuItem[] }) {
     setSaving(true);
     setError(null);
     // Redirects to the board on success.
-    const result = await createPhoneOrder({ items: toOrderItems(cart), phone, buildingFlat, name });
+    const result = await createPhoneOrder({ items: toOrderItems(cart), phone, buildingFlat, name, payment });
     if (!result) return; // redirected
     setSaving(false);
     setError(result.error);
@@ -192,6 +195,12 @@ export function PhoneOrderForm({ menu }: { menu: MenuItem[] }) {
               );
             })}
           </ul>
+          <PaymentChoice
+            label={t("payment")}
+            value={payment}
+            onChange={setPayment}
+            acceptsCard={acceptsCard}
+          />
           <p className="font-bold">{t("total", { total: formatAed(total, locale) })}</p>
 
           {error && (

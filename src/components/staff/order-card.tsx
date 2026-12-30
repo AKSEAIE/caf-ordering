@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { formatAed } from "@/lib/format";
 import { localized } from "@/lib/menu";
 import { elapsedMinutes, mapsUrl, needsAttention, type BoardOrder } from "@/lib/orders/board";
+import { PAYMENT_ICON } from "@/lib/orders/payment";
 import type { OrderStatus } from "@/lib/orders/status";
 
 // Big icon over the label, so long labels (Hindi, Malayalam) wrap as a
@@ -23,6 +24,7 @@ export function OrderCard({
 }) {
   const t = useTranslations("staff.order");
   const ts = useTranslations("staff.source");
+  const tp = useTranslations("common.payment");
   const locale = useLocale();
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -83,7 +85,17 @@ export function OrderCard({
         </a>
         {order.customer_name ? ` · ${order.customer_name}` : ""}
       </p>
-      <p className="font-semibold">{t("total", { total: formatAed(order.total_aed, locale) })}</p>
+      <p
+        className={`font-semibold ${
+          order.payment === "card" ? "self-start rounded-md bg-violet-100 px-2 py-0.5 text-violet-900" : ""
+        }`}
+      >
+        <span aria-hidden>{PAYMENT_ICON[order.payment]}</span>{" "}
+        {t("total", { payment: tp(order.payment), total: formatAed(order.total_aed, locale) })}
+      </p>
+      {order.payment === "card" && order.status === "accepted" && (
+        <p className="text-sm font-semibold text-violet-900">{t("bringMachine")}</p>
+      )}
 
       {failed && <p role="alert" className="text-sm text-red-700">{t("updateFailed")}</p>}
 

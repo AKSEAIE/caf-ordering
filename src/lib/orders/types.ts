@@ -1,4 +1,5 @@
 import type { LocalizedText } from "@/lib/menu";
+import type { PaymentMethod } from "./payment";
 import type { OrderStatus } from "./status";
 
 // Shape returned by the get_order_by_token RPC.
@@ -6,7 +7,7 @@ export type CustomerOrder = {
   short_number: number;
   status: OrderStatus;
   total_aed: number;
-  payment: "cash";
+  payment: PaymentMethod;
   building_flat: string;
   created_at: string;
   accepted_at: string | null;

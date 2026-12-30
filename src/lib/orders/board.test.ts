@@ -13,6 +13,7 @@ const order = (n: number, status: OrderStatus, createdAt: string): BoardOrder =>
   lat: null,
   lng: null,
   total_aed: 10,
+  payment: "cash",
   created_at: createdAt,
   order_items: [],
 });

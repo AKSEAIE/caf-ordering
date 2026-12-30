@@ -1,5 +1,6 @@
 "use server";
 
+import type { PaymentMethod } from "@/lib/orders/payment";
 import { createClient } from "@/lib/supabase/server";
 
 export type PlaceOrderInput = {
@@ -10,6 +11,7 @@ export type PlaceOrderInput = {
   buildingFlat: string;
   lat: number | null;
   lng: number | null;
+  payment: PaymentMethod;
 };
 
 // Error codes raised by the place_order RPC; anything else is "generic".
@@ -21,6 +23,7 @@ const KNOWN_ERRORS = [
   "invalid_name",
   "missing_address",
   "empty_cart",
+  "card_unavailable",
 ] as const;
 export type PlaceOrderError = (typeof KNOWN_ERRORS)[number] | "generic";
 
@@ -36,6 +39,7 @@ export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResu
     p_building_flat: input.buildingFlat,
     p_lat: input.lat ?? undefined,
     p_lng: input.lng ?? undefined,
+    p_payment: input.payment,
   });
 
   if (error) {

@@ -5,11 +5,13 @@ import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import { placeOrder, type PlaceOrderError } from "@/app/[slug]/checkout/actions";
+import { PaymentChoice } from "@/components/payment-choice";
 import { Button, buttonClasses } from "@/components/ui/button";
 import { cartTotal, pruneCart, toOrderItems } from "@/lib/cart";
 import { formatAed } from "@/lib/format";
 import { storageKeys, writeStored } from "@/lib/local-store";
 import { localized, type MenuItem } from "@/lib/menu";
+import { resolvePayment, type PaymentMethod } from "@/lib/orders/payment";
 import MapPicker, { type LatLng } from "./map-picker";
 import { QtyStepper } from "./qty-stepper";
 import { useCart } from "./use-cart";
@@ -20,6 +22,7 @@ type SavedDetails = {
   phone: string;
   buildingFlat: string;
   pin: LatLng | null;
+  payment?: PaymentMethod;
 };
 
 function loadDetails(slug: string): SavedDetails {
@@ -34,7 +37,15 @@ function loadDetails(slug: string): SavedDetails {
 
 type LocateState = "idle" | "locating" | "failed";
 
-export function CheckoutForm({ slug, menu }: { slug: string; menu: MenuItem[] }) {
+export function CheckoutForm({
+  slug,
+  menu,
+  acceptsCard,
+}: {
+  slug: string;
+  menu: MenuItem[];
+  acceptsCard: boolean;
+}) {
   const t = useTranslations("customer.checkout");
   const locale = useLocale();
   const router = useRouter();
@@ -55,6 +66,7 @@ export function CheckoutForm({ slug, menu }: { slug: string; menu: MenuItem[] })
   const prices = useMemo(() => new Map(menu.map((m) => [m.id, m.price_aed])), [menu]);
   const lines = pruneCart(cart, available);
   const total = cartTotal(lines, prices);
+  const payment = resolvePayment(details.payment, acceptsCard);
   const isEmpty = Object.keys(lines).length === 0;
 
   const update = (patch: Partial<SavedDetails>) => setDetails((d) => ({ ...d, ...patch }));
@@ -86,13 +98,14 @@ export function CheckoutForm({ slug, menu }: { slug: string; menu: MenuItem[] })
       buildingFlat: details.buildingFlat,
       lat: details.pin?.lat ?? null,
       lng: details.pin?.lng ?? null,
+      payment,
     });
 
     if (!result.ok) {
       setPending(false);
       setError(result.error);
-      // Availability may have changed since the page loaded.
-      if (result.error === "invalid_items") router.refresh();
+      // The menu or card setting may have changed since the page loaded.
+      if (result.error === "invalid_items" || result.error === "card_unavailable") router.refresh();
       return;
     }
     writeStored(storageKeys.details(slug), details);
@@ -198,10 +211,15 @@ export function CheckoutForm({ slug, menu }: { slug: string; menu: MenuItem[] })
         />
       </label>
 
-      <p className="flex items-center gap-2 rounded-lg bg-neutral-100 px-3 py-2.5">
-        <span className="size-2.5 rounded-full bg-neutral-900" aria-hidden />
-        {t("cashOnDelivery")}
-      </p>
+      <div className="flex flex-col gap-1">
+        <PaymentChoice
+          label={t("payment")}
+          value={payment}
+          onChange={(method) => update({ payment: method })}
+          acceptsCard={acceptsCard}
+        />
+        {payment === "card" && <p className="text-sm text-neutral-600">{t("cardHint")}</p>}
+      </div>
 
       {error && (
         <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">

@@ -4,7 +4,7 @@ import { createClient } from "@/lib/supabase/server";
 
 export type StaffContext = {
   userId: string;
-  cafeteria: { id: string; slug: string; name: string; default_staff_lang: string } | null;
+  cafeteria: { id: string; slug: string; name: string; default_staff_lang: string; accepts_card: boolean } | null;
 };
 
 // The signed-in staff member and their cafeteria (null if the login isn't
@@ -17,7 +17,7 @@ export async function getStaffContext(): Promise<StaffContext> {
 
   const { data, error } = await supabase
     .from("staff_users")
-    .select("cafeterias(id, slug, name, default_staff_lang)")
+    .select("cafeterias(id, slug, name, default_staff_lang, accepts_card)")
     .eq("user_id", userId)
     .maybeSingle();
   if (error) throw error;

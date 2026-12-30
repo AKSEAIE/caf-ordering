@@ -1,4 +1,5 @@
 import type { LocalizedText } from "@/lib/menu";
+import type { PaymentMethod } from "./payment";
 import { boardColumn, type BoardColumn, type OrderStatus } from "./status";
 
 export type BoardOrder = {
@@ -12,12 +13,13 @@ export type BoardOrder = {
   lat: number | null;
   lng: number | null;
   total_aed: number;
+  payment: PaymentMethod;
   created_at: string;
   order_items: { name: LocalizedText; qty: number }[];
 };
 
 export const BOARD_SELECT =
-  "id, short_number, source, status, customer_name, customer_phone, building_flat, lat, lng, total_aed, created_at, order_items(name, qty)";
+  "id, short_number, source, status, customer_name, customer_phone, building_flat, lat, lng, total_aed, payment, created_at, order_items(name, qty)";
 
 export const ACTIVE_STATUSES = ["new", "accepted", "out_for_delivery"] as const;
 

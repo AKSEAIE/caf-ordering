@@ -12,6 +12,7 @@ export type Cafeteria = {
   delivery_minutes_min: number;
   delivery_minutes_max: number;
   is_open: boolean;
+  accepts_card: boolean;
 };
 
 // cache(): the layout and the page share one query per request.
@@ -19,7 +20,7 @@ export const getCafeteria = cache(async (slug: string): Promise<Cafeteria | null
   const supabase = await createClient();
   const { data, error } = await supabase
     .from("cafeterias")
-    .select("id, slug, name, logo_url, phone, delivery_minutes_min, delivery_minutes_max, is_open")
+    .select("id, slug, name, logo_url, phone, delivery_minutes_min, delivery_minutes_max, is_open, accepts_card")
     .eq("slug", slug)
     .maybeSingle();
   if (error) throw error;

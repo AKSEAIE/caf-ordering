@@ -10,7 +10,11 @@
     },
     "appName": "Cafeteria",
     "listSeparator": ", ",
-    "notFound": "This page doesn’t exist. Check the link or QR code."
+    "notFound": "This page doesn’t exist. Check the link or QR code.",
+    "payment": {
+      "cash": "Cash",
+      "card": "Card machine"
+    }
   },
   "customer": {
     "header": {
@@ -44,7 +48,6 @@
       "name": "Your name",
       "phone": "Phone",
       "phonePlaceholder": "05X XXX XXXX",
-      "cashOnDelivery": "Cash on delivery",
       "placeOrder": "Place order · {total}",
       "placing": "Sending your order…",
       "errors": {
@@ -55,8 +58,11 @@
         "invalid_name": "Please enter your name.",
         "missing_address": "Please enter your building and flat.",
         "empty_cart": "Your cart is empty.",
-        "generic": "Something went wrong. Please try again."
-      }
+        "generic": "Something went wrong. Please try again.",
+        "card_unavailable": "This cafeteria has no card machine. Please choose cash."
+      },
+      "payment": "Pay the rider with",
+      "cardHint": "The rider will bring the card machine."
     },
     "order": {
       "title": {
@@ -79,13 +85,13 @@
         "onTheWay": "On the way",
         "delivered": "Delivered"
       },
-      "summary": "Order #{number} · Cash · {total}",
+      "summary": "Order #{number} · {payment} · {total}",
       "call": "Call the cafeteria",
       "orderAgain": "Order again"
     },
     "poster": {
       "scan": "Scan to order",
-      "hint": "Delivered to your flat · Pay cash"
+      "hint": "Delivered to your flat · Pay at the door"
     }
   },
   "staff": {
@@ -121,13 +127,14 @@
       "justNow": "just now",
       "minutes": "{count} min",
       "pin": "location pin",
-      "total": "Cash · {total}",
+      "total": "{payment} · {total}",
       "accept": "Accept",
       "reject": "Reject",
       "confirmReject": "Tap again to reject",
       "outForDelivery": "Out for delivery",
       "delivered": "Delivered",
-      "updateFailed": "Couldn't update. Try again."
+      "updateFailed": "Couldn't update. Try again.",
+      "bringMachine": "Take the card machine"
     },
     "phoneOrder": {
       "open": "+ Phone order",
@@ -145,7 +152,7 @@
       "soldOut": "sold out",
       "order": "Order",
       "empty": "Tap items to add them",
-      "total": "Cash · {total}",
+      "total": "Total · {total}",
       "save": "Save → New orders",
       "saving": "Saving…",
       "errors": {
@@ -153,10 +160,12 @@
         "missing_address": "Enter the building and flat.",
         "invalid_items": "An item is no longer available. Check the order.",
         "empty_cart": "Add at least one item.",
-        "generic": "Couldn't save. Try again."
+        "generic": "Couldn't save. Try again.",
+        "card_unavailable": "There is no card machine here. Choose cash."
       },
       "addOne": "Add one {name}",
-      "removeOne": "Remove one {name}"
+      "removeOne": "Remove one {name}",
+      "payment": "Payment"
     },
     "shift": {
       "title": "Start your shift",
@@ -196,7 +205,8 @@
       "staffLang": "Staff language for new devices",
       "isOpen": "Taking orders",
       "customerLink": "Customer menu",
-      "qr": "QR code"
+      "qr": "QR code",
+      "acceptsCard": "Has a card machine"
     },
     "menu": {
       "title": "Menu",

@@ -54,6 +54,7 @@ describe("parseCafeteria", () => {
         delivery_minutes_max: 30,
         default_staff_lang: "ml",
         is_open: true,
+        accepts_card: false,
       },
     });
   });

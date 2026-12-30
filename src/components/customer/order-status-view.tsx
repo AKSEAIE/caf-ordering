@@ -69,7 +69,11 @@ export function OrderStatusView({ token, initial }: { token: string; initial: Cu
 
       <div className="rounded-xl bg-neutral-100 p-4 text-sm">
         <p className="font-semibold">
-          {t("summary", { number: order.short_number, total: formatAed(order.total_aed, locale) })}
+          {t("summary", {
+            number: order.short_number,
+            payment: tc(`payment.${order.payment}`),
+            total: formatAed(order.total_aed, locale),
+          })}
         </p>
         <p className="text-neutral-600">
           {order.items.map((i) => `${i.qty}× ${localized(i.name, locale)}`).join(tc("listSeparator"))}

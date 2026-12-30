@@ -23,6 +23,7 @@ type CafeteriaDefaults = {
   delivery_minutes_max: number;
   default_staff_lang: string;
   is_open: boolean;
+  accepts_card: boolean;
 };
 
 export async function CafeteriaFields({ value }: { value?: CafeteriaDefaults }) {
@@ -84,6 +85,10 @@ export async function CafeteriaFields({ value }: { value?: CafeteriaDefaults }) 
       <label className="flex items-center gap-2 self-end pb-1.5 text-sm font-medium">
         <input name="is_open" type="checkbox" defaultChecked={value?.is_open ?? true} className="size-5" />
         {t("isOpen")}
+      </label>
+      <label className="flex items-center gap-2 self-end pb-1.5 text-sm font-medium">
+        <input name="accepts_card" type="checkbox" defaultChecked={value?.accepts_card ?? true} className="size-5" />
+        {t("acceptsCard")}
       </label>
     </div>
   );
