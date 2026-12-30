@@ -66,11 +66,9 @@ Sign-up emails are caught locally at http://localhost:54324.
 
 The sample logins are in `supabase/seed.sql`. They are for local use only: never run that file against a live database.
 
-## Before going live
+## Deploy
 
-- Keep **Confirm email** on in Supabase Auth. The admin is recognised by email address, so without it anyone could register that address.
-- Connect an email service (SMTP) in Supabase, and paste `supabase/templates/sign-in-link.html` into both the "Confirm signup" and "Magic link" templates.
-- Set the Supabase site URL and `NEXT_PUBLIC_SITE_URL` to the live address.
+[docs/DEPLOY.md](docs/DEPLOY.md) goes through putting it online with Supabase, Vercel and an email service, step by step.
 
 ## Tests
 

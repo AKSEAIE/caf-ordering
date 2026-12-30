@@ -44,3 +44,6 @@ next-env.d.ts
 # supabase cli (holds generated local keys)
 /supabase/.temp/
 /supabase/.branches/
+
+# database backups (customers' names and phone numbers)
+/backups/
