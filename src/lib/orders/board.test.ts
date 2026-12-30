@@ -10,6 +10,7 @@ const order = (n: number, status: OrderStatus, createdAt: string): BoardOrder =>
   customer_name: null,
   customer_phone: "0501234567",
   building_flat: "Bldg 1",
+  area: null,
   lat: null,
   lng: null,
   total_aed: 10,
@@ -60,8 +61,11 @@ describe("staff board", () => {
 
 it("links to the pin, or searches the typed address when there is none", () => {
   const url = "https://www.google.com/maps/search/?api=1&query=";
-  expect(mapsUrl({ lat: 25.2, lng: 55.3, building_flat: "Bldg 1" })).toBe(`${url}25.2%2C55.3`);
-  expect(mapsUrl({ lat: null, lng: null, building_flat: "Bldg 1 & 2, Flat #3" })).toBe(
+  expect(mapsUrl({ lat: 25.2, lng: 55.3, building_flat: "Bldg 1", area: "Al Nahda 2" })).toBe(`${url}25.2%2C55.3`);
+  expect(mapsUrl({ lat: null, lng: null, building_flat: "Bldg 1 & 2, Flat #3", area: null })).toBe(
     `${url}Bldg%201%20%26%202%2C%20Flat%20%233%2C%20UAE`,
+  );
+  expect(mapsUrl({ lat: null, lng: null, building_flat: "Bldg 7", area: "Al Nahda 2, Dubai" })).toBe(
+    `${url}Bldg%207%2C%20Al%20Nahda%202%2C%20Dubai%2C%20UAE`,
   );
 });

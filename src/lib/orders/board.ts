@@ -1,3 +1,4 @@
+import { fullAddress } from "./address";
 import type { LocalizedText } from "@/lib/menu";
 import type { PaymentMethod } from "./payment";
 import { boardColumn, type BoardColumn, type OrderStatus } from "./status";
@@ -10,6 +11,7 @@ export type BoardOrder = {
   customer_name: string | null;
   customer_phone: string;
   building_flat: string;
+  area: string | null;
   lat: number | null;
   lng: number | null;
   total_aed: number;
@@ -19,7 +21,7 @@ export type BoardOrder = {
 };
 
 export const BOARD_SELECT =
-  "id, short_number, source, status, customer_name, customer_phone, building_flat, lat, lng, total_aed, payment, created_at, order_items(name, qty)";
+  "id, short_number, source, status, customer_name, customer_phone, building_flat, area, lat, lng, total_aed, payment, created_at, order_items(name, qty)";
 
 export const ACTIVE_STATUSES = ["new", "accepted", "out_for_delivery"] as const;
 
@@ -58,7 +60,8 @@ export function alertSummary(orders: BoardOrder[]): { newest: BoardOrder; count:
 
 // Google Maps link for the rider: the exact pin when there is one, otherwise a
 // search for the typed address.
-export function mapsUrl({ lat, lng, building_flat }: Pick<BoardOrder, "lat" | "lng" | "building_flat">): string {
-  const query = lat !== null && lng !== null ? `${lat},${lng}` : `${building_flat}, UAE`;
+export function mapsUrl(order: Pick<BoardOrder, "lat" | "lng" | "building_flat" | "area">): string {
+  const { lat, lng } = order;
+  const query = lat !== null && lng !== null ? `${lat},${lng}` : `${fullAddress(order)}, UAE`;
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }

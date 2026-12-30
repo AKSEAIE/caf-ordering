@@ -1,6 +1,7 @@
 import { getLocale, getTranslations } from "next-intl/server";
 import { formatTime } from "@/lib/dates";
 import { localized } from "@/lib/menu";
+import { fullAddress } from "@/lib/orders/address";
 import { spacedPhone, toCsv } from "@/lib/orders/csv";
 import { loadOrders } from "@/lib/orders/load-records";
 import { isDay } from "@/lib/orders/records";
@@ -36,7 +37,7 @@ export async function GET(request: Request) {
     ts(`source.${o.source}`),
     o.customer_name ?? "",
     spacedPhone(o.customer_phone),
-    o.building_flat,
+    fullAddress(o),
     o.order_items.map((i) => `${i.qty}× ${localized(i.name, locale)}`).join(tc("listSeparator")),
     tc(`payment.${o.payment}`),
     o.total_aed,

@@ -29,12 +29,13 @@ export type RecordOrder = {
   customer_name: string | null;
   customer_phone: string;
   building_flat: string;
+  area: string | null;
   total_aed: number;
   order_items: { name: LocalizedText; qty: number }[];
 };
 
 export const RECORD_SELECT =
-  "short_number, order_date, created_at, source, status, payment, customer_name, customer_phone, building_flat, total_aed, order_items(name, qty)";
+  "short_number, order_date, created_at, source, status, payment, customer_name, customer_phone, building_flat, area, total_aed, order_items(name, qty)";
 
 // "open": orders still to finish. "ready": all finished, not closed yet.
 // "reopened": new orders came in after closing.

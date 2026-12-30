@@ -22,6 +22,7 @@ import { createClient } from "@/lib/supabase/client";
 type Regular = {
   name: string | null;
   building_flat: string | null;
+  area: string | null;
   order_count: number;
   last_order_items: { menu_item_id: string | null; name: LocalizedText; qty: number }[];
 };
@@ -37,6 +38,7 @@ export function PhoneOrderForm({ menu, acceptsCard }: { menu: MenuItem[]; accept
   const [supabase] = useState(createClient);
   const [phone, setPhone] = useState("");
   const [buildingFlat, setBuildingFlat] = useState("");
+  const [area, setArea] = useState("");
   const [name, setName] = useState("");
   const [payment, setPayment] = useState<PaymentMethod>("cash");
   const [cart, setCart] = useState<Cart>({});
@@ -66,6 +68,7 @@ export function PhoneOrderForm({ menu, acceptsCard }: { menu: MenuItem[]; accept
 
     setLookup({ state: "found", regular });
     if (regular.building_flat) setBuildingFlat((v) => v || regular.building_flat!);
+    if (regular.area) setArea((v) => v || regular.area!);
     if (regular.name) setName((v) => v || regular.name!);
   }
 
@@ -81,7 +84,7 @@ export function PhoneOrderForm({ menu, acceptsCard }: { menu: MenuItem[]; accept
     setSaving(true);
     setError(null);
     // Redirects to the board on success.
-    const result = await createPhoneOrder({ items: toOrderItems(cart), phone, buildingFlat, name, payment });
+    const result = await createPhoneOrder({ items: toOrderItems(cart), phone, buildingFlat, area, name, payment });
     if (!result) return; // redirected
     setSaving(false);
     setError(result.error);
@@ -143,6 +146,9 @@ export function PhoneOrderForm({ menu, acceptsCard }: { menu: MenuItem[]; accept
                 onChange={(e) => setBuildingFlat(e.target.value)}
                 className={inputClass}
               />
+            </Field>
+            <Field label={t("area")}>
+              <input value={area} maxLength={120} onChange={(e) => setArea(e.target.value)} className={inputClass} />
             </Field>
             <Field label={t("name")}>
               <input value={name} maxLength={80} onChange={(e) => setName(e.target.value)} className={inputClass} />

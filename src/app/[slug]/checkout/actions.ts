@@ -9,6 +9,7 @@ export type PlaceOrderInput = {
   name: string;
   phone: string;
   buildingFlat: string;
+  area: string;
   lat: number | null;
   lng: number | null;
   payment: PaymentMethod;
@@ -37,6 +38,7 @@ export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResu
     p_name: input.name,
     p_phone: input.phone,
     p_building_flat: input.buildingFlat,
+    p_area: input.area,
     p_lat: input.lat ?? undefined,
     p_lng: input.lng ?? undefined,
     p_payment: input.payment,

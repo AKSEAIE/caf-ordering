@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { buttonClasses } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
+import { fullAddress } from "@/lib/orders/address";
 import { formatAed } from "@/lib/format";
 import { localized } from "@/lib/menu";
 import { customerStep, isFinal } from "@/lib/orders/status";
@@ -67,7 +68,7 @@ export function OrderStatusView({ token, initial }: { token: string; initial: Cu
           {tc(`payment.${order.payment}`)}
           <span className="ms-auto tabular-nums">{formatAed(order.total_aed, locale)}</span>
         </p>
-        <p className="mt-2 text-ink-soft">{order.building_flat}</p>
+        <p className="mt-2 text-ink-soft">{fullAddress(order)}</p>
       </div>
 
       <div className="mt-auto flex flex-col gap-2">

@@ -79,6 +79,7 @@ export function OrderCard({
             ))}
           </div>
           <Detail label={t("buildingFlat")}>{order.building_flat}</Detail>
+          {order.area && <Detail label={t("area")}>{order.area}</Detail>}
           {order.customer_name && <Detail label={t("customerName")}>{order.customer_name}</Detail>}
           <Detail label={t("phoneNumber")}>
             <a href={`tel:${order.customer_phone}`} dir="ltr" className="-my-2 inline-flex min-h-11 items-center underline">

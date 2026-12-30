@@ -24,18 +24,21 @@ type SavedDetails = {
   name: string;
   phone: string;
   buildingFlat: string;
+  area: string;
   pin: LatLng | null;
   payment?: PaymentMethod;
 };
 
 function loadDetails(slug: string): SavedDetails {
+  const empty: SavedDetails = { name: "", phone: "", buildingFlat: "", area: "", pin: null };
   try {
     const raw = localStorage.getItem(storageKeys.details(slug));
-    if (raw) return JSON.parse(raw) as SavedDetails;
+    // Details saved by an older version may miss a field.
+    if (raw) return { ...empty, ...(JSON.parse(raw) as Partial<SavedDetails>) };
   } catch {
     // ignore
   }
-  return { name: "", phone: "", buildingFlat: "", pin: null };
+  return empty;
 }
 
 type LocateState = "idle" | "locating" | "failed";
@@ -99,6 +102,7 @@ export function CheckoutForm({
       name: details.name,
       phone: details.phone,
       buildingFlat: details.buildingFlat,
+      area: details.area,
       lat: details.pin?.lat ?? null,
       lng: details.pin?.lng ?? null,
       payment,
@@ -186,6 +190,18 @@ export function CheckoutForm({
           onChange={(e) => update({ buildingFlat: e.target.value })}
           placeholder={t("buildingFlatPlaceholder")}
           autoComplete="address-line1"
+          className={inputClass}
+        />
+      </Field>
+
+      <Field label={t("area")}>
+        <input
+          required
+          maxLength={120}
+          value={details.area}
+          onChange={(e) => update({ area: e.target.value })}
+          placeholder={t("areaPlaceholder")}
+          autoComplete="address-line2"
           className={inputClass}
         />
       </Field>

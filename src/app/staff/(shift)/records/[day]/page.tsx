@@ -100,6 +100,11 @@ export default async function DayPage({ params }: PageProps<"/staff/records/[day
                       <span className="block">
                         <span className="text-ink-soft">{ts("order.buildingFlat")}:</span> {o.building_flat}
                       </span>
+                      {o.area && (
+                        <span className="block">
+                          <span className="text-ink-soft">{ts("order.area")}:</span> {o.area}
+                        </span>
+                      )}
                       <span className="text-ink-soft">{ts("order.phoneNumber")}:</span>{" "}
                       <span dir="ltr" className="tabular-nums">
                         {o.customer_phone}

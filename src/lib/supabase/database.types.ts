@@ -39,14 +39,14 @@ export type Database = {
                   ]
                 },"customers": {
                   Row: {
-                    "building_flat": string | null,"cafeteria_id": string,"created_at": string,"id": string,"lat": number | null,"lng": number | null,"name": string | null,"phone": string,"updated_at": string
+                    "area": string | null,"building_flat": string | null,"cafeteria_id": string,"created_at": string,"id": string,"lat": number | null,"lng": number | null,"name": string | null,"phone": string,"updated_at": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "building_flat"?: string | null,"cafeteria_id": string,"created_at"?: string,"id"?: string,"lat"?: number | null,"lng"?: number | null,"name"?: string | null,"phone": string,"updated_at"?: string
+                    "area"?: string | null,"building_flat"?: string | null,"cafeteria_id": string,"created_at"?: string,"id"?: string,"lat"?: number | null,"lng"?: number | null,"name"?: string | null,"phone": string,"updated_at"?: string
                   }
                   Update: {
-                    "building_flat"?: string | null,"cafeteria_id"?: string,"created_at"?: string,"id"?: string,"lat"?: number | null,"lng"?: number | null,"name"?: string | null,"phone"?: string,"updated_at"?: string
+                    "area"?: string | null,"building_flat"?: string | null,"cafeteria_id"?: string,"created_at"?: string,"id"?: string,"lat"?: number | null,"lng"?: number | null,"name"?: string | null,"phone"?: string,"updated_at"?: string
                   }
                   Relationships: [
                     {
@@ -125,14 +125,14 @@ isOneToOne: false
                   ]
                 },"orders": {
                   Row: {
-                    "accepted_at": string | null,"building_flat": string,"cafeteria_id": string,"cancelled_at": string | null,"created_at": string,"customer_id": string | null,"customer_name": string | null,"customer_phone": string,"delivered_at": string | null,"id": string,"lat": number | null,"lng": number | null,"order_date": string,"out_for_delivery_at": string | null,"payment": string,"rejected_at": string | null,"short_number": number,"source": Database["public"]['Enums']["order_source"],"status": Database["public"]['Enums']["order_status"],"token": string,"total_aed": number
+                    "accepted_at": string | null,"area": string | null,"building_flat": string,"cafeteria_id": string,"cancelled_at": string | null,"created_at": string,"customer_id": string | null,"customer_name": string | null,"customer_phone": string,"delivered_at": string | null,"id": string,"lat": number | null,"lng": number | null,"order_date": string,"out_for_delivery_at": string | null,"payment": string,"rejected_at": string | null,"short_number": number,"source": Database["public"]['Enums']["order_source"],"status": Database["public"]['Enums']["order_status"],"token": string,"total_aed": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "accepted_at"?: string | null,"building_flat": string,"cafeteria_id": string,"cancelled_at"?: string | null,"created_at"?: string,"customer_id"?: string | null,"customer_name"?: string | null,"customer_phone": string,"delivered_at"?: string | null,"id"?: string,"lat"?: number | null,"lng"?: number | null,"order_date": string,"out_for_delivery_at"?: string | null,"payment"?: string,"rejected_at"?: string | null,"short_number": number,"source": Database["public"]['Enums']["order_source"],"status"?: Database["public"]['Enums']["order_status"],"token"?: string,"total_aed": number
+                    "accepted_at"?: string | null,"area"?: string | null,"building_flat": string,"cafeteria_id": string,"cancelled_at"?: string | null,"created_at"?: string,"customer_id"?: string | null,"customer_name"?: string | null,"customer_phone": string,"delivered_at"?: string | null,"id"?: string,"lat"?: number | null,"lng"?: number | null,"order_date": string,"out_for_delivery_at"?: string | null,"payment"?: string,"rejected_at"?: string | null,"short_number": number,"source": Database["public"]['Enums']["order_source"],"status"?: Database["public"]['Enums']["order_status"],"token"?: string,"total_aed": number
                   }
                   Update: {
-                    "accepted_at"?: string | null,"building_flat"?: string,"cafeteria_id"?: string,"cancelled_at"?: string | null,"created_at"?: string,"customer_id"?: string | null,"customer_name"?: string | null,"customer_phone"?: string,"delivered_at"?: string | null,"id"?: string,"lat"?: number | null,"lng"?: number | null,"order_date"?: string,"out_for_delivery_at"?: string | null,"payment"?: string,"rejected_at"?: string | null,"short_number"?: number,"source"?: Database["public"]['Enums']["order_source"],"status"?: Database["public"]['Enums']["order_status"],"token"?: string,"total_aed"?: number
+                    "accepted_at"?: string | null,"area"?: string | null,"building_flat"?: string,"cafeteria_id"?: string,"cancelled_at"?: string | null,"created_at"?: string,"customer_id"?: string | null,"customer_name"?: string | null,"customer_phone"?: string,"delivered_at"?: string | null,"id"?: string,"lat"?: number | null,"lng"?: number | null,"order_date"?: string,"out_for_delivery_at"?: string | null,"payment"?: string,"rejected_at"?: string | null,"short_number"?: number,"source"?: Database["public"]['Enums']["order_source"],"status"?: Database["public"]['Enums']["order_status"],"token"?: string,"total_aed"?: number
                   }
                   Relationships: [
                     {
@@ -182,7 +182,7 @@ isOneToOne: false
 { Args: { "p_accepts_card": boolean,"p_name": string,"p_phone": string,"p_slug": string,"p_staff_lang": string }; Returns: string
                            },
 "create_phone_order":
-{ Args: { "p_building_flat": string,"p_items": Json,"p_name"?: string,"p_payment"?: string,"p_phone": string }; Returns: Json
+{ Args: { "p_area"?: string,"p_building_flat": string,"p_items": Json,"p_name"?: string,"p_payment"?: string,"p_phone": string }; Returns: Json
                            },
 "daily_order_counts":
 { Args: { "p_cafeteria_id": string,"p_days"?: number }; Returns: {
@@ -201,7 +201,7 @@ isOneToOne: false
 { Args: { "p_phone": string }; Returns: Json
                            },
 "place_order":
-{ Args: { "p_building_flat": string,"p_items": Json,"p_lat"?: number,"p_lng"?: number,"p_name": string,"p_payment"?: string,"p_phone": string,"p_slug": string }; Returns: Json
+{ Args: { "p_area"?: string,"p_building_flat": string,"p_items": Json,"p_lat"?: number,"p_lng"?: number,"p_name": string,"p_payment"?: string,"p_phone": string,"p_slug": string }; Returns: Json
                            }
           }
           Enums: {

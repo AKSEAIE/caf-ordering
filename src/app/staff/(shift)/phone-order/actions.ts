@@ -8,6 +8,7 @@ export type PhoneOrderInput = {
   items: { menu_item_id: string; qty: number }[];
   phone: string;
   buildingFlat: string;
+  area: string;
   name: string;
   payment: PaymentMethod;
 };
@@ -22,6 +23,7 @@ export async function createPhoneOrder(input: PhoneOrderInput): Promise<{ error:
     p_items: input.items,
     p_phone: input.phone,
     p_building_flat: input.buildingFlat,
+    p_area: input.area,
     p_name: input.name.trim() || undefined,
     p_payment: input.payment,
   });

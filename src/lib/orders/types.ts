@@ -9,6 +9,7 @@ export type CustomerOrder = {
   total_aed: number;
   payment: PaymentMethod;
   building_flat: string;
+  area: string | null;
   created_at: string;
   accepted_at: string | null;
   rejected_at: string | null;

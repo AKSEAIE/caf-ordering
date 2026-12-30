@@ -46,6 +46,8 @@
       "locationFailed": "تعذّر تحديد موقعك. اضغط على الخريطة بدلًا من ذلك.",
       "buildingFlat": "المبنى / الشقة",
       "buildingFlatPlaceholder": "مبنى 12، شقة 304",
+      "area": "المنطقة / الشارع",
+      "areaPlaceholder": "النهدة 2، دبي",
       "name": "اسمك",
       "phone": "رقم الهاتف",
       "phonePlaceholder": "05X XXX XXXX",
