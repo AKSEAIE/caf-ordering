@@ -1,20 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { redirect } from "next/navigation";
 import { QrButtons, QrPoster, loadQr } from "@/components/manage/qr-poster";
 import { buttonClasses } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { TopBar } from "@/components/ui/top-bar";
-import { getStaffContext } from "@/lib/staff";
+import { requireOwner } from "@/lib/manage/require-owner";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getTranslations("staff.manage"))("qr.title") };
 }
 
 export default async function OwnerQrPage() {
-  const { cafeteria, isOwner } = await getStaffContext();
-  if (!cafeteria || !isOwner) redirect("/staff");
+  const { cafeteria } = await requireOwner();
   const t = await getTranslations("staff.manage");
   const qr = await loadQr(cafeteria.slug);
 

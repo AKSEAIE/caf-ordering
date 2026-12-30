@@ -1,3 +1,4 @@
+import { isWorkerEmail } from "@/lib/manage/worker-login";
 import { SLUG_RE, isEmail, isReservedSlug, MIN_PASSWORD, slugify } from "@/lib/admin/parse";
 
 // Error codes map to staff.account.errors.* messages.
@@ -27,7 +28,7 @@ const fail = (error: AccountError) => ({ ok: false as const, error });
 
 export function parseEmail(form: FormData): Parsed<string> {
   const email = text(form, "email").toLowerCase();
-  return isEmail(email) ? { ok: true, value: email } : fail("invalid_email");
+  return isEmail(email) && !isWorkerEmail(email) ? { ok: true, value: email } : fail("invalid_email");
 }
 
 export function parseNewPassword(form: FormData): Parsed<string> {

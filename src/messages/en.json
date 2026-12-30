@@ -99,13 +99,14 @@
   },
   "staff": {
     "login": {
-      "title": "Staff sign in",
+      "title": "Cafeteria sign in",
       "email": "Email",
       "password": "Password",
       "submit": "Sign in",
       "submitting": "Signing in…",
       "invalid": "Wrong email or password.",
-      "signedInAs": "You’re signed in as <b>{email}</b>. Sign in here to switch accounts."
+      "signedInAs": "You’re signed in as <b>{email}</b>. Sign in here to switch accounts.",
+      "emailOrLogin": "Email or login name"
     },
     "account": {
       "email": "Email",
@@ -119,7 +120,7 @@
       },
       "forgot": {
         "title": "Forgot password",
-        "intro": "We’ll email you a link to choose a new one."
+        "intro": "We’ll email you a link to choose a new one. If you sign in with a login name, ask the cafeteria’s owner instead."
       },
       "sent": {
         "title": "Check your email",
@@ -352,7 +353,23 @@
         "weak_password": "Password must be at least 8 characters.",
         "email_taken": "That email already has a login.",
         "menu_full": "The menu is full (300 items). Delete some first.",
+        "invalid_login": "Login name: use English letters and numbers, with no spaces.",
+        "login_taken": "That login name is taken. Try another.",
+        "too_many_logins": "You have 20 logins, the most allowed. Remove one first.",
         "generic": "Couldn’t save. Try again."
+      },
+      "workers": {
+        "title": "Workers",
+        "intro": "Workers handle orders. They can’t change the menu or this page.",
+        "add": "Add worker",
+        "login": "Login name",
+        "loginHint": "English letters and numbers. They sign in with the whole name, like {example}.",
+        "password": "Password",
+        "passwordHint": "At least {count} characters. Tell the worker in person.",
+        "newPassword": "New password",
+        "setPassword": "Set password",
+        "remove": "Remove",
+        "confirmRemove": "Remove {name}? They lose access to orders right away."
       }
     }
   },
@@ -381,8 +398,6 @@
       "password": "Password",
       "passwordHint": "At least 8 characters. Tell the staff member in person.",
       "add": "Add login",
-      "newPassword": "New password",
-      "setPassword": "Set password",
       "remove": "Remove",
       "confirmRemove": "Remove {email}? That login loses access to orders right away.",
       "owner": "Owner",

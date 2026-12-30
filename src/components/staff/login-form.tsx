@@ -18,8 +18,19 @@ export function LoginForm({ area = "staff" }: { area?: "staff" | "admin" }) {
     <form action={action} className="flex w-full flex-col gap-5">
       <h1 className="text-2xl font-bold">{area === "admin" ? ta("loginTitle") : t("title")}</h1>
       <input type="hidden" name="area" value={area} />
-      <Field label={t("email")}>
-        <input name="email" type="email" required autoComplete="username" dir="ltr" className={inputClass} />
+      <Field label={area === "admin" ? t("email") : t("emailOrLogin")}>
+        <input
+          name="email"
+          type="text"
+          inputMode="email"
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
+          required
+          autoComplete="username"
+          dir="ltr"
+          className={inputClass}
+        />
       </Field>
       <Field label={t("password")}>
         <input

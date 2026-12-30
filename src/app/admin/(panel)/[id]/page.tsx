@@ -17,13 +17,15 @@ import { OrderStats } from "@/components/admin/order-stats";
 import { ActionForm } from "@/components/manage/action-form";
 import { CafeteriaFields } from "@/components/manage/fields";
 import { MenuEditor } from "@/components/manage/menu-editor";
+import { PasswordForm, PlainPassword } from "@/components/manage/password-form";
 import { Button, buttonClasses } from "@/components/ui/button";
 import { Field, inputClass } from "@/components/ui/field";
 import { Fold } from "@/components/ui/fold";
 import { Icon } from "@/components/ui/icon";
 import { Notice } from "@/components/ui/notice";
 import { requireAdmin } from "@/lib/admin/require-admin";
-import { MIN_PASSWORD } from "@/lib/admin/parse";
+import { loadLogins } from "@/lib/manage/logins";
+import { loginLabel } from "@/lib/manage/worker-login";
 import { WINDOW_DAYS, dubaiDate, fillDays } from "@/lib/orders/pilot-stats";
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
@@ -31,25 +33,17 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 async function load(id: string) {
   if (!UUID.test(id)) notFound();
   const db = await requireAdmin();
-  const [cafeteria, menu, staff, counts] = await Promise.all([
+  const [cafeteria, menu, logins, counts] = await Promise.all([
     db.from("cafeterias").select("*").eq("id", id).maybeSingle(),
     db.from("menu_items").select("*").eq("cafeteria_id", id).order("sort_order").order("created_at"),
-    db.from("staff_users").select("user_id, role, created_at").eq("cafeteria_id", id).order("created_at"),
+    loadLogins(db, id),
     db.rpc("daily_order_counts", { p_cafeteria_id: id, p_days: WINDOW_DAYS * 2 }),
   ]);
   if (counts.error) throw counts.error;
   if (cafeteria.error) throw cafeteria.error;
   if (menu.error) throw menu.error;
-  if (staff.error) throw staff.error;
   if (!cafeteria.data) notFound();
 
-  // A pilot has a handful of staff; look each one up for their email.
-  const logins = await Promise.all(
-    staff.data.map(async (s) => {
-      const { data } = await db.auth.admin.getUserById(s.user_id);
-      return { userId: s.user_id, email: data.user?.email ?? "?", isOwner: s.role === "owner" };
-    }),
-  );
   const days = fillDays(counts.data, dubaiDate(new Date()), WINDOW_DAYS * 2);
   return { cafeteria: cafeteria.data, menu: menu.data, logins, days };
 }
@@ -101,27 +95,11 @@ export default async function CafeteriaAdminPage({ params }: PageProps<"/admin/[
           {logins.map((login) => (
             <Fold
               key={login.userId}
-              title={login.email}
+              title={loginLabel(login.email)}
               aside={login.isOwner && <span className="text-ink-soft">{t("staff.owner")}</span>}
             >
               <div className="flex flex-wrap items-end gap-3">
-                <ActionForm action={setStaffPassword} resetOnSave className="flex flex-wrap items-end gap-3">
-                  <input type="hidden" name="user_id" value={login.userId} />
-                  <Field label={t("staff.newPassword")}>
-                    <input
-                      name="password"
-                      type="text"
-                      required
-                      minLength={MIN_PASSWORD}
-                      autoComplete="off"
-                      dir="ltr"
-                      className={inputClass}
-                    />
-                  </Field>
-                  <Button type="submit" className="min-h-12">
-                    {t("staff.setPassword")}
-                  </Button>
-                </ActionForm>
+                <PasswordForm userId={login.userId} action={setStaffPassword} />
                 <ActionForm action={setStaffRole} quiet>
                   <input type="hidden" name="user_id" value={login.userId} />
                   <input type="hidden" name="role" value={login.isOwner ? "staff" : "owner"} />
@@ -131,7 +109,7 @@ export default async function CafeteriaAdminPage({ params }: PageProps<"/admin/[
                 </ActionForm>
                 <ActionForm
                   action={removeStaffLogin}
-                  confirm={t("staff.confirmRemove", { email: login.email })}
+                  confirm={t("staff.confirmRemove", { email: loginLabel(login.email) })}
                   quiet
                   className="ms-auto"
                 >
@@ -150,15 +128,7 @@ export default async function CafeteriaAdminPage({ params }: PageProps<"/admin/[
                 <input name="email" type="email" required autoComplete="off" dir="ltr" className={inputClass} />
               </Field>
               <Field label={t("staff.password")} hint={t("staff.passwordHint")}>
-                <input
-                  name="password"
-                  type="text"
-                  required
-                  minLength={MIN_PASSWORD}
-                  autoComplete="off"
-                  dir="ltr"
-                  className={inputClass}
-                />
+                <PlainPassword />
               </Field>
               <Button type="submit" className="self-start">
                 {t("staff.add")}

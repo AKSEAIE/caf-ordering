@@ -23,6 +23,7 @@ A commission-free ordering system for small UAE cafeterias, which today take mos
 
 **Owners** (`/staff/menu`), in the staff languages
 - Add, edit, delete and mark items sold out; open and close for link orders; change the cafeteria's details.
+- Give workers their own login name and password, reset it, or remove them.
 
 **Admin** (`/admin`)
 - Everything an owner can do, for every cafeteria, plus staff logins and who counts as an owner.

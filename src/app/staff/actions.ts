@@ -4,6 +4,7 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { LOCALE_COOKIE, isLocaleFor } from "@/i18n/locale";
 import { isAdminEmail } from "@/lib/admin/is-admin";
+import { signInEmail } from "@/lib/manage/worker-login";
 import { createClient } from "@/lib/supabase/server";
 
 export type SignInState = { error: "invalid" | null };
@@ -11,7 +12,7 @@ export type SignInState = { error: "invalid" | null };
 export async function signIn(_prev: SignInState, form: FormData): Promise<SignInState> {
   const supabase = await createClient();
   const { data, error } = await supabase.auth.signInWithPassword({
-    email: String(form.get("email") ?? "").trim(),
+    email: signInEmail(String(form.get("email") ?? "")),
     password: String(form.get("password") ?? ""),
   });
   if (error || !data.user) return { error: "invalid" };

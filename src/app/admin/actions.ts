@@ -7,6 +7,7 @@ import {
   parsePassword,
   parseStaffLogin,
 } from "@/lib/admin/parse";
+import { createLogin, removeLogin, setPassword } from "@/lib/manage/logins";
 import {
   addItem,
   dbFailure,
@@ -70,25 +71,7 @@ export async function addStaffLogin(_: ActionState, form: FormData): Promise<Act
   const input = parseStaffLogin(form);
   if (!input.ok) return failed(input.error);
 
-  const { data, error } = await db.auth.admin.createUser({
-    email: input.value.email,
-    password: input.value.password,
-    email_confirm: true,
-  });
-  if (error) {
-    if (error.code === "email_exists" || error.status === 422) return failed("email_taken");
-    console.error("create staff user", error);
-    return failed("generic");
-  }
-
-  const link = await db
-    .from("staff_users")
-    .insert({ user_id: data.user.id, cafeteria_id: formId(form, "cafeteria_id") });
-  if (link.error) {
-    await db.auth.admin.deleteUser(data.user.id);
-    return dbFailure(link.error, "link staff user");
-  }
-  return saved();
+  return createLogin(db, formId(form, "cafeteria_id"), input.value.email, input.value.password, "email_taken");
 }
 
 export async function setStaffPassword(_: ActionState, form: FormData): Promise<ActionState> {
@@ -97,8 +80,7 @@ export async function setStaffPassword(_: ActionState, form: FormData): Promise<
   const password = parsePassword(form);
   if (!password.ok) return failed(password.error);
   if (!(await isStaffUser(db, userId))) return failed("generic");
-  const { error } = await db.auth.admin.updateUserById(userId, { password: password.value });
-  return error ? dbFailure(error, "set staff password") : saved();
+  return setPassword(db, userId, password.value);
 }
 
 // Owners can edit the menu and settings; staff only work the board.
@@ -111,12 +93,9 @@ export async function setStaffRole(_: ActionState, form: FormData): Promise<Acti
   return error ? dbFailure(error, "set staff role") : saved();
 }
 
-// Deleting the auth user also removes the staff_users row and ends their
-// session at the next token refresh.
 export async function removeStaffLogin(_: ActionState, form: FormData): Promise<ActionState> {
   const db = await requireAdmin();
   const userId = formId(form, "user_id");
   if (!(await isStaffUser(db, userId))) return failed("generic");
-  const { error } = await db.auth.admin.deleteUser(userId);
-  return error ? dbFailure(error, "remove staff user") : saved();
+  return removeLogin(db, userId);
 }

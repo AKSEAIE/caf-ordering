@@ -1,15 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { getTranslations } from "next-intl/server";
-import { redirect } from "next/navigation";
 import { addOwnItem, deleteOwnItem, setOpen, setOwnItemAvailable, updateOwnItem, updateOwnSettings } from "./actions";
 import { ActionForm } from "@/components/manage/action-form";
 import { SettingsFields } from "@/components/manage/fields";
 import { MenuEditor } from "@/components/manage/menu-editor";
+import { Workers } from "@/components/manage/workers";
 import { Button, buttonClasses } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
 import { TopBar } from "@/components/ui/top-bar";
-import { getStaffContext } from "@/lib/staff";
+import { loadLogins } from "@/lib/manage/logins";
+import { requireOwner } from "@/lib/manage/require-owner";
+import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 
 export async function generateMetadata(): Promise<Metadata> {
@@ -18,13 +20,13 @@ export async function generateMetadata(): Promise<Metadata> {
 
 // Where an owner runs their cafeteria: open or closed, the menu, the details.
 export default async function OwnerMenuPage() {
-  const { cafeteria: own, isOwner } = await getStaffContext();
-  if (!own || !isOwner) redirect("/staff");
+  const { cafeteria: own } = await requireOwner();
 
   const db = await createClient();
-  const [cafeteria, menu] = await Promise.all([
+  const [cafeteria, menu, logins] = await Promise.all([
     db.from("cafeterias").select("*").eq("id", own.id).single(),
     db.from("menu_items").select("*").eq("cafeteria_id", own.id).order("sort_order").order("created_at"),
+    loadLogins(createAdminClient(), own.id),
   ]);
   if (cafeteria.error) throw cafeteria.error;
   if (menu.error) throw menu.error;
@@ -67,6 +69,8 @@ export default async function OwnerMenuPage() {
           items={menu.data}
           actions={{ add: addOwnItem, update: updateOwnItem, setAvailable: setOwnItemAvailable, remove: deleteOwnItem }}
         />
+
+        <Workers slug={own.slug} logins={logins} />
 
         <section className="flex flex-col gap-3">
           <h2 className="text-xl font-bold">{t("cafeteria.settings")}</h2>

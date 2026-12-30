@@ -16,6 +16,9 @@ export type AdminError =
   | "weak_password"
   | "email_taken"
   | "menu_full"
+  | "invalid_login"
+  | "login_taken"
+  | "too_many_logins"
   | "generic";
 
 export type Parsed<T> = { ok: true; value: T } | { ok: false; error: AdminError };
