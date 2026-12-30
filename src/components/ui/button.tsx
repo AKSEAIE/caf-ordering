@@ -3,7 +3,7 @@ import type { ComponentProps } from "react";
 const VARIANTS = {
   primary: "bg-ink text-white hover:bg-ink-hover",
   secondary: "border border-line-strong bg-white text-ink hover:bg-wash",
-  danger: "bg-sign text-white hover:bg-sign-hover",
+  danger: "bg-alert text-white hover:bg-alert-hover",
   success: "bg-go text-white hover:bg-go-hover",
   // On the dark top bar.
   bar: "border border-white/50 text-white hover:bg-ink-hover",

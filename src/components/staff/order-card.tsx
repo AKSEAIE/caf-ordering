@@ -56,8 +56,8 @@ export function OrderCard({
   const hasPin = order.lat !== null && order.lng !== null;
 
   return (
-    <article className={`overflow-hidden rounded border-2 bg-white ${alerting ? "border-sign" : "border-line-strong"}`}>
-      <header className={`flex items-center gap-3 px-3 py-1 ${alerting ? "bg-sign text-white" : "bg-wash"}`}>
+    <article className={`overflow-hidden rounded border-2 bg-white ${alerting ? "border-alert" : "border-line-strong"}`}>
+      <header className={`flex items-center gap-3 px-3 py-1 ${alerting ? "bg-alert text-white" : "bg-wash"}`}>
         <span className="text-2xl font-bold tabular-nums">{t("number", { number: order.short_number })}</span>
         <span className="flex items-center gap-1.5 font-semibold">
           {order.source === "phone" && <Icon name="phone" />}

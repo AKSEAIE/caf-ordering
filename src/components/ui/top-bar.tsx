@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 
-// Dark bar on every staff and admin page. Customers get the red signboard.
+// Dark bar on every staff and admin page. Customers get the cafeteria's signboard.
 export function TopBar({ title, children }: { title: ReactNode; children?: ReactNode }) {
   return (
     <header className="order-first flex flex-wrap items-center gap-x-4 gap-y-2 bg-ink px-4 py-3 text-white print:hidden">

@@ -35,7 +35,7 @@ export async function QrButtons({ slug, svg }: { slug: string; svg: string }) {
 export function QrPoster({ name, url, svg }: { name: string; url: string; svg: string }) {
   return (
     <article dir="ltr" className="mx-auto flex w-full max-w-md flex-col border-2 border-ink text-center [print-color-adjust:exact] print:max-w-none">
-      <h1 className="bg-sign px-6 py-8 text-3xl font-bold text-white">{name}</h1>
+      <h1 className="bg-ink px-6 py-8 text-3xl font-bold text-white">{name}</h1>
       <p className="flex justify-between gap-4 bg-awning px-6 py-3 text-xl font-bold">
         <span>{en.customer.poster.scan}</span>
         <span lang="ar" dir="rtl">

@@ -10,11 +10,11 @@
   --color-line: #d8d5d2;
   --color-line-strong: #8a8480;
   --color-wash: #f3f2f1;
-  --color-sign: #b0171f;
-  --color-sign-hover: #8c1118;
-  --color-sign-tint: #fbe8e7;
-  --color-awning: #f8c524;
-  --color-awning-tint: #fff2c4;
+  --color-alert: #b0171f;
+  --color-alert-hover: #8c1118;
+  --color-alert-tint: #fbe8e7;
+  --color-awning: #f5b83d;
+  --color-awning-tint: #fdeecb;
   --color-go: #1b6b3a;
   --color-go-hover: #14522c;
 
@@ -70,7 +70,7 @@
     outline-offset: 2px;
   }
   .bg-ink :focus-visible,
-  .bg-sign :focus-visible {
+  .bg-alert :focus-visible {
     outline-color: var(--color-white);
   }
 }

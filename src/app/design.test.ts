@@ -31,10 +31,10 @@ describe("colours", () => {
     ["ink-soft", "white"],
     ["ink-soft", "wash"],
     ["white", "ink-hover"],
-    ["white", "sign"],
+    ["white", "alert"],
     ["white", "go"],
-    ["sign", "white"],
-    ["sign-hover", "sign-tint"],
+    ["alert", "white"],
+    ["alert-hover", "alert-tint"],
     ["go", "white"],
   ])("%s on %s is easy to read (4.5:1)", (text, background) => {
     expect(contrast(text, background)).toBeGreaterThanOrEqual(4.5);

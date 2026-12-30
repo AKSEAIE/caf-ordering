@@ -12,7 +12,7 @@ const DUBAI: LatLng = { lat: 25.2048, lng: 55.2708 };
 // A CSS pin, so no marker image assets are needed.
 const PIN = L.divIcon({
   className: "",
-  html: '<div style="width:22px;height:22px;border-radius:50% 50% 50% 0;background:#b0171f;border:3px solid #fff;outline:1px solid #1d1b1a;transform:rotate(-45deg)"></div>',
+  html: '<div style="width:22px;height:22px;border-radius:50% 50% 50% 0;background:#1d1b1a;border:3px solid #fff;outline:1px solid #1d1b1a;transform:rotate(-45deg)"></div>',
   iconSize: [22, 22],
   iconAnchor: [11, 22],
 });

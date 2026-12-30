@@ -23,7 +23,7 @@ export function OrderStatusView({ token, initial }: { token: string; initial: Cu
     <main className="flex flex-1 flex-col gap-6 px-4 pt-6 pb-4">
       <div aria-live="polite">
         <p className="font-semibold">{t("number", { number: order.short_number })}</p>
-        <h2 className={`text-2xl font-bold ${step === null ? "text-sign" : ""}`}>{t(`title.${order.status}`)}</h2>
+        <h2 className={`text-2xl font-bold ${step === null ? "text-alert" : ""}`}>{t(`title.${order.status}`)}</h2>
         <p className="text-lg">{t(`subtitle.${order.status}`)}</p>
       </div>
 

@@ -1,7 +1,7 @@
 # Design rules
 
-The look comes from the cafeterias themselves: a red signboard with bold white
-lettering, a yellow panel under it, and a plain price list. Every page follows
+The look comes from the cafeterias themselves: a dark signboard with bold white
+lettering, a saffron panel under it, and a plain price list. Every page follows
 these rules. The colours and sizes live in `src/app/globals.css`; Tailwind's
 default palette, shadows and radii are switched off, so nothing else is available.
 
@@ -12,7 +12,7 @@ default palette, shadows and radii are switched off, so nothing else is availabl
 | `ink` | Text and the main button |
 | `ink-soft` | Secondary text |
 | `line`, `wash` | Dividers and quiet backgrounds |
-| `sign` | The customer's signboard, new-order alerts, errors, destructive actions |
+| `alert` | Red, and nothing else is: new-order alerts, errors, destructive actions |
 | `awning` | "Look here": the category strip, waiting states, card payments |
 | `go` | Accept, delivered, saved |
 

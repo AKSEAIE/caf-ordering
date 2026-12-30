@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 const TONES = {
   plain: "bg-wash",
   look: "bg-awning-tint",
-  error: "bg-sign-tint text-sign-hover",
+  error: "bg-alert-tint text-alert-hover",
 } as const;
 
 // A message in the page. Errors are read out by screen readers.

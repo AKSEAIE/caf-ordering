@@ -136,7 +136,7 @@ export default async function CafeteriaAdminPage({ params }: PageProps<"/admin/[
                   className="ms-auto"
                 >
                   <input type="hidden" name="user_id" value={login.userId} />
-                  <Button type="submit" variant="secondary" className="text-sign">
+                  <Button type="submit" variant="secondary" className="text-alert">
                     {t("staff.remove")}
                   </Button>
                 </ActionForm>

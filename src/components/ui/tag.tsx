@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 
 const TONES = {
   look: "bg-awning text-ink",
-  stop: "bg-sign text-white",
+  stop: "bg-alert text-white",
   off: "border border-line-strong text-ink-soft",
 } as const;
 

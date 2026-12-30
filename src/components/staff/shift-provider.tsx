@@ -55,7 +55,7 @@ export function ShiftProvider({
           </p>
         )}
         {alert && (
-          <div role="alert" className="flex flex-wrap items-center gap-x-4 bg-sign px-4 py-3 text-white print:hidden">
+          <div role="alert" className="flex flex-wrap items-center gap-x-4 bg-alert px-4 py-3 text-white print:hidden">
             <span className="text-xl font-bold">
               <Icon name="bell" className="me-2 inline size-7 align-middle" />
               {t("board.alert", {

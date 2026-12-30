@@ -91,7 +91,7 @@ export async function MenuEditor({
                   className="ms-auto"
                 >
                   <input type="hidden" name="id" value={item.id} />
-                  <Button type="submit" variant="secondary" className="text-sign">
+                  <Button type="submit" variant="secondary" className="text-alert">
                     {t("menu.delete")}
                   </Button>
                 </ActionForm>
