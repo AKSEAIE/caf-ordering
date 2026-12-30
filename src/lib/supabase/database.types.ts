@@ -39,6 +39,26 @@ isOneToOne: false
       referencedColumns: ["id"]
     }
                   ]
+                },"day_closings": {
+                  Row: {
+                    "cafeteria_id": string,"closed_at": string,"order_date": string
+                  }
+                  ComputedFields: never
+                  Insert: {
+                    "cafeteria_id": string,"closed_at"?: string,"order_date": string
+                  }
+                  Update: {
+                    "cafeteria_id"?: string,"closed_at"?: string,"order_date"?: string
+                  }
+                  Relationships: [
+                    {
+      foreignKeyName: "day_closings_cafeteria_id_fkey"
+      columns: ["cafeteria_id"]
+isOneToOne: false
+      referencedRelation: "cafeterias"
+      referencedColumns: ["id"]
+    }
+                  ]
                 },"menu_items": {
                   Row: {
                     "cafeteria_id": string,"category": NonNullable<Json>,"created_at": string,"id": string,"is_available": boolean,"name": NonNullable<Json>,"photo_url": string | null,"price_aed": number,"sort_order": number
@@ -87,14 +107,14 @@ isOneToOne: false
                   ]
                 },"orders": {
                   Row: {
-                    "accepted_at": string | null,"building_flat": string,"cafeteria_id": string,"created_at": string,"customer_id": string | null,"customer_name": string | null,"customer_phone": string,"delivered_at": string | null,"id": string,"lat": number | null,"lng": number | null,"order_date": string,"out_for_delivery_at": string | null,"payment": string,"rejected_at": string | null,"short_number": number,"source": Database["public"]['Enums']["order_source"],"status": Database["public"]['Enums']["order_status"],"token": string,"total_aed": number
+                    "accepted_at": string | null,"building_flat": string,"cafeteria_id": string,"cancelled_at": string | null,"created_at": string,"customer_id": string | null,"customer_name": string | null,"customer_phone": string,"delivered_at": string | null,"id": string,"lat": number | null,"lng": number | null,"order_date": string,"out_for_delivery_at": string | null,"payment": string,"rejected_at": string | null,"short_number": number,"source": Database["public"]['Enums']["order_source"],"status": Database["public"]['Enums']["order_status"],"token": string,"total_aed": number
                   }
                   ComputedFields: never
                   Insert: {
-                    "accepted_at"?: string | null,"building_flat": string,"cafeteria_id": string,"created_at"?: string,"customer_id"?: string | null,"customer_name"?: string | null,"customer_phone": string,"delivered_at"?: string | null,"id"?: string,"lat"?: number | null,"lng"?: number | null,"order_date": string,"out_for_delivery_at"?: string | null,"payment"?: string,"rejected_at"?: string | null,"short_number": number,"source": Database["public"]['Enums']["order_source"],"status"?: Database["public"]['Enums']["order_status"],"token"?: string,"total_aed": number
+                    "accepted_at"?: string | null,"building_flat": string,"cafeteria_id": string,"cancelled_at"?: string | null,"created_at"?: string,"customer_id"?: string | null,"customer_name"?: string | null,"customer_phone": string,"delivered_at"?: string | null,"id"?: string,"lat"?: number | null,"lng"?: number | null,"order_date": string,"out_for_delivery_at"?: string | null,"payment"?: string,"rejected_at"?: string | null,"short_number": number,"source": Database["public"]['Enums']["order_source"],"status"?: Database["public"]['Enums']["order_status"],"token"?: string,"total_aed": number
                   }
                   Update: {
-                    "accepted_at"?: string | null,"building_flat"?: string,"cafeteria_id"?: string,"created_at"?: string,"customer_id"?: string | null,"customer_name"?: string | null,"customer_phone"?: string,"delivered_at"?: string | null,"id"?: string,"lat"?: number | null,"lng"?: number | null,"order_date"?: string,"out_for_delivery_at"?: string | null,"payment"?: string,"rejected_at"?: string | null,"short_number"?: number,"source"?: Database["public"]['Enums']["order_source"],"status"?: Database["public"]['Enums']["order_status"],"token"?: string,"total_aed"?: number
+                    "accepted_at"?: string | null,"building_flat"?: string,"cafeteria_id"?: string,"cancelled_at"?: string | null,"created_at"?: string,"customer_id"?: string | null,"customer_name"?: string | null,"customer_phone"?: string,"delivered_at"?: string | null,"id"?: string,"lat"?: number | null,"lng"?: number | null,"order_date"?: string,"out_for_delivery_at"?: string | null,"payment"?: string,"rejected_at"?: string | null,"short_number"?: number,"source"?: Database["public"]['Enums']["order_source"],"status"?: Database["public"]['Enums']["order_status"],"token"?: string,"total_aed"?: number
                   }
                   Relationships: [
                     {
@@ -137,12 +157,20 @@ isOneToOne: false
             [_ in never]: never
           }
           Functions: {
-            "create_phone_order":
+            "close_day":
+{ Args: { "p_date": string }; Returns: undefined
+                           },
+"create_phone_order":
 { Args: { "p_building_flat": string,"p_items": Json,"p_name"?: string,"p_payment"?: string,"p_phone": string }; Returns: Json
                            },
 "daily_order_counts":
 { Args: { "p_cafeteria_id": string,"p_days"?: number }; Returns: {
               "link": number,"order_date": string,"phone": number,"rejected": number
+            }[]
+                           },
+"day_records":
+{ Args: { "p_from": string,"p_to": string }; Returns: {
+              "cancelled": number,"card_aed": number,"cash_aed": number,"closed_at": string,"delivered": number,"late_orders": number,"link": number,"open": number,"order_date": string,"phone": number,"rejected": number
             }[]
                            },
 "get_order_by_token":
@@ -156,7 +184,7 @@ isOneToOne: false
                            }
           }
           Enums: {
-            "order_source": "link"|"phone","order_status": "new"|"accepted"|"rejected"|"out_for_delivery"|"delivered"
+            "order_source": "link"|"phone","order_status": "new"|"accepted"|"rejected"|"out_for_delivery"|"delivered"|"cancelled"
           }
           CompositeTypes: {
             [_ in never]: never
@@ -272,7 +300,7 @@ export type CompositeTypes<
 export const Constants = {
   "public": {
           Enums: {
-            "order_source": ["link", "phone"],"order_status": ["new", "accepted", "rejected", "out_for_delivery", "delivered"]
+            "order_source": ["link", "phone"],"order_status": ["new", "accepted", "rejected", "out_for_delivery", "delivered", "cancelled"]
           }
         }
 } as const

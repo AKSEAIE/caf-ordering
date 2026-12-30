@@ -1,5 +1,5 @@
 // Order lifecycle. The database enforces the same rules
-// (supabase/migrations/*_order_triggers.sql): keep the two in sync.
+// (supabase/migrations/*_daily_records.sql): keep the two in sync.
 
 export const ORDER_STATUSES = [
   "new",
@@ -7,16 +7,18 @@ export const ORDER_STATUSES = [
   "rejected",
   "out_for_delivery",
   "delivered",
+  "cancelled",
 ] as const;
 
 export type OrderStatus = (typeof ORDER_STATUSES)[number];
 
 const NEXT: Record<OrderStatus, readonly OrderStatus[]> = {
   new: ["accepted", "rejected"],
-  accepted: ["out_for_delivery"],
-  out_for_delivery: ["delivered"],
+  accepted: ["out_for_delivery", "cancelled"],
+  out_for_delivery: ["delivered", "cancelled"],
   rejected: [],
   delivered: [],
+  cancelled: [],
 };
 
 export function nextStatuses(from: OrderStatus): readonly OrderStatus[] {
@@ -32,7 +34,7 @@ export function isFinal(status: OrderStatus): boolean {
 }
 
 // Customer progress: 0 Sent, 1 Accepted, 2 On the way, 3 Delivered.
-// Rejected has no step (shown as its own state).
+// Rejected and cancelled have no step (shown as their own state).
 export function customerStep(status: OrderStatus): number | null {
   switch (status) {
     case "new":

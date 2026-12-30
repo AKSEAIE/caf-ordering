@@ -21,9 +21,9 @@ select results_eq(
           unnest(enum_range(null::public.order_status)) t
      where private.order_transition_allowed(f, t)
      order by 1, 2 $$,
-  $$ values ('accepted', 'out_for_delivery'), ('new', 'accepted'),
-            ('new', 'rejected'), ('out_for_delivery', 'delivered') $$,
-  'exactly the four lifecycle steps are allowed'
+  $$ values ('accepted', 'cancelled'), ('accepted', 'out_for_delivery'), ('new', 'accepted'),
+            ('new', 'rejected'), ('out_for_delivery', 'cancelled'), ('out_for_delivery', 'delivered') $$,
+  'exactly the six lifecycle steps are allowed'
 );
 
 -- 2-4. Daily numbering per cafeteria.
