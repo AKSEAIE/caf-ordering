@@ -112,19 +112,19 @@ update public.orders set status = 'rejected'
 select throws_ok($$ update public.orders set total_aed = 0 $$, '42501', null,
   'staff can change status only, not other columns');
 
--- Menus, settings and staff links change only through the admin pages
--- (server side, secret key), never straight from a staff login.
-select throws_ok($$ update public.menu_items set price_aed = 0 $$, '42501', null,
+-- Only owners edit menus and settings (owner_menu_test.sql). For other staff
+-- the edits match no rows.
+select is_empty($$ update public.menu_items set price_aed = 0 returning id $$,
   'staff cannot edit menu prices');
-select throws_ok($$ update public.menu_items set is_available = false $$, '42501', null,
+select is_empty($$ update public.menu_items set is_available = false returning id $$,
   'staff cannot mark items sold out directly');
 select throws_ok(
   $$ insert into public.menu_items (cafeteria_id, category, name, price_aed)
      values ('11111111-1111-4111-8111-111111111111', '{"en":"X"}', '{"en":"X"}', 1) $$,
   '42501', null, 'staff cannot add menu items');
-select throws_ok($$ delete from public.menu_items $$, '42501', null,
+select is_empty($$ delete from public.menu_items returning id $$,
   'staff cannot delete menu items');
-select throws_ok($$ update public.cafeterias set is_open = false $$, '42501', null,
+select is_empty($$ update public.cafeterias set is_open = false returning id $$,
   'staff cannot change cafeteria settings');
 select throws_ok(
   $$ insert into public.staff_users (user_id, cafeteria_id)

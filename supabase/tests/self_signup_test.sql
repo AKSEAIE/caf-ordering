@@ -45,8 +45,8 @@ select throws_ok(
   $$ update public.staff_users set role = 'owner' $$,
   '42501', null, 'nobody changes their own role');
 select throws_ok(
-  $$ update public.cafeterias set is_open = true $$,
-  '42501', null, 'tables stay read-only');
+  $$ update public.cafeterias set slug = 'signup-z' $$,
+  '42501', null, 'the web address cannot be changed afterwards');
 
 select set_config('request.jwt.claims', '{"sub":"d0000000-0000-4000-8000-0000000000bb","role":"authenticated"}', true);
 select throws_ok(
