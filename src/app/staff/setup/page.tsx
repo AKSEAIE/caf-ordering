@@ -17,7 +17,7 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function SetupPage() {
   const { cafeteria, email } = await getStaffContext();
   if (cafeteria) redirect("/staff");
-  if (isAdminEmail(email, process.env.ADMIN_EMAIL)) redirect("/admin");
+  if (isAdminEmail(email, process.env.ADMIN_EMAIL)) redirect("/staff/login");
   const t = await getTranslations("staff");
 
   return (

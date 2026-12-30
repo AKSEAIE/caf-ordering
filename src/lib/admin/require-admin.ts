@@ -1,5 +1,5 @@
 import "server-only";
-import { notFound, redirect } from "next/navigation";
+import { redirect } from "next/navigation";
 import { createAdminClient } from "@/lib/supabase/admin";
 import { createClient } from "@/lib/supabase/server";
 import { isAdminEmail } from "./is-admin";
@@ -10,6 +10,6 @@ export async function requireAdmin() {
   const supabase = await createClient();
   const { data } = await supabase.auth.getClaims();
   if (!data?.claims.sub) redirect("/admin/login");
-  if (!isAdminEmail(data.claims.email, process.env.ADMIN_EMAIL)) notFound();
+  if (!isAdminEmail(data.claims.email, process.env.ADMIN_EMAIL)) redirect("/admin/login");
   return createAdminClient();
 }

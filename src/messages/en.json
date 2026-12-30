@@ -104,7 +104,8 @@
       "password": "Password",
       "submit": "Sign in",
       "submitting": "Signing in…",
-      "invalid": "Wrong email or password."
+      "invalid": "Wrong email or password.",
+      "signedInAs": "You’re signed in as <b>{email}</b>. Sign in here to switch accounts."
     },
     "account": {
       "email": "Email",
