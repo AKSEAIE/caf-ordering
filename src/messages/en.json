@@ -18,7 +18,7 @@
   },
   "customer": {
     "header": {
-      "open": "Open · delivery {min}–{max} min",
+      "open": "Open, delivery {min}–{max} min",
       "closed": "Closed now"
     },
     "menu": {
@@ -27,7 +27,7 @@
       "soldOut": "Sold out",
       "noResults": "No items match your search",
       "closedBanner": "The cafeteria is closed right now. You can still look at the menu.",
-      "cartSummary": "{count, plural, one {# item} other {# items}} · {total}",
+      "cartSummary": "{count, plural, one {# item} other {# items}}",
       "viewCart": "View cart",
       "trackOrder": "Track your last order"
     },
@@ -48,7 +48,7 @@
       "name": "Your name",
       "phone": "Phone",
       "phonePlaceholder": "05X XXX XXXX",
-      "placeOrder": "Place order · {total}",
+      "placeOrder": "Place order",
       "placing": "Sending your order…",
       "errors": {
         "invalid_items": "Some items are no longer available. Please check your order.",
@@ -87,13 +87,13 @@
         "onTheWay": "On the way",
         "delivered": "Delivered"
       },
-      "summary": "Order #{number} · {payment} · {total}",
       "call": "Call the cafeteria",
-      "orderAgain": "Order again"
+      "orderAgain": "Order again",
+      "number": "Order #{number}"
     },
     "poster": {
       "scan": "Scan to order",
-      "hint": "Delivered to your flat · Pay at the door"
+      "hint": "Delivered to your flat. Pay at the door"
     }
   },
   "staff": {
@@ -108,7 +108,6 @@
     "notLinked": "This account is not linked to a cafeteria. Ask the admin to add it.",
     "signOut": "Sign out",
     "board": {
-      "title": "{name} · Counter",
       "columns": {
         "new": "New ({count})",
         "preparing": "Preparing ({count})",
@@ -116,7 +115,7 @@
       },
       "empty": "No orders",
       "offline": "Connection lost. Reconnecting…",
-      "alert": "NEW ORDER #{number} from {source}",
+      "alert": "New order #{number} from {source}",
       "alertMore": "{count, plural, one {+# more} other {+# more}}",
       "alertHint": "Alert repeats until accepted"
     },
@@ -129,7 +128,6 @@
       "justNow": "just now",
       "minutes": "{count} min",
       "pin": "location pin",
-      "total": "{payment} · {total}",
       "accept": "Accept",
       "reject": "Reject",
       "confirmReject": "Tap again to reject",
@@ -141,23 +139,22 @@
       "confirmCancel": "Tap again to cancel"
     },
     "phoneOrder": {
-      "open": "+ Phone order",
+      "open": "Phone order",
       "title": "New phone order",
       "cancel": "Cancel",
       "callerPhone": "Caller phone",
       "looking": "Looking up…",
-      "regular": "{count, plural, one {Regular customer · # past order} other {Regular customer · # past orders}}",
+      "regular": "{count, plural, one {Regular customer, # past order} other {Regular customer, # past orders}}",
       "lastOrder": "Last order: {items}",
       "repeatLast": "Same as last order",
       "newCaller": "New caller: enter their address",
       "buildingFlat": "Building / flat",
       "name": "Name (optional)",
-      "tapToAdd": "tap to add",
       "soldOut": "sold out",
       "order": "Order",
       "empty": "Tap items to add them",
-      "total": "Total · {total}",
-      "save": "Save → New orders",
+      "total": "Total",
+      "save": "Save order",
       "saving": "Saving…",
       "errors": {
         "invalid_phone": "Check the phone number.",
@@ -202,7 +199,7 @@
       "closeAgain": "Close again",
       "closedAt": "Closed at {time}",
       "goToBoard": "Go to the board",
-      "breakdown": "Link {link} · Phone {phone} · Rejected {rejected} · Cancelled {cancelled}",
+      "breakdown": "Link {link}, Phone {phone}, Rejected {rejected}, Cancelled {cancelled}",
       "state": {
         "open": "Open orders",
         "ready": "Not closed",
@@ -240,7 +237,7 @@
     "saved": "Saved",
     "save": "Save",
     "saving": "Saving…",
-    "back": "← All cafeterias",
+    "back": "All cafeterias",
     "list": {
       "title": "Cafeterias",
       "empty": "No cafeterias yet.",
@@ -335,23 +332,23 @@
       "footnote": "Link share = link orders ÷ (link + phone). Rejected orders are left out. Days run midnight to midnight, Dubai time.",
       "verdict": {
         "rethink": {
-          "label": "Under 5% · rethink",
+          "label": "Under 5%: rethink",
           "body": "Customers are still calling. Check the QR is visible and staff mention the link on calls."
         },
         "weak": {
-          "label": "5–15% · weak",
+          "label": "5–15%: weak",
           "body": "Some customers use the link. Keep pushing it and watch whether it climbs."
         },
         "early": {
-          "label": "Over 15% · too early to tell",
+          "label": "Over 15%: too early to tell",
           "body": "No orders in the week before to compare with. Check again next week to see if it is rising."
         },
         "watch": {
-          "label": "Over 15% · not rising",
+          "label": "Over 15%: not rising",
           "body": "A good share, but flat or falling against the week before. Wait for another week."
         },
         "build": {
-          "label": "Over 15% and rising · build",
+          "label": "Over 15% and rising: build",
           "body": "Customers are switching to the link. This is the signal to keep building."
         }
       }

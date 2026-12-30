@@ -3,6 +3,10 @@
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
+import { inputClass } from "@/components/ui/field";
+import { Icon } from "@/components/ui/icon";
+import { Notice } from "@/components/ui/notice";
+import { Tag } from "@/components/ui/tag";
 import { cartCount, cartTotal } from "@/lib/cart";
 import { formatAed } from "@/lib/format";
 import { storageKeys, useStored } from "@/lib/local-store";
@@ -39,36 +43,15 @@ export function MenuView({
   const count = cartCount(cart);
 
   return (
-    <main className="flex flex-1 flex-col gap-3 px-4 pt-4 pb-28">
-      {!isOpen && (
-        <p className="rounded-lg bg-amber-100 px-3 py-2 text-sm text-amber-900">{t("closedBanner")}</p>
-      )}
-      {lastOrder && (
-        <Link
-          href={`/${slug}/order/${lastOrder}`}
-          className="rounded-lg bg-blue-50 px-3 py-2 text-sm font-medium text-blue-700"
-        >
-          {t("trackOrder")}
-        </Link>
-      )}
-
-      <input
-        type="search"
-        value={query}
-        onChange={(e) => setQuery(e.target.value)}
-        placeholder={t("search")}
-        aria-label={t("search")}
-        className="rounded-lg bg-neutral-100 px-3 py-2.5 text-base outline-none focus:ring-2 focus:ring-blue-500"
-      />
-
-      <nav className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1">
+    <main className="flex flex-1 flex-col pb-24">
+      <nav className="sticky top-0 z-10 flex gap-5 overflow-x-auto bg-awning px-4">
         {categories.map((c) => (
           <a
             key={c.key}
             href={`#cat-${encodeURIComponent(c.key)}`}
             onClick={() => setActiveCategory(c.key)}
-            className={`shrink-0 rounded-full px-3 py-1.5 text-sm ${
-              activeCategory === c.key ? "bg-neutral-900 text-white" : "bg-neutral-100 text-neutral-800"
+            className={`flex min-h-12 shrink-0 items-center border-b-4 pt-1 font-semibold ${
+              activeCategory === c.key ? "border-ink" : "border-transparent"
             }`}
           >
             {c.label}
@@ -76,28 +59,39 @@ export function MenuView({
         ))}
       </nav>
 
-      {categories.length === 0 && <p className="py-8 text-center text-neutral-500">{t("noResults")}</p>}
+      <div className="flex flex-col gap-3 px-4 pt-4">
+        {!isOpen && <Notice>{t("closedBanner")}</Notice>}
+        {lastOrder && (
+          <Link href={`/${slug}/order/${lastOrder}`} className="flex min-h-11 items-center gap-2 font-semibold underline">
+            <Icon name="scooter" />
+            {t("trackOrder")}
+          </Link>
+        )}
+        <input
+          type="search"
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          placeholder={t("search")}
+          aria-label={t("search")}
+          className={inputClass}
+        />
+        {categories.length === 0 && <p className="py-6 text-ink-soft">{t("noResults")}</p>}
+      </div>
 
       {categories.map((c) => (
-        <section key={c.key} id={`cat-${encodeURIComponent(c.key)}`} className="scroll-mt-4">
-          <h2 className="mb-2 text-sm font-semibold text-neutral-500">{c.label}</h2>
-          <ul className="flex flex-col gap-2">
+        <section key={c.key} id={`cat-${encodeURIComponent(c.key)}`} className="scroll-mt-12 px-4 pt-6">
+          <h2 className="text-xl font-bold">{c.label}</h2>
+          <ul className="divide-y divide-line">
             {c.items.map((item) => {
               const name = localized(item.name, locale);
               return (
-                <li
-                  key={item.id}
-                  className={`flex items-center gap-3 rounded-xl border border-neutral-200 p-3 ${
-                    item.is_available ? "" : "opacity-50"
-                  }`}
-                >
-                  <ItemImage url={item.photo_url} />
-                  <div className="min-w-0 flex-1">
-                    <p className="font-semibold">{name}</p>
-                    <p className="text-sm text-neutral-600">
-                      {item.is_available ? formatAed(item.price_aed, locale) : t("soldOut")}
-                    </p>
+                <li key={item.id} className="flex min-h-18 items-center gap-3 py-3">
+                  <div className={`min-w-0 flex-1 ${item.is_available ? "" : "text-ink-soft"}`}>
+                    <p className="text-lg font-semibold">{name}</p>
+                    <p className="tabular-nums">{formatAed(item.price_aed, locale)}</p>
                   </div>
+                  {item.photo_url && <ItemPhoto url={item.photo_url} />}
+                  {!item.is_available && <Tag tone="off">{t("soldOut")}</Tag>}
                   {item.is_available && isOpen && (
                     <QtyStepper
                       qty={cart[item.id] ?? 0}
@@ -115,15 +109,14 @@ export function MenuView({
       ))}
 
       {count > 0 && isOpen && (
-        <div className="fixed inset-x-0 bottom-0 mx-auto w-full max-w-md p-4">
+        <div className="fixed inset-x-0 bottom-0 z-10 mx-auto w-full max-w-md border-t border-line bg-white p-3">
           <Link
             href={`/${slug}/checkout`}
-            className="flex min-h-14 items-center justify-between rounded-xl bg-blue-600 px-4 text-lg font-semibold text-white shadow-lg"
+            className="flex min-h-14 items-center gap-3 rounded bg-ink px-4 text-lg font-semibold text-white hover:bg-ink-hover"
           >
-            <span>{t("cartSummary", { count, total: formatAed(cartTotal(cart, prices), locale) })}</span>
-            <span>
-              {t("viewCart")} <span className="inline-block rtl:rotate-180">→</span>
-            </span>
+            <span>{t("viewCart")}</span>
+            <span className="text-base font-normal">{t("cartSummary", { count })}</span>
+            <span className="ms-auto tabular-nums">{formatAed(cartTotal(cart, prices), locale)}</span>
           </Link>
         </div>
       )}
@@ -131,9 +124,8 @@ export function MenuView({
   );
 }
 
-function ItemImage({ url }: { url: string | null }) {
-  if (!url) return <div className="size-14 shrink-0 rounded-lg bg-neutral-200" aria-hidden />;
+function ItemPhoto({ url }: { url: string }) {
   // Admin-entered URLs from any host: a plain img avoids image-domain config.
   // eslint-disable-next-line @next/next/no-img-element
-  return <img src={url} alt="" className="size-14 shrink-0 rounded-lg object-cover" />;
+  return <img src={url} alt="" width={72} height={72} loading="lazy" className="size-18 shrink-0 rounded object-cover" />;
 }

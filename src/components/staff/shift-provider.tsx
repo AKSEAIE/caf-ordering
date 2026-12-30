@@ -3,6 +3,7 @@
 import { useTranslations } from "next-intl";
 import { createContext, use, useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
 import { alertSummary, type BoardOrder } from "@/lib/orders/board";
 import type { OrderStatus } from "@/lib/orders/status";
 import { Alarm, useRepeatingAlarm, useWakeLock } from "./alarm";
@@ -45,45 +46,42 @@ export function ShiftProvider({
 
   return (
     <ShiftContext value={{ cafeteria, orders, setStatus }}>
-      <div className="flex min-h-dvh flex-col bg-neutral-50">
+      <div className="flex min-h-dvh flex-col">
         {!online && (
-          <p role="status" className="bg-amber-400 px-4 py-2 font-semibold text-amber-950">
+          <p role="status" className="bg-awning px-4 py-2 font-semibold">
             {t("board.offline")}
           </p>
         )}
         {alert && (
-          <div role="alert" className="flex flex-wrap items-center gap-x-4 bg-red-600 px-4 py-3 text-white">
-            <span className="text-lg font-bold">
-              🔔{" "}
+          <div role="alert" className="flex flex-wrap items-center gap-x-4 bg-sign px-4 py-3 text-white">
+            <span className="text-xl font-bold">
+              <Icon name="bell" className="me-2 inline size-7 align-middle" />
               {t("board.alert", {
                 number: alert.newest.short_number,
                 source: t(`source.${alert.newest.source}`),
               })}
               {alert.count > 1 && ` ${t("board.alertMore", { count: alert.count - 1 })}`}
             </span>
-            <span className="ms-auto text-sm">{t("board.alertHint")}</span>
+            <span className="ms-auto">{t("board.alertHint")}</span>
           </div>
         )}
 
         {children}
 
         {!started && (
-          <div className="fixed inset-0 z-[1000] flex items-center justify-center bg-black/60 p-6">
-            <div className="flex max-w-sm flex-col items-center gap-4 rounded-2xl bg-white p-6 text-center">
-              <span className="text-5xl" aria-hidden>
-                🔔
-              </span>
+          <div className="fixed inset-0 z-[1000] flex items-center justify-center bg-ink/80 p-4">
+            <div className="flex w-full max-w-sm flex-col gap-3 rounded bg-white p-6">
               <h2 className="text-2xl font-bold">{t("shift.title")}</h2>
-              <p className="text-neutral-600">{t("shift.body")}</p>
+              <p className="text-lg">{t("shift.body")}</p>
               <Button
                 size="lg"
-                variant="success"
-                className="w-full"
+                className="mt-2 w-full"
                 onClick={() => {
                   alarm.unlock();
                   setStarted(true);
                 }}
               >
+                <Icon name="bell" />
                 {t("shift.start")}
               </Button>
             </div>

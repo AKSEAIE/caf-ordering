@@ -3,22 +3,14 @@
 import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { buttonClasses } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
 import { formatAed } from "@/lib/format";
 import { localized } from "@/lib/menu";
-import { customerStep, isFinal, type OrderStatus } from "@/lib/orders/status";
+import { customerStep, isFinal } from "@/lib/orders/status";
 import type { CustomerOrder } from "@/lib/orders/types";
 import { useLiveOrder } from "./use-live-order";
 
 const STEPS = ["sent", "accepted", "onTheWay", "delivered"] as const;
-
-const BADGE: Record<OrderStatus, { icon: string; className: string }> = {
-  new: { icon: "…", className: "bg-neutral-200 text-neutral-600" },
-  accepted: { icon: "✓", className: "bg-blue-100 text-blue-600" },
-  out_for_delivery: { icon: "→", className: "bg-green-100 text-green-700 rtl:-scale-x-100" },
-  delivered: { icon: "✓", className: "bg-green-600 text-white" },
-  rejected: { icon: "✕", className: "bg-red-100 text-red-600" },
-  cancelled: { icon: "✕", className: "bg-red-100 text-red-600" },
-};
 
 export function OrderStatusView({ token, initial }: { token: string; initial: CustomerOrder }) {
   const t = useTranslations("customer.order");
@@ -26,65 +18,62 @@ export function OrderStatusView({ token, initial }: { token: string; initial: Cu
   const locale = useLocale();
   const order = useLiveOrder(token, initial);
   const step = customerStep(order.status);
-  const badge = BADGE[order.status];
 
   return (
-    <main className="flex flex-1 flex-col gap-4 px-4 pt-6 pb-6">
-      <div className="flex flex-col items-center gap-2 text-center" aria-live="polite">
-        <div
-          className={`flex size-20 items-center justify-center rounded-full text-3xl font-bold ${badge.className}`}
-          aria-hidden
-        >
-          {badge.icon}
-        </div>
-        <h2 className="text-2xl font-bold">{t(`title.${order.status}`)}</h2>
-        <p className="text-neutral-600">{t(`subtitle.${order.status}`)}</p>
+    <main className="flex flex-1 flex-col gap-6 px-4 pt-6 pb-4">
+      <div aria-live="polite">
+        <p className="font-semibold">{t("number", { number: order.short_number })}</p>
+        <h2 className={`text-2xl font-bold ${step === null ? "text-sign" : ""}`}>{t(`title.${order.status}`)}</h2>
+        <p className="text-lg">{t(`subtitle.${order.status}`)}</p>
       </div>
 
       {step !== null && (
-        <ol className="flex flex-col gap-3 rounded-xl border border-neutral-200 p-4">
-          {STEPS.map((key, i) => (
-            <li key={key} className="flex items-center gap-3">
-              <span
-                aria-hidden
-                className={`size-3.5 rounded-full ${
-                  i === step
-                    ? "bg-blue-600"
-                    : i < step
-                      ? "bg-neutral-900"
-                      : "border-2 border-neutral-300"
-                }`}
-              />
-              <span
-                className={
-                  i === step ? "font-semibold" : i < step ? "text-neutral-900" : "text-neutral-500"
-                }
-                aria-current={i === step ? "step" : undefined}
-              >
-                {t(`steps.${key}`)}
-              </span>
-            </li>
-          ))}
+        <ol>
+          {STEPS.map((key, i) => {
+            const done = i <= step;
+            return (
+              <li key={key} className="relative flex gap-3 pb-5 last:pb-0" aria-current={i === step ? "step" : undefined}>
+                {i < STEPS.length - 1 && (
+                  <span
+                    aria-hidden
+                    className={`absolute start-3 top-7 bottom-0 w-0.5 -translate-x-1/2 rtl:translate-x-1/2 ${i < step ? "bg-go" : "bg-line"}`}
+                  />
+                )}
+                <span
+                  aria-hidden
+                  className={`flex size-6 shrink-0 items-center justify-center rounded-full ${
+                    done ? "bg-go text-white" : "border-2 border-line-strong"
+                  }`}
+                >
+                  {done && <Icon name="check" className="size-4" />}
+                </span>
+                <span className={i === step ? "font-bold" : done ? "" : "text-ink-soft"}>{t(`steps.${key}`)}</span>
+              </li>
+            );
+          })}
         </ol>
       )}
 
-      <div className="rounded-xl bg-neutral-100 p-4 text-sm">
-        <p className="font-semibold">
-          {t("summary", {
-            number: order.short_number,
-            payment: tc(`payment.${order.payment}`),
-            total: formatAed(order.total_aed, locale),
-          })}
+      <div className="border-t border-line pt-4">
+        <ul>
+          {order.items.map((item, i) => (
+            <li key={i}>
+              <span className="font-semibold tabular-nums">{item.qty}×</span> {localized(item.name, locale)}
+            </li>
+          ))}
+        </ul>
+        <p className="mt-2 flex items-center gap-2 text-lg font-bold">
+          <Icon name={order.payment} />
+          {tc(`payment.${order.payment}`)}
+          <span className="ms-auto tabular-nums">{formatAed(order.total_aed, locale)}</span>
         </p>
-        <p className="text-neutral-600">
-          {order.items.map((i) => `${i.qty}× ${localized(i.name, locale)}`).join(tc("listSeparator"))}
-        </p>
-        <p className="text-neutral-600">{order.building_flat}</p>
+        <p className="mt-2 text-ink-soft">{order.building_flat}</p>
       </div>
 
       <div className="mt-auto flex flex-col gap-2">
         {order.cafeteria.phone && (
           <a href={`tel:${order.cafeteria.phone}`} className={buttonClasses("secondary", "lg")}>
+            <Icon name="phone" />
             {t("call")}
           </a>
         )}

@@ -1,7 +1,9 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { PAYMENT_ICON, PAYMENT_METHODS, type PaymentMethod } from "@/lib/orders/payment";
+import { labelClass } from "@/components/ui/field";
+import { Icon } from "@/components/ui/icon";
+import { PAYMENT_METHODS, type PaymentMethod } from "@/lib/orders/payment";
 
 // Two big radio tiles, or just "Cash" where there is no card machine.
 export function PaymentChoice({
@@ -19,12 +21,12 @@ export function PaymentChoice({
   const methods = acceptsCard ? PAYMENT_METHODS : (["cash"] as const);
   return (
     <fieldset>
-      <legend className="mb-1 text-sm font-medium text-neutral-700">{label}</legend>
+      <legend className={`mb-1 ${labelClass}`}>{label}</legend>
       <div className="grid auto-cols-fr grid-flow-col gap-2">
         {methods.map((method) => (
           <label
             key={method}
-            className="flex min-h-14 cursor-pointer items-center justify-center gap-2 rounded-lg border-2 border-neutral-300 bg-white px-3 text-center leading-tight font-semibold has-checked:border-blue-600 has-checked:bg-blue-50 has-focus-visible:ring-2 has-focus-visible:ring-blue-500"
+            className="flex min-h-14 cursor-pointer items-center justify-center gap-2 rounded border border-line-strong bg-white px-3 text-center leading-tight font-semibold has-checked:border-ink has-checked:bg-ink has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink"
           >
             <input
               type="radio"
@@ -34,9 +36,7 @@ export function PaymentChoice({
               onChange={() => onChange(method)}
               className="sr-only"
             />
-            <span className="text-2xl leading-none" aria-hidden>
-              {PAYMENT_ICON[method]}
-            </span>
+            <Icon name={method} className="size-6" />
             {t(method)}
           </label>
         ))}

@@ -1,4 +1,5 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
 import { LanguageToggle } from "@/components/language-toggle";
@@ -9,18 +10,23 @@ export async function generateMetadata({ params }: LayoutProps<"/[slug]">): Prom
   return cafeteria ? { title: cafeteria.name } : {};
 }
 
-// Shared phone-width frame and header for the customer pages.
+// The phone's status bar continues the red sign (--color-sign).
+export const viewport: Viewport = { themeColor: "#b0171f" };
+
+// Shared phone-width frame, headed by the cafeteria's signboard.
 export default async function CustomerLayout({ children, params }: LayoutProps<"/[slug]">) {
   const cafeteria = await getCafeteria((await params).slug);
   if (!cafeteria) notFound();
   const t = await getTranslations("customer.header");
 
   return (
-    <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col bg-white">
-      <header className="flex items-center justify-between gap-3 bg-neutral-100 px-4 py-3">
+    <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col">
+      <header className="flex items-start justify-between gap-3 bg-sign px-4 pt-4 pb-3 text-white">
         <div className="min-w-0">
-          <h1 className="truncate text-lg font-bold">{cafeteria.name}</h1>
-          <p className="text-sm text-neutral-600">
+          <h1 className="text-2xl font-bold">
+            <Link href={`/${cafeteria.slug}`}>{cafeteria.name}</Link>
+          </h1>
+          <p>
             {cafeteria.is_open
               ? t("open", {
                   min: cafeteria.delivery_minutes_min,

@@ -15,8 +15,8 @@ export default async function ShiftLayout({ children }: { children: ReactNode })
   if (!cafeteria) {
     const t = await getTranslations("staff");
     return (
-      <main className="flex min-h-dvh flex-col items-center justify-center gap-4 p-6 text-center">
-        <p className="max-w-sm text-lg">{t("notLinked")}</p>
+      <main className="mx-auto flex w-full max-w-sm flex-col items-start gap-4 px-4 pt-[12vh]">
+        <p className="text-lg">{t("notLinked")}</p>
         <form action={signOut}>
           <Button type="submit" variant="secondary">
             {t("signOut")}

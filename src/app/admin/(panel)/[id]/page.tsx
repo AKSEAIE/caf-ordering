@@ -14,8 +14,13 @@ import {
 } from "@/app/admin/actions";
 import { ActionForm } from "@/components/admin/action-form";
 import { OrderStats } from "@/components/admin/order-stats";
-import { CafeteriaFields, Field, MenuItemFields, inputClass } from "@/components/admin/fields";
+import { CafeteriaFields, MenuItemFields } from "@/components/admin/fields";
 import { Button, buttonClasses } from "@/components/ui/button";
+import { Field, inputClass } from "@/components/ui/field";
+import { Fold } from "@/components/ui/fold";
+import { Icon } from "@/components/ui/icon";
+import { Notice } from "@/components/ui/notice";
+import { Tag } from "@/components/ui/tag";
 import { requireAdmin } from "@/lib/admin/require-admin";
 import { MIN_PASSWORD } from "@/lib/admin/parse";
 import { formatAed } from "@/lib/format";
@@ -62,45 +67,43 @@ export default async function CafeteriaAdminPage({ params }: PageProps<"/admin/[
   return (
     <>
       <div className="flex flex-wrap items-center gap-3">
-        <Link href="/admin" className="text-sm text-blue-700 underline">
+        <Link href="/admin" className="inline-flex min-h-11 basis-full items-center gap-2 underline">
+          <Icon name="back" />
           {t("back")}
         </Link>
-        <h1 className="basis-full text-2xl font-bold">{cafeteria.name}</h1>
+        <h1 className="me-auto text-2xl font-bold">{cafeteria.name}</h1>
         <Link href={`/${cafeteria.slug}`} target="_blank" className={buttonClasses("secondary")}>
-          {t("cafeteria.customerLink")} ↗
+          {t("cafeteria.customerLink")}
         </Link>
         <Link href={`/admin/${cafeteria.id}/qr`} className={buttonClasses("secondary")}>
-          ▦ {t("cafeteria.qr")}
+          <Icon name="qr" />
+          {t("cafeteria.qr")}
         </Link>
       </div>
 
       <OrderStats days={days} />
 
-      <section className="flex flex-col gap-3 rounded-xl bg-white p-4 shadow-sm">
-        <h2 className="text-lg font-bold">{t("cafeteria.settings")}</h2>
-        <ActionForm action={updateCafeteria} className="flex flex-col gap-3">
-          <input type="hidden" name="id" value={cafeteria.id} />
-          <CafeteriaFields value={cafeteria} />
-          <Button type="submit" className="self-start">
-            {t("save")}
-          </Button>
-        </ActionForm>
-      </section>
-
-      <section className="flex flex-col gap-3 rounded-xl bg-white p-4 shadow-sm">
-        <h2 className="text-lg font-bold">{t("menu.title")}</h2>
-        {menu.length === 0 && <p className="text-neutral-500">{t("menu.empty")}</p>}
-        <ul className="flex flex-col gap-3">
+      <section className="flex flex-col gap-3">
+        <h2 className="text-xl font-bold">{t("menu.title")}</h2>
+        {menu.length === 0 && <p>{t("menu.empty")}</p>}
+        <div>
           {menu.map((item) => {
             const name = (item.name as LocalizedText).en;
             return (
-              <li
+              <Fold
                 key={item.id}
-                className={`flex flex-col gap-2 rounded-lg border p-3 ${
-                  item.is_available ? "border-neutral-200" : "border-amber-300 bg-amber-50"
-                }`}
+                title={name}
+                aside={
+                  <>
+                    {!item.is_available && <Tag tone="look">{t("menu.soldOut")}</Tag>}
+                    <span className="text-ink-soft max-sm:hidden">{(item.category as LocalizedText).en}</span>
+                    <span className="min-w-20 text-end font-semibold tabular-nums">
+                      {formatAed(item.price_aed, "en")}
+                    </span>
+                  </>
+                }
               >
-                <ActionForm id={`item-${item.id}`} action={updateMenuItem} className="flex flex-col gap-2">
+                <ActionForm id={`item-${item.id}`} action={updateMenuItem} className="flex flex-col gap-4">
                   <input type="hidden" name="id" value={item.id} />
                   <MenuItemFields
                     value={{
@@ -111,102 +114,115 @@ export default async function CafeteriaAdminPage({ params }: PageProps<"/admin/[
                     }}
                   />
                 </ActionForm>
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="flex flex-wrap items-center gap-3">
                   <Button type="submit" form={`item-${item.id}`}>
                     {t("save")}
                   </Button>
                   <ActionForm action={setMenuItemAvailable} quiet>
                     <input type="hidden" name="id" value={item.id} />
                     <input type="hidden" name="available" value={String(!item.is_available)} />
-                    <Button type="submit" variant={item.is_available ? "secondary" : "success"}>
+                    <Button type="submit" variant="secondary">
                       {item.is_available ? t("menu.markSoldOut") : t("menu.markAvailable")}
                     </Button>
                   </ActionForm>
-                  {!item.is_available && (
-                    <span className="text-sm font-semibold text-amber-800">{t("menu.soldOut")}</span>
-                  )}
-                  <span className="ms-auto text-sm text-neutral-500">{formatAed(item.price_aed, "en")}</span>
-                  <ActionForm action={deleteMenuItem} confirm={t("menu.confirmDelete", { name })} quiet>
+                  <ActionForm
+                    action={deleteMenuItem}
+                    confirm={t("menu.confirmDelete", { name })}
+                    quiet
+                    className="ms-auto"
+                  >
                     <input type="hidden" name="id" value={item.id} />
-                    <Button type="submit" variant="danger">
+                    <Button type="submit" variant="secondary" className="text-sign">
                       {t("menu.delete")}
                     </Button>
                   </ActionForm>
                 </div>
-              </li>
+              </Fold>
             );
           })}
-        </ul>
-
-        <div className="flex flex-col gap-2 rounded-lg border border-dashed border-neutral-300 p-3">
-          <h3 className="font-semibold">{t("menu.addTitle")}</h3>
-          <ActionForm action={addMenuItem} resetOnSave className="flex flex-col gap-2">
-            <input type="hidden" name="cafeteria_id" value={cafeteria.id} />
-            <MenuItemFields value={{ name: { en: "" }, category: { en: "" }, sort_order: menu.length + 1 }} />
-            <Button type="submit" className="self-start">
-              + {t("menu.add")}
-            </Button>
-          </ActionForm>
+          <Fold title={t("menu.addTitle")} icon="plus" open={menu.length === 0}>
+            <ActionForm action={addMenuItem} resetOnSave className="flex flex-col gap-4">
+              <input type="hidden" name="cafeteria_id" value={cafeteria.id} />
+              <MenuItemFields value={{ name: { en: "" }, category: { en: "" }, sort_order: menu.length + 1 }} />
+              <Button type="submit" className="self-start">
+                {t("menu.add")}
+              </Button>
+            </ActionForm>
+          </Fold>
         </div>
       </section>
 
-      <section className="flex flex-col gap-3 rounded-xl bg-white p-4 shadow-sm">
-        <h2 className="text-lg font-bold">{t("staff.title")}</h2>
-        {logins.length === 0 && <p className="text-amber-800">{t("staff.empty")}</p>}
-        <ul className="flex flex-col divide-y divide-neutral-200">
+      <section className="flex flex-col gap-3">
+        <h2 className="text-xl font-bold">{t("staff.title")}</h2>
+        {logins.length === 0 && <Notice tone="look">{t("staff.empty")}</Notice>}
+        <div>
           {logins.map((login) => (
-            <li key={login.userId} className="flex flex-wrap items-end gap-3 py-2">
-              <span className="min-w-48 flex-1 font-medium" dir="ltr">
-                {login.email}
-              </span>
-              <ActionForm action={setStaffPassword} resetOnSave className="flex flex-wrap items-end gap-2">
-                <input type="hidden" name="user_id" value={login.userId} />
-                <Field label={t("staff.newPassword")}>
-                  <input
-                    name="password"
-                    type="text"
-                    required
-                    minLength={MIN_PASSWORD}
-                    autoComplete="off"
-                    dir="ltr"
-                    className={inputClass}
-                  />
-                </Field>
-                <Button type="submit" variant="secondary">
-                  {t("staff.setPassword")}
-                </Button>
-              </ActionForm>
-              <ActionForm
-                action={removeStaffLogin}
-                confirm={t("staff.confirmRemove", { email: login.email })}
-                quiet
-              >
-                <input type="hidden" name="user_id" value={login.userId} />
-                <Button type="submit" variant="danger">
-                  {t("staff.remove")}
-                </Button>
-              </ActionForm>
-            </li>
+            <Fold key={login.userId} title={login.email}>
+              <div className="flex flex-wrap items-end gap-3">
+                <ActionForm action={setStaffPassword} resetOnSave className="flex flex-wrap items-end gap-3">
+                  <input type="hidden" name="user_id" value={login.userId} />
+                  <Field label={t("staff.newPassword")}>
+                    <input
+                      name="password"
+                      type="text"
+                      required
+                      minLength={MIN_PASSWORD}
+                      autoComplete="off"
+                      dir="ltr"
+                      className={inputClass}
+                    />
+                  </Field>
+                  <Button type="submit" className="min-h-12">
+                    {t("staff.setPassword")}
+                  </Button>
+                </ActionForm>
+                <ActionForm
+                  action={removeStaffLogin}
+                  confirm={t("staff.confirmRemove", { email: login.email })}
+                  quiet
+                  className="ms-auto"
+                >
+                  <input type="hidden" name="user_id" value={login.userId} />
+                  <Button type="submit" variant="secondary" className="text-sign">
+                    {t("staff.remove")}
+                  </Button>
+                </ActionForm>
+              </div>
+            </Fold>
           ))}
-        </ul>
+          <Fold title={t("staff.add")} icon="plus" open={logins.length === 0}>
+            <ActionForm action={addStaffLogin} resetOnSave className="flex max-w-md flex-col gap-4">
+              <input type="hidden" name="cafeteria_id" value={cafeteria.id} />
+              <Field label={t("staff.email")}>
+                <input name="email" type="email" required autoComplete="off" dir="ltr" className={inputClass} />
+              </Field>
+              <Field label={t("staff.password")} hint={t("staff.passwordHint")}>
+                <input
+                  name="password"
+                  type="text"
+                  required
+                  minLength={MIN_PASSWORD}
+                  autoComplete="off"
+                  dir="ltr"
+                  className={inputClass}
+                />
+              </Field>
+              <Button type="submit" className="self-start">
+                {t("staff.add")}
+              </Button>
+            </ActionForm>
+          </Fold>
+        </div>
+      </section>
 
-        <ActionForm action={addStaffLogin} resetOnSave className="flex flex-wrap items-end gap-2">
-          <input type="hidden" name="cafeteria_id" value={cafeteria.id} />
-          <Field label={t("staff.email")}>
-            <input name="email" type="email" required autoComplete="off" dir="ltr" className={inputClass} />
-          </Field>
-          <Field label={t("staff.password")} hint={t("staff.passwordHint")}>
-            <input
-              name="password"
-              type="text"
-              required
-              minLength={MIN_PASSWORD}
-              autoComplete="off"
-              dir="ltr"
-              className={inputClass}
-            />
-          </Field>
-          <Button type="submit">+ {t("staff.add")}</Button>
+      <section className="flex flex-col gap-3">
+        <h2 className="text-xl font-bold">{t("cafeteria.settings")}</h2>
+        <ActionForm action={updateCafeteria} className="flex flex-col gap-4">
+          <input type="hidden" name="id" value={cafeteria.id} />
+          <CafeteriaFields value={cafeteria} />
+          <Button type="submit" className="self-start">
+            {t("save")}
+          </Button>
         </ActionForm>
       </section>
     </>

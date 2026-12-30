@@ -5,6 +5,8 @@ import { getTranslations } from "next-intl/server";
 import QRCode from "qrcode";
 import { PrintButton } from "@/components/admin/print-button";
 import { buttonClasses } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
+import { Notice } from "@/components/ui/notice";
 import { requireAdmin } from "@/lib/admin/require-admin";
 import { siteUrl } from "@/lib/site-url";
 import ar from "@/messages/ar.json";
@@ -33,8 +35,9 @@ export default async function QrPage({ params }: PageProps<"/admin/[id]/qr">) {
   return (
     <>
       <div className="flex flex-wrap items-center gap-3 print:hidden">
-        <Link href={`/admin/${cafeteria.id}`} className="text-sm text-blue-700 underline">
-          ← {cafeteria.name}
+        <Link href={`/admin/${cafeteria.id}`} className="inline-flex min-h-11 items-center gap-2 underline">
+          <Icon name="back" />
+          {cafeteria.name}
         </Link>
         <span className="ms-auto" />
         <a
@@ -42,38 +45,39 @@ export default async function QrPage({ params }: PageProps<"/admin/[id]/qr">) {
           download={`${cafeteria.slug}-qr.svg`}
           className={buttonClasses("secondary")}
         >
+          <Icon name="download" />
           {t("qr.download")}
         </a>
         <PrintButton label={t("qr.print")} />
         {isLocal && (
-          <p className="basis-full rounded-md bg-amber-50 px-3 py-2 text-sm text-amber-900">
-            {t("qr.localWarning", { url })}
-          </p>
+          <Notice tone="look">{t("qr.localWarning", { url })}</Notice>
         )}
       </div>
 
-      <article className="mx-auto flex w-full max-w-md flex-col items-center gap-4 rounded-2xl bg-white p-8 text-center shadow-sm print:max-w-none print:shadow-none">
-        <h1 className="text-3xl font-bold">{cafeteria.name}</h1>
-        <p className="text-2xl font-semibold">
-          {en.customer.poster.scan}
-          <span className="mx-2 text-neutral-300">·</span>
+      {/* The same signboard customers see on their phone. */}
+      <article className="mx-auto flex w-full max-w-md flex-col border-2 border-ink text-center [print-color-adjust:exact] print:max-w-none">
+        <h1 className="bg-sign px-6 py-8 text-3xl font-bold text-white">{cafeteria.name}</h1>
+        <p className="flex justify-between gap-4 bg-awning px-6 py-3 text-xl font-bold">
+          <span>{en.customer.poster.scan}</span>
           <span lang="ar" dir="rtl">
             {ar.customer.poster.scan}
           </span>
         </p>
         <div
-          className="w-full max-w-80 [&>svg]:h-auto [&>svg]:w-full"
+          className="mx-auto w-full max-w-80 py-6 print:max-w-md [&>svg]:h-auto [&>svg]:w-full"
           role="img"
           aria-label={url}
           dangerouslySetInnerHTML={{ __html: svg }}
         />
-        <p className="text-neutral-600">{en.customer.poster.hint}</p>
-        <p className="text-neutral-600" lang="ar" dir="rtl">
-          {ar.customer.poster.hint}
-        </p>
-        <p className="text-sm text-neutral-400" dir="ltr">
-          {url.replace(/^https?:\/\//, "")}
-        </p>
+        <div className="px-6 pb-6 text-lg">
+          <p>{en.customer.poster.hint}</p>
+          <p lang="ar" dir="rtl">
+            {ar.customer.poster.hint}
+          </p>
+          <p className="mt-3 font-semibold" dir="ltr">
+            {url.replace(/^https?:\/\//, "")}
+          </p>
+        </div>
       </article>
     </>
   );

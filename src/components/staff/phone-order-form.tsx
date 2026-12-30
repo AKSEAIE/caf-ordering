@@ -7,6 +7,10 @@ import { createPhoneOrder, type PhoneOrderError } from "@/app/staff/(shift)/phon
 import { QtyStepper } from "@/components/customer/qty-stepper";
 import { PaymentChoice } from "@/components/payment-choice";
 import { Button, buttonClasses } from "@/components/ui/button";
+import { Field, inputClass } from "@/components/ui/field";
+import { Icon } from "@/components/ui/icon";
+import { Notice } from "@/components/ui/notice";
+import { TopBar } from "@/components/ui/top-bar";
 import { addOne, cartTotal, pruneCart, removeOne, toOrderItems, type Cart } from "@/lib/cart";
 import { formatAed } from "@/lib/format";
 import { localized, type LocalizedText, type MenuItem } from "@/lib/menu";
@@ -83,22 +87,17 @@ export function PhoneOrderForm({ menu, acceptsCard }: { menu: MenuItem[]; accept
     setError(result.error);
   }
 
-  const field =
-    "w-full rounded-lg border border-neutral-300 px-3 py-2.5 text-lg outline-none focus:ring-2 focus:ring-blue-500";
-
   return (
     <>
-      <header className="order-first flex items-center justify-between gap-3 bg-neutral-100 px-4 py-3">
-        <h1 className="text-xl font-bold">{t("title")}</h1>
-        <Link href="/staff" className={buttonClasses("secondary")}>
+      <TopBar title={<h1>{t("title")}</h1>}>
+        <Link href="/staff" className={buttonClasses("bar")}>
           {t("cancel")}
         </Link>
-      </header>
+      </TopBar>
 
-      <div className="grid flex-1 gap-4 bg-white p-4 md:grid-cols-[1fr_20rem]">
-        <section className="flex flex-col gap-3">
-          <label className="flex flex-col gap-1 text-sm font-medium text-neutral-700">
-            {t("callerPhone")}
+      <main className="grid flex-1 md:grid-cols-[1fr_22rem]">
+        <section className="flex flex-col gap-4 p-4">
+          <Field label={t("callerPhone")}>
             <input
               autoFocus
               type="tel"
@@ -107,19 +106,17 @@ export function PhoneOrderForm({ menu, acceptsCard }: { menu: MenuItem[]; accept
               value={phone}
               onChange={(e) => void onPhoneChange(e.target.value)}
               placeholder="05X XXX XXXX"
-              className={`${field} text-start`}
+              className={`${inputClass} rtl:text-right`}
             />
-          </label>
+          </Field>
 
-          {lookup.state === "looking" && <p className="text-sm text-neutral-500">{t("looking")}</p>}
+          {lookup.state === "looking" && <p className="text-ink-soft">{t("looking")}</p>}
           {lookup.state === "found" && (
-            <div className="flex flex-wrap items-center gap-3 rounded-lg bg-blue-50 px-3 py-2">
-              <div className="min-w-0 flex-1 text-sm">
-                <p className="font-semibold text-blue-700">
-                  {t("regular", { count: lookup.regular.order_count })}
-                </p>
+            <div className="flex flex-wrap items-center gap-3 rounded bg-wash p-3">
+              <div className="min-w-0 flex-1">
+                <p className="font-bold">{t("regular", { count: lookup.regular.order_count })}</p>
                 {lookup.regular.last_order_items.length > 0 && (
-                  <p className="text-neutral-700">
+                  <p>
                     {t("lastOrder", {
                       items: lookup.regular.last_order_items
                         .map((i) => `${i.qty}× ${localized(i.name, locale)}`)
@@ -129,60 +126,59 @@ export function PhoneOrderForm({ menu, acceptsCard }: { menu: MenuItem[]; accept
                 )}
               </div>
               {lookup.regular.last_order_items.length > 0 && (
-                <Button onClick={() => repeatLast(lookup.regular)}>↻ {t("repeatLast")}</Button>
+                <Button variant="secondary" size="lg" onClick={() => repeatLast(lookup.regular)}>
+                  <Icon name="repeat" />
+                  {t("repeatLast")}
+                </Button>
               )}
             </div>
           )}
-          {lookup.state === "new" && (
-            <p className="rounded-lg bg-amber-50 px-3 py-2 text-sm text-amber-900">{t("newCaller")}</p>
-          )}
+          {lookup.state === "new" && <Notice tone="look">{t("newCaller")}</Notice>}
 
-          <div className="grid gap-3 sm:grid-cols-2">
-            <label className="flex flex-col gap-1 text-sm font-medium text-neutral-700">
-              {t("buildingFlat")}
+          <div className="grid gap-4 sm:grid-cols-2">
+            <Field label={t("buildingFlat")}>
               <input
                 value={buildingFlat}
                 maxLength={120}
                 onChange={(e) => setBuildingFlat(e.target.value)}
-                className={field}
+                className={inputClass}
               />
-            </label>
-            <label className="flex flex-col gap-1 text-sm font-medium text-neutral-700">
-              {t("name")}
-              <input value={name} maxLength={80} onChange={(e) => setName(e.target.value)} className={field} />
-            </label>
+            </Field>
+            <Field label={t("name")}>
+              <input value={name} maxLength={80} onChange={(e) => setName(e.target.value)} className={inputClass} />
+            </Field>
           </div>
 
-          <div className="flex flex-wrap gap-2">
+          <div className="grid grid-cols-[repeat(auto-fill,minmax(9rem,1fr))] gap-2">
             {menu.map((item) => (
               <button
                 key={item.id}
                 type="button"
                 disabled={!item.is_available}
                 onClick={() => setCart((c) => addOne(c, item.id))}
-                className="flex min-h-16 min-w-28 flex-col items-center justify-center rounded-lg border border-neutral-300 bg-neutral-100 px-3 py-2 active:bg-neutral-200 disabled:opacity-40"
+                className="flex min-h-18 flex-col items-start justify-between rounded border border-line-strong px-3 py-2 text-start hover:bg-wash active:bg-line disabled:border-line disabled:text-ink-soft"
               >
-                <span className="font-semibold">{localized(item.name, locale)}</span>
-                <span className="text-xs text-neutral-500">
-                  {item.is_available ? t("tapToAdd") : t("soldOut")}
+                <span className="text-lg leading-tight font-semibold">{localized(item.name, locale)}</span>
+                <span className="text-sm tabular-nums">
+                  {item.is_available ? formatAed(item.price_aed, locale) : t("soldOut")}
                 </span>
               </button>
             ))}
           </div>
         </section>
 
-        <aside className="flex flex-col gap-3 rounded-xl bg-neutral-100 p-4">
+        <aside className="flex flex-col gap-4 border-line p-4 max-md:border-t md:border-s">
           <h2 className="text-lg font-bold">{t("order")}</h2>
-          {Object.keys(cart).length === 0 && <p className="text-sm text-neutral-500">{t("empty")}</p>}
-          <ul className="flex flex-col gap-2">
+          {Object.keys(cart).length === 0 && <p className="text-ink-soft">{t("empty")}</p>}
+          <ul className="divide-y divide-line">
             {Object.entries(cart).map(([id, qty]) => {
               const item = byId.get(id)!;
               const itemName = localized(item.name, locale);
               return (
-                <li key={id} className="flex items-center gap-2">
+                <li key={id} className="flex items-center gap-2 py-2">
                   <span className="min-w-0 flex-1">
-                    {itemName}{" "}
-                    <span className="text-sm text-neutral-500">{formatAed(item.price_aed * qty, locale)}</span>
+                    <span className="block font-semibold">{itemName}</span>
+                    <span className="tabular-nums">{formatAed(item.price_aed * qty, locale)}</span>
                   </span>
                   <QtyStepper
                     qty={qty}
@@ -201,23 +197,21 @@ export function PhoneOrderForm({ menu, acceptsCard }: { menu: MenuItem[]; accept
             onChange={setPayment}
             acceptsCard={acceptsCard}
           />
-          <p className="font-bold">{t("total", { total: formatAed(total, locale) })}</p>
+          <p className="flex justify-between border-t-2 border-ink pt-3 text-lg font-bold">
+            <span>{t("total")}</span>
+            <span className="tabular-nums">{formatAed(total, locale)}</span>
+          </p>
 
-          {error && (
-            <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
-              {t(`errors.${error}`)}
-            </p>
-          )}
+          {error && <Notice tone="error">{t(`errors.${error}`)}</Notice>}
           <Button
             size="lg"
-            className="mt-auto"
             disabled={saving || Object.keys(cart).length === 0 || !phone || !buildingFlat.trim()}
             onClick={save}
           >
             {saving ? t("saving") : t("save")}
           </Button>
         </aside>
-      </div>
+      </main>
     </>
   );
 }

@@ -5,6 +5,8 @@ import { useTranslations } from "next-intl";
 import { useEffect, useState } from "react";
 import { signOut } from "@/app/staff/actions";
 import { Button, buttonClasses } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
+import { TopBar } from "@/components/ui/top-bar";
 import { BOARD_COLUMNS, groupBoard } from "@/lib/orders/board";
 import { StaffLanguageSelect } from "./language-select";
 import { OrderCard } from "./order-card";
@@ -20,31 +22,30 @@ export function Board() {
 
   return (
     <>
-      <header className="order-first flex flex-wrap items-center gap-3 bg-neutral-100 px-4 py-3">
-        <h1 className="text-xl font-bold">{t("board.title", { name: cafeteria.name })}</h1>
-        <div className="ms-auto flex items-center gap-2">
-          <StaffLanguageSelect />
-          <Link href="/staff/records" className={buttonClasses("secondary", "lg")}>
-            📒 {t("records.title")}
-          </Link>
-          <Link href="/staff/phone-order" className={buttonClasses("secondary", "lg")}>
-            {t("phoneOrder.open")}
-          </Link>
-          <form action={signOut}>
-            <Button type="submit" variant="secondary">
-              {t("signOut")}
-            </Button>
-          </form>
-        </div>
-      </header>
+      <TopBar title={<h1>{cafeteria.name}</h1>}>
+        <StaffLanguageSelect />
+        <Link href="/staff/records" className={buttonClasses("bar")}>
+          <Icon name="book" />
+          {t("records.title")}
+        </Link>
+        <Link href="/staff/phone-order" className={buttonClasses("bar")}>
+          <Icon name="phone" />
+          {t("phoneOrder.open")}
+        </Link>
+        <form action={signOut}>
+          <Button type="submit" variant="bar">
+            {t("signOut")}
+          </Button>
+        </form>
+      </TopBar>
 
-      <main className="grid flex-1 grid-cols-1 gap-3 p-3 md:grid-cols-3">
+      <main className="grid flex-1 grid-cols-1 divide-line max-md:divide-y md:grid-cols-3 md:divide-x">
         {BOARD_COLUMNS.map((column) => (
-          <section key={column} className="flex flex-col gap-3 rounded-xl bg-neutral-200/60 p-3">
-            <h2 className="font-semibold text-neutral-700">
+          <section key={column} className="flex flex-col gap-3 p-4">
+            <h2 className="text-lg font-bold">
               {t(`board.columns.${column}`, { count: columns[column].length })}
             </h2>
-            {columns[column].length === 0 && <p className="text-sm text-neutral-500">{t("board.empty")}</p>}
+            {columns[column].length === 0 && <p className="text-ink-soft">{t("board.empty")}</p>}
             {columns[column].map((order) => (
               <OrderCard
                 key={order.id}

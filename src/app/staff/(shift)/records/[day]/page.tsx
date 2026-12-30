@@ -3,13 +3,12 @@ import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { getLocale, getTranslations } from "next-intl/server";
 import { CloseDay } from "@/components/staff/close-day";
-import { DayStateBadge, DownloadLink, MoneyTotals, RecordsHeader } from "@/components/staff/records-ui";
+import { DayStateMark, DownloadLink, MoneyTotals, RecordsBar } from "@/components/staff/records-ui";
 import { buttonClasses } from "@/components/ui/button";
 import { formatDay, formatTime } from "@/lib/dates";
 import { formatAed } from "@/lib/format";
 import { localized } from "@/lib/menu";
 import { loadDays, loadOrders } from "@/lib/orders/load-records";
-import { PAYMENT_ICON } from "@/lib/orders/payment";
 import { dubaiDate } from "@/lib/orders/pilot-stats";
 import { dayState, isDay } from "@/lib/orders/records";
 import { getStaffContext } from "@/lib/staff";
@@ -44,13 +43,13 @@ export default async function DayPage({ params }: PageProps<"/staff/records/[day
 
   return (
     <>
-      <RecordsHeader title={formatDay(day, locale)} back={`/staff/records?month=${day.slice(0, 7)}`}>
+      <RecordsBar title={formatDay(day, locale)} back={`/staff/records?month=${day.slice(0, 7)}`}>
         <DownloadLink from={day} to={day} />
-      </RecordsHeader>
-      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-4 p-4">
-        <section className="flex flex-wrap items-center gap-3 rounded-xl bg-white p-4 shadow-sm">
-          <DayStateBadge state={state} />
-          <p className="min-w-40 flex-1">
+      </RecordsBar>
+      <main className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 p-4">
+        <section className="flex flex-wrap items-center gap-3">
+          {state !== "closed" && <DayStateMark state={state} />}
+          <p className="min-w-40 flex-1 text-lg">
             {state === "closed"
               ? t("closedAt", { time: closedTime })
               : t(`stateHint.${state}`, { count: state === "open" ? record.open : record.late_orders })}
@@ -63,59 +62,58 @@ export default async function DayPage({ params }: PageProps<"/staff/records/[day
           {(state === "ready" || state === "reopened") && <CloseDay day={day} again={state === "reopened"} />}
         </section>
 
-        <MoneyTotals delivered={record.delivered} cash={record.cash_aed} card={record.card_aed} />
-        <p className="text-sm text-neutral-600">
-          {t("breakdown", {
-            link: record.link,
-            phone: record.phone,
-            rejected: record.rejected,
-            cancelled: record.cancelled,
-          })}
-        </p>
+        <div className="flex flex-col gap-2">
+          <MoneyTotals delivered={record.delivered} cash={record.cash_aed} card={record.card_aed} />
+          <p className="text-ink-soft">
+            {t("breakdown", {
+              link: record.link,
+              phone: record.phone,
+              rejected: record.rejected,
+              cancelled: record.cancelled,
+            })}
+          </p>
+        </div>
 
-        <div className="overflow-x-auto rounded-xl bg-white shadow-sm">
-          <table className="w-full text-sm">
-            <thead className="border-b border-neutral-200 text-neutral-600">
-              <tr>
+        <div className="overflow-x-auto">
+          <table className="w-full">
+            <thead>
+              <tr className="border-b-2 border-ink">
                 {(["number", "time", "customer", "items", "payment", "amount", "status"] as const).map((key) => (
-                  <th key={key} className={`px-3 py-2 font-medium ${key === "amount" ? "text-end" : "text-start"}`}>
+                  <th key={key} className={`py-2 pe-4 font-semibold ${key === "amount" ? "text-end" : "text-start"}`}>
                     {t(`columns.${key}`)}
                   </th>
                 ))}
               </tr>
             </thead>
-            <tbody>
+            <tbody className="divide-y divide-line">
               {orders.map((o) => {
                 const lost = o.status === "rejected" || o.status === "cancelled";
                 return (
-                  <tr
-                    key={o.short_number}
-                    className={`border-b border-neutral-100 align-top last:border-0 ${lost ? "text-neutral-500" : ""}`}
-                  >
-                    <td className="px-3 py-2 font-bold tabular-nums">{o.short_number}</td>
-                    <td className="px-3 py-2 whitespace-nowrap">
+                  <tr key={o.short_number} className={`align-top ${lost ? "text-ink-soft" : ""}`}>
+                    <td className="py-3 pe-4 text-lg font-bold tabular-nums">{o.short_number}</td>
+                    <td className="py-3 pe-4 whitespace-nowrap">
                       {formatTime(o.created_at, locale)}
-                      <br />
-                      <span className="text-neutral-500">{ts(`source.${o.source}`)}</span>
+                      <span className="block text-sm text-ink-soft">{ts(`source.${o.source}`)}</span>
                     </td>
-                    <td className="px-3 py-2">
-                      {o.customer_name && <>{o.customer_name} · </>}
-                      <span dir="ltr">{o.customer_phone}</span>
-                      <br />
-                      <span className="text-neutral-500">{o.building_flat}</span>
+                    <td className="py-3 pe-4">
+                      {o.customer_name && <span className="block font-semibold">{o.customer_name}</span>}
+                      <span className="block">{o.building_flat}</span>
+                      <span dir="ltr" className="tabular-nums">
+                        {o.customer_phone}
+                      </span>
                     </td>
-                    <td className="px-3 py-2">
-                      {o.order_items
-                        .map((i) => `${i.qty}× ${localized(i.name, locale)}`)
-                        .join(tc("listSeparator"))}
+                    <td className="py-3 pe-4">
+                      {o.order_items.map((item, i) => (
+                        <span key={i} className="block">
+                          {item.qty}× {localized(item.name, locale)}
+                        </span>
+                      ))}
                     </td>
-                    <td className="px-3 py-2 whitespace-nowrap">
-                      {PAYMENT_ICON[o.payment]} {tc(`payment.${o.payment}`)}
-                    </td>
-                    <td className={`px-3 py-2 text-end font-semibold tabular-nums ${lost ? "line-through" : ""}`}>
+                    <td className="py-3 pe-4 whitespace-nowrap">{tc(`payment.${o.payment}`)}</td>
+                    <td className={`py-3 pe-4 text-end font-bold tabular-nums ${lost ? "line-through" : ""}`}>
                       {formatAed(o.total_aed, locale)}
                     </td>
-                    <td className="px-3 py-2">{ts(`status.${o.status}`)}</td>
+                    <td className="py-3">{ts(`status.${o.status}`)}</td>
                   </tr>
                 );
               })}

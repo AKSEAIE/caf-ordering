@@ -2,6 +2,8 @@
 
 import { useTranslations } from "next-intl";
 import { useActionState, useEffect, useRef, startTransition, type ReactNode } from "react";
+import { Icon } from "@/components/ui/icon";
+import { Notice } from "@/components/ui/notice";
 import type { ActionState } from "@/app/admin/actions";
 
 const IDLE: ActionState = { status: "idle" };
@@ -49,13 +51,12 @@ export function ActionForm({
         {children}
       </fieldset>
       {state.status === "error" && state.error && (
-        <p role="alert" className="basis-full rounded-md bg-red-50 px-3 py-1.5 text-sm text-red-700">
-          {t(`errors.${state.error}`)}
-        </p>
+        <Notice tone="error">{t(`errors.${state.error}`)}</Notice>
       )}
       {state.status === "saved" && !quiet && (
-        <p role="status" className="basis-full text-sm font-medium text-green-700">
-          ✓ {t("saved")}
+        <p role="status" className="flex basis-full items-center gap-2 font-semibold text-go">
+          <Icon name="check" />
+          {t("saved")}
         </p>
       )}
     </form>

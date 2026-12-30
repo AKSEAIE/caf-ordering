@@ -9,7 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function StaffLoginPage() {
   return (
-    <main className="flex min-h-dvh flex-col items-center justify-center gap-6 bg-neutral-100 p-6">
+    <main className="mx-auto flex w-full max-w-sm flex-col items-start gap-8 px-4 pt-[12vh] pb-6">
       <StaffLanguageSelect />
       <LoginForm />
     </main>

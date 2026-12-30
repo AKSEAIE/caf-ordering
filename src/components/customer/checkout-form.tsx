@@ -7,6 +7,9 @@ import { useMemo, useState } from "react";
 import { placeOrder, type PlaceOrderError } from "@/app/[slug]/checkout/actions";
 import { PaymentChoice } from "@/components/payment-choice";
 import { Button, buttonClasses } from "@/components/ui/button";
+import { Field, inputClass, labelClass } from "@/components/ui/field";
+import { Icon } from "@/components/ui/icon";
+import { Notice } from "@/components/ui/notice";
 import { cartTotal, pruneCart, toOrderItems } from "@/lib/cart";
 import { formatAed } from "@/lib/format";
 import { storageKeys, writeStored } from "@/lib/local-store";
@@ -116,63 +119,66 @@ export function CheckoutForm({
 
   if (isEmpty && !pending) {
     return (
-      <main className="flex flex-1 flex-col items-center justify-center gap-4 p-6">
-        <p className="text-neutral-600">{t("empty")}</p>
-        <Link href={`/${slug}`} className={buttonClasses("secondary")}>
+      <main className="flex flex-1 flex-col items-start gap-4 px-4 pt-6">
+        <h2 className="text-xl font-bold">{t("title")}</h2>
+        <p>{t("empty")}</p>
+        <Link href={`/${slug}`} className={buttonClasses()}>
           {t("backToMenu")}
         </Link>
       </main>
     );
   }
 
-  const field =
-    "w-full rounded-lg border border-neutral-300 px-3 py-2.5 text-base outline-none focus:ring-2 focus:ring-blue-500";
-
   return (
-    <form onSubmit={submit} className="flex flex-1 flex-col gap-4 px-4 pt-4 pb-28">
-      <h2 className="text-xl font-bold">{t("title")}</h2>
-
-      <ul className="flex flex-col gap-2 rounded-xl border border-neutral-200 p-3">
-        {Object.entries(lines).map(([id, qty]) => {
-          const item = byId.get(id)!;
-          const name = localized(item.name, locale);
-          return (
-            <li key={id} className="flex items-center gap-3">
-              <div className="min-w-0 flex-1">
-                <p className="font-medium">{name}</p>
-                <p className="text-sm text-neutral-600">{formatAed(item.price_aed * qty, locale)}</p>
-              </div>
-              <QtyStepper
-                qty={qty}
-                onAdd={() => add(id)}
-                onRemove={() => remove(id)}
-                addLabel={t("increase", { name })}
-                removeLabel={t("decrease", { name })}
-              />
-            </li>
-          );
-        })}
-        <li className="flex justify-between border-t border-neutral-200 pt-2 font-bold">
+    <form onSubmit={submit} className="flex flex-1 flex-col gap-5 px-4 pt-3 pb-28">
+      <div>
+        <Link href={`/${slug}`} className="inline-flex min-h-11 items-center gap-2 underline">
+          <Icon name="back" />
+          {t("backToMenu")}
+        </Link>
+        <h2 className="text-xl font-bold">{t("title")}</h2>
+        <ul className="divide-y divide-line">
+          {Object.entries(lines).map(([id, qty]) => {
+            const item = byId.get(id)!;
+            const name = localized(item.name, locale);
+            return (
+              <li key={id} className="flex items-center gap-3 py-3">
+                <div className="min-w-0 flex-1">
+                  <p className="text-lg font-semibold">{name}</p>
+                  <p className="tabular-nums">{formatAed(item.price_aed * qty, locale)}</p>
+                </div>
+                <QtyStepper
+                  qty={qty}
+                  onAdd={() => add(id)}
+                  onRemove={() => remove(id)}
+                  addLabel={t("increase", { name })}
+                  removeLabel={t("decrease", { name })}
+                />
+              </li>
+            );
+          })}
+        </ul>
+        <p className="flex justify-between border-t-2 border-ink pt-3 text-lg font-bold">
           <span>{t("total")}</span>
-          <span>{formatAed(total, locale)}</span>
-        </li>
-      </ul>
+          <span className="tabular-nums">{formatAed(total, locale)}</span>
+        </p>
+      </div>
 
       <fieldset className="flex flex-col gap-2">
-        <legend className="mb-1 text-sm font-medium text-neutral-700">{t("locationLabel")}</legend>
+        <legend className={`mb-1 ${labelClass}`}>{t("locationLabel")}</legend>
         <MapPicker value={details.pin} onChange={(pin) => update({ pin })} flyTarget={flyTarget} />
-        <div className="flex items-center justify-between gap-2 text-sm">
-          <span className="text-neutral-600">
+        <div className="flex items-center justify-between gap-3">
+          <span className="text-sm text-ink-soft">
             {locate === "failed" ? t("locationFailed") : t("locationHint")}
           </span>
-          <Button variant="secondary" onClick={locateMe} disabled={locate === "locating"}>
+          <Button variant="secondary" className="shrink-0" onClick={locateMe} disabled={locate === "locating"}>
+            <Icon name="pin" />
             {locate === "locating" ? t("locating") : t("useMyLocation")}
           </Button>
         </div>
       </fieldset>
 
-      <label className="flex flex-col gap-1 text-sm font-medium text-neutral-700">
-        {t("buildingFlat")}
+      <Field label={t("buildingFlat")}>
         <input
           required
           maxLength={120}
@@ -180,24 +186,22 @@ export function CheckoutForm({
           onChange={(e) => update({ buildingFlat: e.target.value })}
           placeholder={t("buildingFlatPlaceholder")}
           autoComplete="address-line1"
-          className={field}
+          className={inputClass}
         />
-      </label>
+      </Field>
 
-      <label className="flex flex-col gap-1 text-sm font-medium text-neutral-700">
-        {t("name")}
+      <Field label={t("name")}>
         <input
           required
           maxLength={80}
           value={details.name}
           onChange={(e) => update({ name: e.target.value })}
           autoComplete="name"
-          className={field}
+          className={inputClass}
         />
-      </label>
+      </Field>
 
-      <label className="flex flex-col gap-1 text-sm font-medium text-neutral-700">
-        {t("phone")}
+      <Field label={t("phone")}>
         <input
           required
           type="tel"
@@ -207,29 +211,32 @@ export function CheckoutForm({
           onChange={(e) => update({ phone: e.target.value })}
           placeholder={t("phonePlaceholder")}
           autoComplete="tel"
-          className={`${field} text-start`}
+          className={`${inputClass} rtl:text-right`}
         />
-      </label>
+      </Field>
 
-      <div className="flex flex-col gap-1">
+      <div className="flex flex-col gap-2">
         <PaymentChoice
           label={t("payment")}
           value={payment}
           onChange={(method) => update({ payment: method })}
           acceptsCard={acceptsCard}
         />
-        {payment === "card" && <p className="text-sm text-neutral-600">{t("cardHint")}</p>}
+        {payment === "card" && <p>{t("cardHint")}</p>}
       </div>
 
-      {error && (
-        <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700">
-          {t(`errors.${error}`)}
-        </p>
-      )}
+      {error && <Notice tone="error">{t(`errors.${error}`)}</Notice>}
 
-      <div className="fixed inset-x-0 bottom-0 mx-auto w-full max-w-md bg-white/90 p-4">
+      <div className="fixed inset-x-0 bottom-0 z-[1000] mx-auto w-full max-w-md border-t border-line bg-white p-3">
         <Button type="submit" size="lg" className="w-full" disabled={pending}>
-          {pending ? t("placing") : t("placeOrder", { total: formatAed(total, locale) })}
+          {pending ? (
+            t("placing")
+          ) : (
+            <>
+              {t("placeOrder")}
+              <span className="ms-auto tabular-nums">{formatAed(total, locale)}</span>
+            </>
+          )}
         </Button>
       </div>
     </form>

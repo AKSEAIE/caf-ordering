@@ -3,10 +3,12 @@
 import { useLocale, useTranslations } from "next-intl";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
+import { Icon } from "@/components/ui/icon";
+import { Notice } from "@/components/ui/notice";
+import { Tag } from "@/components/ui/tag";
 import { formatAed } from "@/lib/format";
 import { localized } from "@/lib/menu";
 import { elapsedMinutes, mapsUrl, needsAttention, type BoardOrder } from "@/lib/orders/board";
-import { PAYMENT_ICON } from "@/lib/orders/payment";
 import type { OrderStatus } from "@/lib/orders/status";
 
 // Big icon over the label, so long labels (Hindi, Malayalam) wrap as a
@@ -41,108 +43,113 @@ export function OrderCard({
     setFailed(!ok);
   }
 
+  const alerting = needsAttention(order);
+
   return (
-    <article
-      className={`flex flex-col gap-1.5 rounded-xl bg-white p-3 shadow-sm ${
-        needsAttention(order) ? "border-2 border-red-500" : "border border-neutral-200"
-      }`}
-    >
-      <header className="flex items-center gap-2">
-        <span className="text-xl font-bold tabular-nums">{t("number", { number: order.short_number })}</span>
-        <span
-          className={`rounded-full px-2.5 py-0.5 text-sm ${
-            order.source === "link" ? "bg-blue-100 text-blue-700" : "bg-neutral-200 text-neutral-700"
-          }`}
-        >
+    <article className={`overflow-hidden rounded border-2 bg-white ${alerting ? "border-sign" : "border-line-strong"}`}>
+      <header className={`flex items-center gap-3 px-3 py-1 ${alerting ? "bg-sign text-white" : "bg-wash"}`}>
+        <span className="text-2xl font-bold tabular-nums">{t("number", { number: order.short_number })}</span>
+        <span className="flex items-center gap-1.5 font-semibold">
+          {order.source === "phone" && <Icon name="phone" />}
           {ts(order.source)}
         </span>
-        <span className="ms-auto text-sm text-neutral-500">
+        <span className="ms-auto tabular-nums">
           {minutes === 0 ? t("justNow") : t("minutes", { count: minutes })}
         </span>
       </header>
 
-      <ul className="text-base">
-        {order.order_items.map((item, i) => (
-          <li key={i}>
-            <span className="font-semibold tabular-nums">{item.qty}×</span> {localized(item.name, locale)}
-          </li>
-        ))}
-      </ul>
+      <div className="flex flex-col gap-2 p-3">
+        <ul className="text-lg font-semibold">
+          {order.order_items.map((item, i) => (
+            <li key={i}>
+              <span className="tabular-nums">{item.qty}×</span> {localized(item.name, locale)}
+            </li>
+          ))}
+        </ul>
 
-      <p className="text-sm text-neutral-600">
-        {order.building_flat}
-        {order.lat !== null && order.lng !== null && (
-          <>
-            {" · "}
-            <a href={mapsUrl(order.lat, order.lng)} target="_blank" rel="noreferrer" className="text-blue-700 underline">
-              {t("pin")}
+        <div>
+          <p className="flex flex-wrap items-center gap-x-3">
+            {order.building_flat}
+            {order.lat !== null && order.lng !== null && (
+              <a
+                href={mapsUrl(order.lat, order.lng)}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex min-h-11 items-center gap-1 underline"
+              >
+                <Icon name="pin" />
+                {t("pin")}
+              </a>
+            )}
+          </p>
+          <p className="flex flex-wrap items-center gap-x-3">
+            {order.customer_name}
+            <a href={`tel:${order.customer_phone}`} dir="ltr" className="inline-flex min-h-11 items-center underline">
+              {order.customer_phone}
             </a>
-          </>
-        )}
-      </p>
-      <p className="text-sm text-neutral-600" dir="ltr">
-        <a href={`tel:${order.customer_phone}`} className="underline">
-          {order.customer_phone}
-        </a>
-        {order.customer_name ? ` · ${order.customer_name}` : ""}
-      </p>
-      <p
-        className={`font-semibold ${
-          order.payment === "card" ? "self-start rounded-md bg-violet-100 px-2 py-0.5 text-violet-900" : ""
-        }`}
-      >
-        <span aria-hidden>{PAYMENT_ICON[order.payment]}</span>{" "}
-        {t("total", { payment: tp(order.payment), total: formatAed(order.total_aed, locale) })}
-      </p>
-      {order.payment === "card" && order.status === "accepted" && (
-        <p className="text-sm font-semibold text-violet-900">{t("bringMachine")}</p>
-      )}
-
-      {failed && <p role="alert" className="text-sm text-red-700">{t("updateFailed")}</p>}
-
-      {isNew && (
-        <div className="mt-1 grid grid-cols-2 gap-2">
-          <Button variant="success" size="lg" className={STACKED} disabled={busy} onClick={() => move("accepted")}>
-            <span className="text-2xl leading-none" aria-hidden>
-              ✓
-            </span>
-            {t("accept")}
-          </Button>
-          <Button
-            variant={confirmReject ? "danger" : "secondary"}
-            className={STACKED}
-            size="lg"
-            disabled={busy}
-            onClick={() => (confirmReject ? move("rejected") : setConfirmReject(true))}
-            onBlur={() => setConfirmReject(false)}
-          >
-            <span className="text-2xl leading-none" aria-hidden>
-              ✕
-            </span>
-            {confirmReject ? t("confirmReject") : t("reject")}
-          </Button>
+          </p>
         </div>
-      )}
-      {order.status === "accepted" && (
-        <Button size="lg" className="mt-1" disabled={busy} onClick={() => move("out_for_delivery")}>
-          🛵 {t("outForDelivery")}
-        </Button>
-      )}
-      {order.status === "out_for_delivery" && (
-        <Button variant="success" size="lg" className="mt-1" disabled={busy} onClick={() => move("delivered")}>
-          ✓ {t("delivered")}
-        </Button>
-      )}
-      {(order.status === "accepted" || order.status === "out_for_delivery") && (
-        <Button
-          variant={confirmCancel ? "danger" : "secondary"}
-          disabled={busy}
-          onClick={() => (confirmCancel ? move("cancelled") : setConfirmCancel(true))}
-          onBlur={() => setConfirmCancel(false)}
-        >
-          ✕ {confirmCancel ? t("confirmCancel") : t("cancel")}
-        </Button>
-      )}
+
+        <p className="flex items-center gap-2 border-t border-line pt-2 text-lg font-bold">
+          {order.payment === "card" ? (
+            <Tag tone="look">
+              <Icon name="card" />
+              {tp("card")}
+            </Tag>
+          ) : (
+            <>
+              <Icon name="cash" />
+              {tp("cash")}
+            </>
+          )}
+          <span className="ms-auto tabular-nums">{formatAed(order.total_aed, locale)}</span>
+        </p>
+        {order.payment === "card" && order.status === "accepted" && <Notice tone="look">{t("bringMachine")}</Notice>}
+
+        {failed && <Notice tone="error">{t("updateFailed")}</Notice>}
+
+        {isNew && (
+          <div className="grid grid-cols-2 gap-3">
+            <Button variant="success" size="lg" className={STACKED} disabled={busy} onClick={() => move("accepted")}>
+              <Icon name="check" className="size-7" />
+              {t("accept")}
+            </Button>
+            <Button
+              variant={confirmReject ? "danger" : "secondary"}
+              className={STACKED}
+              size="lg"
+              disabled={busy}
+              onClick={() => (confirmReject ? move("rejected") : setConfirmReject(true))}
+              onBlur={() => setConfirmReject(false)}
+            >
+              <Icon name="cross" className="size-7" />
+              {confirmReject ? t("confirmReject") : t("reject")}
+            </Button>
+          </div>
+        )}
+        {order.status === "accepted" && (
+          <Button size="lg" disabled={busy} onClick={() => move("out_for_delivery")}>
+            <Icon name="scooter" className="size-6" />
+            {t("outForDelivery")}
+          </Button>
+        )}
+        {order.status === "out_for_delivery" && (
+          <Button variant="success" size="lg" disabled={busy} onClick={() => move("delivered")}>
+            <Icon name="check" className="size-6" />
+            {t("delivered")}
+          </Button>
+        )}
+        {(order.status === "accepted" || order.status === "out_for_delivery") && (
+          <Button
+            variant={confirmCancel ? "danger" : "secondary"}
+            disabled={busy}
+            onClick={() => (confirmCancel ? move("cancelled") : setConfirmCancel(true))}
+            onBlur={() => setConfirmCancel(false)}
+          >
+            {confirmCancel ? t("confirmCancel") : t("cancel")}
+          </Button>
+        )}
+      </div>
     </article>
   );
 }

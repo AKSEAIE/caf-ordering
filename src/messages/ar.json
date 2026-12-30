@@ -18,7 +18,7 @@
   },
   "customer": {
     "header": {
-      "open": "مفتوح · التوصيل خلال {min}–{max} دقيقة",
+      "open": "مفتوح، التوصيل خلال {min}–{max} دقيقة",
       "closed": "مغلق الآن"
     },
     "menu": {
@@ -27,7 +27,7 @@
       "soldOut": "نفدت الكمية",
       "noResults": "لا توجد أصناف مطابقة لبحثك",
       "closedBanner": "الكافتيريا مغلقة الآن. يمكنك تصفح القائمة.",
-      "cartSummary": "{count, plural, zero {لا أصناف} one {صنف واحد} two {صنفان} few {# أصناف} many {# صنفًا} other {# صنف}} · {total}",
+      "cartSummary": "{count, plural, zero {لا أصناف} one {صنف واحد} two {صنفان} few {# أصناف} many {# صنفًا} other {# صنف}}",
       "viewCart": "عرض السلة",
       "trackOrder": "تتبع طلبك الأخير"
     },
@@ -48,7 +48,7 @@
       "name": "اسمك",
       "phone": "رقم الهاتف",
       "phonePlaceholder": "05X XXX XXXX",
-      "placeOrder": "أرسل الطلب · {total}",
+      "placeOrder": "أرسل الطلب",
       "placing": "جارٍ إرسال طلبك…",
       "errors": {
         "invalid_items": "بعض الأصناف لم تعد متوفرة. يرجى مراجعة طلبك.",
@@ -87,13 +87,13 @@
         "onTheWay": "في الطريق",
         "delivered": "تم التوصيل"
       },
-      "summary": "الطلب رقم {number} · {payment} · {total}",
       "call": "اتصل بالكافتيريا",
-      "orderAgain": "اطلب مرة أخرى"
+      "orderAgain": "اطلب مرة أخرى",
+      "number": "الطلب رقم {number}"
     },
     "poster": {
       "scan": "امسح للطلب",
-      "hint": "توصيل إلى شقتك · الدفع عند الباب"
+      "hint": "توصيل إلى شقتك. الدفع عند الباب"
     }
   }
 }

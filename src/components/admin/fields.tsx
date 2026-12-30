@@ -1,19 +1,7 @@
 import { getTranslations } from "next-intl/server";
+import { Field, inputClass, labelClass } from "@/components/ui/field";
 import { LOCALES } from "@/i18n/locale";
 import type { LocalizedText } from "@/lib/menu";
-
-export const inputClass =
-  "w-full rounded-md border border-neutral-300 bg-white px-2.5 py-1.5 outline-none focus:ring-2 focus:ring-blue-500";
-
-export function Field({ label, hint, children }: { label: string; hint?: string; children: React.ReactNode }) {
-  return (
-    <label className="flex min-w-0 flex-col gap-1 text-sm font-medium text-neutral-700">
-      {label}
-      {children}
-      {hint && <span className="text-xs font-normal text-neutral-500">{hint}</span>}
-    </label>
-  );
-}
 
 type CafeteriaDefaults = {
   name: string;
@@ -30,7 +18,7 @@ export async function CafeteriaFields({ value }: { value?: CafeteriaDefaults }) 
   const t = await getTranslations("admin.cafeteria");
   const tc = await getTranslations("common.languageName");
   return (
-    <div className="grid gap-3 sm:grid-cols-2">
+    <div className="grid gap-4 sm:grid-cols-2">
       <Field label={t("name")}>
         <input name="name" required maxLength={80} defaultValue={value?.name} className={inputClass} />
       </Field>
@@ -47,8 +35,8 @@ export async function CafeteriaFields({ value }: { value?: CafeteriaDefaults }) 
       <Field label={t("phone")}>
         <input name="phone" type="tel" defaultValue={value?.phone ?? ""} dir="ltr" className={inputClass} />
       </Field>
-      <fieldset className="flex flex-col gap-1 text-sm font-medium text-neutral-700">
-        <legend className="mb-1">{t("minutes")}</legend>
+      <fieldset>
+        <legend className={`mb-1 ${labelClass}`}>{t("minutes")}</legend>
         <div className="flex items-center gap-2">
           <input
             name="delivery_minutes_min"
@@ -82,12 +70,12 @@ export async function CafeteriaFields({ value }: { value?: CafeteriaDefaults }) 
           ))}
         </select>
       </Field>
-      <label className="flex items-center gap-2 self-end pb-1.5 text-sm font-medium">
-        <input name="is_open" type="checkbox" defaultChecked={value?.is_open ?? true} className="size-5" />
+      <label className={`flex min-h-12 items-center gap-3 self-end ${labelClass}`}>
+        <input name="is_open" type="checkbox" defaultChecked={value?.is_open ?? true} className="size-6 accent-ink" />
         {t("isOpen")}
       </label>
-      <label className="flex items-center gap-2 self-end pb-1.5 text-sm font-medium">
-        <input name="accepts_card" type="checkbox" defaultChecked={value?.accepts_card ?? true} className="size-5" />
+      <label className={`flex min-h-12 items-center gap-3 self-end ${labelClass}`}>
+        <input name="accepts_card" type="checkbox" defaultChecked={value?.accepts_card ?? true} className="size-6 accent-ink" />
         {t("acceptsCard")}
       </label>
     </div>
@@ -108,7 +96,7 @@ export async function MenuItemFields({ value }: { value?: MenuItemDefaults }) {
   const name = (lang: string) => (value?.name as Record<string, string> | undefined)?.[lang] ?? "";
   return (
     <>
-      <div className="grid gap-2 sm:grid-cols-[2fr_2fr_1.5fr_1.5fr_6rem_4.5rem]">
+      <div className="grid gap-4 sm:grid-cols-2">
         <Field label={t("nameEn")}>
           <input name="name_en" required maxLength={80} defaultValue={name("en")} className={inputClass} />
         </Field>
@@ -148,9 +136,9 @@ export async function MenuItemFields({ value }: { value?: MenuItemDefaults }) {
           <input name="sort_order" type="number" defaultValue={value?.sort_order ?? 0} className={inputClass} />
         </Field>
       </div>
-      <details className="text-sm">
-        <summary className="cursor-pointer text-neutral-600">{t("staffNames")}</summary>
-        <div className="mt-2 grid gap-2 sm:grid-cols-3">
+      <details>
+        <summary className="inline-flex min-h-11 items-center underline">{t("staffNames")}</summary>
+        <div className="mt-2 grid gap-4 sm:grid-cols-3">
           {LOCALES.staff
             .filter((lang) => lang !== "en")
             .map((lang) => (
