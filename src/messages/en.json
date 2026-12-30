@@ -14,7 +14,9 @@
     "payment": {
       "cash": "Cash",
       "card": "Card machine"
-    }
+    },
+    "loadFailed": "This page couldn’t load. Check your internet, then try again.",
+    "tryAgain": "Try again"
   },
   "customer": {
     "header": {
