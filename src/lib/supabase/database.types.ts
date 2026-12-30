@@ -7,14 +7,14 @@ export type Database = {
           Tables: {
             "cafeterias": {
                   Row: {
-                    "created_at": string,"customer_langs": (string)[],"default_staff_lang": string,"delivery_minutes_max": number,"delivery_minutes_min": number,"id": string,"is_open": boolean,"logo_url": string | null,"name": string,"phone": string | null,"slug": string
+                    "accepts_card": boolean,"created_at": string,"customer_langs": (string)[],"default_staff_lang": string,"delivery_minutes_max": number,"delivery_minutes_min": number,"id": string,"is_open": boolean,"logo_url": string | null,"name": string,"phone": string | null,"slug": string
                   }
                   ComputedFields: never
                   Insert: {
-                    "created_at"?: string,"customer_langs"?: (string)[],"default_staff_lang"?: string,"delivery_minutes_max"?: number,"delivery_minutes_min"?: number,"id"?: string,"is_open"?: boolean,"logo_url"?: string | null,"name": string,"phone"?: string | null,"slug": string
+                    "accepts_card"?: boolean,"created_at"?: string,"customer_langs"?: (string)[],"default_staff_lang"?: string,"delivery_minutes_max"?: number,"delivery_minutes_min"?: number,"id"?: string,"is_open"?: boolean,"logo_url"?: string | null,"name": string,"phone"?: string | null,"slug": string
                   }
                   Update: {
-                    "created_at"?: string,"customer_langs"?: (string)[],"default_staff_lang"?: string,"delivery_minutes_max"?: number,"delivery_minutes_min"?: number,"id"?: string,"is_open"?: boolean,"logo_url"?: string | null,"name"?: string,"phone"?: string | null,"slug"?: string
+                    "accepts_card"?: boolean,"created_at"?: string,"customer_langs"?: (string)[],"default_staff_lang"?: string,"delivery_minutes_max"?: number,"delivery_minutes_min"?: number,"id"?: string,"is_open"?: boolean,"logo_url"?: string | null,"name"?: string,"phone"?: string | null,"slug"?: string
                   }
                   Relationships: [
                     
@@ -138,7 +138,7 @@ isOneToOne: false
           }
           Functions: {
             "create_phone_order":
-{ Args: { "p_building_flat": string,"p_items": Json,"p_name"?: string,"p_phone": string }; Returns: Json
+{ Args: { "p_building_flat": string,"p_items": Json,"p_name"?: string,"p_payment"?: string,"p_phone": string }; Returns: Json
                            },
 "daily_order_counts":
 { Args: { "p_cafeteria_id": string,"p_days"?: number }; Returns: {
@@ -152,7 +152,7 @@ isOneToOne: false
 { Args: { "p_phone": string }; Returns: Json
                            },
 "place_order":
-{ Args: { "p_building_flat": string,"p_items": Json,"p_lat"?: number,"p_lng"?: number,"p_name": string,"p_phone": string,"p_slug": string }; Returns: Json
+{ Args: { "p_building_flat": string,"p_items": Json,"p_lat"?: number,"p_lng"?: number,"p_name": string,"p_payment"?: string,"p_phone": string,"p_slug": string }; Returns: Json
                            }
           }
           Enums: {
