@@ -1,8 +1,6 @@
 import type { ReactNode } from "react";
-import { getTranslations } from "next-intl/server";
-import { signOut } from "../actions";
+import { redirect } from "next/navigation";
 import { ShiftProvider } from "@/components/staff/shift-provider";
-import { Button } from "@/components/ui/button";
 import { ACTIVE_STATUSES, BOARD_SELECT, type BoardOrder } from "@/lib/orders/board";
 import { getStaffContext } from "@/lib/staff";
 import { createClient } from "@/lib/supabase/server";
@@ -12,19 +10,7 @@ import { createClient } from "@/lib/supabase/server";
 export default async function ShiftLayout({ children }: { children: ReactNode }) {
   const { cafeteria } = await getStaffContext();
 
-  if (!cafeteria) {
-    const t = await getTranslations("staff");
-    return (
-      <main className="mx-auto flex w-full max-w-sm flex-col items-start gap-4 px-4 pt-[12vh]">
-        <p className="text-lg">{t("notLinked")}</p>
-        <form action={signOut}>
-          <Button type="submit" variant="secondary">
-            {t("signOut")}
-          </Button>
-        </form>
-      </main>
-    );
-  }
+  if (!cafeteria) redirect("/staff/setup");
 
   const supabase = await createClient();
   const { data, error } = await supabase
@@ -36,7 +22,7 @@ export default async function ShiftLayout({ children }: { children: ReactNode })
   if (error) throw error;
 
   return (
-    <ShiftProvider cafeteria={{ id: cafeteria.id, name: cafeteria.name }} initialOrders={data as BoardOrder[]}>
+    <ShiftProvider cafeteria={{ id: cafeteria.id, name: cafeteria.name, isOpen: cafeteria.is_open }} initialOrders={data as BoardOrder[]}>
       {children}
     </ShiftProvider>
   );

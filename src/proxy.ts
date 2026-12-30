@@ -3,6 +3,7 @@ import { AREA_HEADER, areaForPath } from "@/i18n/locale";
 import { refreshSession } from "@/lib/supabase/proxy";
 
 const LOGIN = { staff: "/staff/login", admin: "/admin/login" } as const;
+const SIGNED_OUT = new Set<string>([...Object.values(LOGIN), "/staff/signup", "/staff/forgot", "/staff/confirm"]);
 
 // 1. Tags each request with its area (customer / staff / admin) so the i18n
 //    config reads that area's language cookie.
@@ -18,10 +19,9 @@ export async function proxy(request: NextRequest) {
   if (area === "customer") return next();
 
   const { response, userId } = await refreshSession(request, next);
-  const login = LOGIN[area];
-  if (!userId && pathname !== login) {
+  if (!userId && !SIGNED_OUT.has(pathname)) {
     const url = request.nextUrl.clone();
-    url.pathname = login;
+    url.pathname = LOGIN[area];
     url.search = "";
     return NextResponse.redirect(url);
   }

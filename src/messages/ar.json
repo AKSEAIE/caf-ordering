@@ -29,7 +29,8 @@
       "closedBanner": "الكافتيريا مغلقة الآن. يمكنك تصفح القائمة.",
       "cartSummary": "{count, plural, zero {لا أصناف} one {صنف واحد} two {صنفان} few {# أصناف} many {# صنفًا} other {# صنف}}",
       "viewCart": "عرض السلة",
-      "trackOrder": "تتبع طلبك الأخير"
+      "trackOrder": "تتبع طلبك الأخير",
+      "empty": "القائمة ليست جاهزة بعد. يرجى العودة قريبًا."
     },
     "checkout": {
       "title": "طلبك",

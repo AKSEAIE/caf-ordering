@@ -17,6 +17,10 @@ A commission-free ordering system for small UAE cafeterias, which today take mos
 - Daily record book, like the paper one: cash and card totals, every order, closing the day, and a download for Excel.
 - Phone-order screen that recognises regular callers, fills in their address and can repeat their last order.
 
+**New clients** (`/staff/signup`)
+- Create their own account and cafeteria from an emailed link, with no approval step. The same link covers a forgotten password.
+- A new cafeteria starts closed, until its menu is ready.
+
 **Admin** (`/admin`)
 - Create cafeterias, edit menus and prices, mark items sold out, manage staff logins.
 - Printable QR poster.
@@ -32,6 +36,7 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Supabase (Postgre
 - **Prices are never trusted from the browser.** Orders are placed through Postgres functions that check each item and work out the total.
 - **Customers need no login.** Each order has a long random token, used both to read it and to receive its live updates.
 - **Staff can only change an order's status.** Column-level grants block everything else. Menu and settings changes go through admin-only server actions.
+- **Email comes before the password at sign-up.** The password is chosen after the emailed link is opened, so nobody can prepare an account on someone else's address.
 - **Right-to-left is built in.** Arabic and Urdu mirror the whole layout, and a test fails if any language is missing a string.
 
 ## Run it locally
@@ -53,7 +58,15 @@ Set `ADMIN_EMAIL=admin@caf.test` in `.env.local` to use the sample admin login.
 | Counter board | http://localhost:3000/staff |
 | Admin | http://localhost:3000/admin |
 
+Sign-up emails are caught locally at http://localhost:54324.
+
 The sample logins are in `supabase/seed.sql`. They are for local use only: never run that file against a live database.
+
+## Before going live
+
+- Keep **Confirm email** on in Supabase Auth. The admin is recognised by email address, so without it anyone could register that address.
+- Connect an email service (SMTP) in Supabase, and paste `supabase/templates/sign-in-link.html` into both the "Confirm signup" and "Magic link" templates.
+- Set the Supabase site URL and `NEXT_PUBLIC_SITE_URL` to the live address.
 
 ## Tests
 

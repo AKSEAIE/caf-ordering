@@ -42,6 +42,11 @@ export function MenuView({
   );
   const count = cartCount(cart);
 
+  // A new cafeteria that hasn't added anything yet.
+  if (menu.length === 0) {
+    return <main className="flex flex-1 flex-col px-4 pt-6 text-lg">{t("empty")}</main>;
+  }
+
   return (
     <main className="flex flex-1 flex-col pb-24">
       <nav className="sticky top-0 z-10 flex gap-5 overflow-x-auto bg-awning px-4">

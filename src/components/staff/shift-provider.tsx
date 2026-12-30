@@ -10,7 +10,7 @@ import { Alarm, useRepeatingAlarm, useWakeLock } from "./alarm";
 import { useBoardOrders } from "./use-board-orders";
 
 type Shift = {
-  cafeteria: { id: string; name: string };
+  cafeteria: { id: string; name: string; isOpen: boolean };
   orders: BoardOrder[];
   setStatus: (id: string, status: OrderStatus) => Promise<boolean>;
 };
@@ -31,7 +31,7 @@ export function ShiftProvider({
   initialOrders,
   children,
 }: {
-  cafeteria: { id: string; name: string };
+  cafeteria: { id: string; name: string; isOpen: boolean };
   initialOrders: BoardOrder[];
   children: ReactNode;
 }) {

@@ -29,7 +29,8 @@
       "closedBanner": "The cafeteria is closed right now. You can still look at the menu.",
       "cartSummary": "{count, plural, one {# item} other {# items}}",
       "viewCart": "View cart",
-      "trackOrder": "Track your last order"
+      "trackOrder": "Track your last order",
+      "empty": "The menu isn’t ready yet. Please check back soon."
     },
     "checkout": {
       "title": "Your order",
@@ -105,7 +106,55 @@
       "submitting": "Signing in…",
       "invalid": "Wrong email or password."
     },
-    "notLinked": "This account is not linked to a cafeteria. Ask the admin to add it.",
+    "account": {
+      "email": "Email",
+      "password": "Password",
+      "passwordHint": "At least {count} characters.",
+      "sendLink": "Send link",
+      "backToSignIn": "Back to sign in",
+      "new": {
+        "title": "Create a cafeteria account",
+        "intro": "We’ll email you a link to continue."
+      },
+      "forgot": {
+        "title": "Forgot password",
+        "intro": "We’ll email you a link to choose a new one."
+      },
+      "sent": {
+        "title": "Check your email",
+        "new": "We sent a link to <b>{email}</b>. You can open it on any device.",
+        "forgot": "If <b>{email}</b> has an account, we sent it a link. You can open it on any device.",
+        "missing": "Nothing after a few minutes? Check your spam folder."
+      },
+      "confirm": {
+        "title": "Email link",
+        "submit": "Continue"
+      },
+      "setup": {
+        "title": "Your cafeteria",
+        "name": "Cafeteria name",
+        "phone": "Phone for customers",
+        "slug": "Your web address",
+        "slugHint": "English letters, numbers and dashes. It goes in your QR code, so choose one to keep.",
+        "acceptsCard": "We have a card machine",
+        "submit": "Create cafeteria"
+      },
+      "newPassword": {
+        "title": "Choose a new password",
+        "submit": "Save password"
+      },
+      "errors": {
+        "invalid_email": "Enter a valid email.",
+        "too_many": "Too many tries. Wait a few minutes, then try again.",
+        "bad_link": "This link has expired or was already used. Ask for a new one from the sign-in page.",
+        "invalid_name": "Enter the cafeteria’s name.",
+        "invalid_phone": "Enter a phone number, digits only.",
+        "invalid_slug": "Web address: use English letters, numbers and dashes.",
+        "slug_taken": "That web address is taken. Try another.",
+        "weak_password": "The password is too short or too easy to guess.",
+        "generic": "Something went wrong. Try again."
+      }
+    },
     "signOut": "Sign out",
     "board": {
       "columns": {
@@ -117,7 +166,8 @@
       "offline": "Connection lost. Reconnecting…",
       "alert": "New order #{number} from {source}",
       "alertMore": "{count, plural, one {+# more} other {+# more}}",
-      "alertHint": "Alert repeats until accepted"
+      "alertHint": "Alert repeats until accepted",
+      "closed": "Your customer page is closed, so link orders are off."
     },
     "source": {
       "link": "Link",
@@ -292,7 +342,8 @@
       "newPassword": "New password",
       "setPassword": "Set password",
       "remove": "Remove",
-      "confirmRemove": "Remove {email}? That login loses access to orders right away."
+      "confirmRemove": "Remove {email}? That login loses access to orders right away.",
+      "owner": "Owner"
     },
     "qr": {
       "title": "QR code",

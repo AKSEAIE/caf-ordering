@@ -25,6 +25,15 @@ const text = (form: FormData, key: string) => String(form.get(key) ?? "").trim()
 export const SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 export const MIN_PASSWORD = 8;
 
+// The app's own paths. Keep in step with the cafeterias_slug_not_reserved
+// check in the database.
+const RESERVED_SLUGS = new Set([
+  "admin", "staff", "api", "login", "signup", "join", "about", "help", "pricing", "privacy", "terms", "www",
+]);
+export const isReservedSlug = (slug: string) => RESERVED_SLUGS.has(slug);
+
+export const isEmail = (email: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && email.length <= 254;
+
 // "Al Noor Cafeteria" -> "al-noor-cafeteria". Empty when nothing Latin is left.
 export function slugify(name: string): string {
   return name
@@ -54,6 +63,7 @@ export function parseCafeteria(form: FormData): Parsed<CafeteriaInput> {
 
   const slug = text(form, "slug").toLowerCase() || slugify(name);
   if (!SLUG_RE.test(slug) || slug.length > 40) return fail("invalid_slug");
+  if (isReservedSlug(slug)) return fail("slug_taken");
 
   const rawPhone = text(form, "phone").replace(/[\s-]/g, "");
   if (rawPhone && !/^\+?[0-9]{7,15}$/.test(rawPhone)) return fail("invalid_phone");
@@ -129,7 +139,7 @@ export function parsePassword(form: FormData): Parsed<string> {
 
 export function parseStaffLogin(form: FormData): Parsed<{ email: string; password: string }> {
   const email = text(form, "email").toLowerCase();
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) return fail("invalid_email");
+  if (!isEmail(email)) return fail("invalid_email");
   const password = parsePassword(form);
   if (!password.ok) return password;
   return { ok: true, value: { email, password: password.value } };

@@ -35,7 +35,7 @@ async function load(id: string) {
   const [cafeteria, menu, staff, counts] = await Promise.all([
     db.from("cafeterias").select("*").eq("id", id).maybeSingle(),
     db.from("menu_items").select("*").eq("cafeteria_id", id).order("sort_order").order("created_at"),
-    db.from("staff_users").select("user_id, created_at").eq("cafeteria_id", id).order("created_at"),
+    db.from("staff_users").select("user_id, role, created_at").eq("cafeteria_id", id).order("created_at"),
     db.rpc("daily_order_counts", { p_cafeteria_id: id, p_days: WINDOW_DAYS * 2 }),
   ]);
   if (counts.error) throw counts.error;
@@ -48,7 +48,7 @@ async function load(id: string) {
   const logins = await Promise.all(
     staff.data.map(async (s) => {
       const { data } = await db.auth.admin.getUserById(s.user_id);
-      return { userId: s.user_id, email: data.user?.email ?? "?" };
+      return { userId: s.user_id, email: data.user?.email ?? "?", isOwner: s.role === "owner" };
     }),
   );
   const days = fillDays(counts.data, dubaiDate(new Date()), WINDOW_DAYS * 2);
@@ -157,7 +157,11 @@ export default async function CafeteriaAdminPage({ params }: PageProps<"/admin/[
         {logins.length === 0 && <Notice tone="look">{t("staff.empty")}</Notice>}
         <div>
           {logins.map((login) => (
-            <Fold key={login.userId} title={login.email}>
+            <Fold
+              key={login.userId}
+              title={login.email}
+              aside={login.isOwner && <span className="text-ink-soft">{t("staff.owner")}</span>}
+            >
               <div className="flex flex-wrap items-end gap-3">
                 <ActionForm action={setStaffPassword} resetOnSave className="flex flex-wrap items-end gap-3">
                   <input type="hidden" name="user_id" value={login.userId} />
