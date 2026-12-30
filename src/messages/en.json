@@ -70,14 +70,16 @@
         "accepted": "Order accepted",
         "out_for_delivery": "On the way",
         "delivered": "Delivered",
-        "rejected": "Order not accepted"
+        "rejected": "Order not accepted",
+        "cancelled": "Order cancelled"
       },
       "subtitle": {
         "new": "Waiting for the cafeteria to accept…",
         "accepted": "Your food is being prepared",
         "out_for_delivery": "Your order left the cafeteria",
         "delivered": "Enjoy your meal!",
-        "rejected": "Sorry, the cafeteria couldn't take this order. Please call them."
+        "rejected": "Sorry, the cafeteria couldn't take this order. Please call them.",
+        "cancelled": "The cafeteria cancelled this order. Please call them if you still want it."
       },
       "steps": {
         "sent": "Sent",
@@ -134,7 +136,9 @@
       "outForDelivery": "Out for delivery",
       "delivered": "Delivered",
       "updateFailed": "Couldn't update. Try again.",
-      "bringMachine": "Take the card machine"
+      "bringMachine": "Take the card machine",
+      "cancel": "Cancel order",
+      "confirmCancel": "Tap again to cancel"
     },
     "phoneOrder": {
       "open": "+ Phone order",
@@ -175,6 +179,59 @@
     "meta": {
       "counter": "Counter",
       "phoneOrder": "Phone order"
+    },
+    "status": {
+      "new": "New",
+      "accepted": "Preparing",
+      "rejected": "Rejected",
+      "out_for_delivery": "Out for delivery",
+      "delivered": "Delivered",
+      "cancelled": "Cancelled"
+    },
+    "records": {
+      "title": "Records",
+      "back": "Back",
+      "total": "Total",
+      "delivered": "Delivered orders",
+      "download": "Download for Excel",
+      "previousMonth": "Previous month",
+      "nextMonth": "Next month",
+      "emptyMonth": "No orders this month.",
+      "orders": "{count, plural, one {# order} other {# orders}}",
+      "close": "Close the day",
+      "closeAgain": "Close again",
+      "closedAt": "Closed at {time}",
+      "goToBoard": "Go to the board",
+      "breakdown": "Link {link} · Phone {phone} · Rejected {rejected} · Cancelled {cancelled}",
+      "state": {
+        "open": "Open orders",
+        "ready": "Not closed",
+        "reopened": "New orders",
+        "closed": "Closed"
+      },
+      "stateHint": {
+        "open": "{count, plural, one {# order is not finished. Finish or cancel it on the board.} other {# orders are not finished. Finish or cancel them on the board.}}",
+        "ready": "All orders are finished. Close the day to file it.",
+        "reopened": "{count, plural, one {# order came in after closing. Close again.} other {# orders came in after closing. Close again.}}"
+      },
+      "columns": {
+        "date": "Date",
+        "number": "No.",
+        "time": "Time",
+        "source": "Source",
+        "name": "Name",
+        "phone": "Phone",
+        "address": "Address",
+        "customer": "Customer",
+        "items": "Items",
+        "payment": "Payment",
+        "amount": "AED",
+        "status": "Status"
+      },
+      "errors": {
+        "open_orders": "Some orders are not finished yet.",
+        "generic": "Couldn't close the day. Try again."
+      }
     }
   },
   "admin": {

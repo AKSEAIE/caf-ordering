@@ -24,6 +24,9 @@ export function Board() {
         <h1 className="text-xl font-bold">{t("board.title", { name: cafeteria.name })}</h1>
         <div className="ms-auto flex items-center gap-2">
           <StaffLanguageSelect />
+          <Link href="/staff/records" className={buttonClasses("secondary", "lg")}>
+            📒 {t("records.title")}
+          </Link>
           <Link href="/staff/phone-order" className={buttonClasses("secondary", "lg")}>
             {t("phoneOrder.open")}
           </Link>

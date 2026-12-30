@@ -14,6 +14,7 @@ A commission-free ordering system for small UAE cafeterias, which today take mos
 **Counter staff** (`/staff`), in English, Malayalam, Hindi and Urdu
 - Three-column board (New, Preparing, Out for delivery) that updates in real time.
 - An alarm and red banner that repeat until each link order is accepted.
+- Daily record book, like the paper one: cash and card totals, every order, closing the day, and a download for Excel.
 - Phone-order screen that recognises regular callers, fills in their address and can repeat their last order.
 
 **Admin** (`/admin`)

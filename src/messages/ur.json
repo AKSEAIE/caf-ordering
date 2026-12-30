@@ -49,7 +49,9 @@
       "outForDelivery": "ڈیلیوری پر بھیجیں",
       "delivered": "ڈیلیور ہو گیا",
       "updateFailed": "تبدیلی محفوظ نہیں ہوئی۔ دوبارہ کوشش کریں۔",
-      "bringMachine": "کارڈ مشین ساتھ لے جائیں"
+      "bringMachine": "کارڈ مشین ساتھ لے جائیں",
+      "cancel": "آرڈر منسوخ کریں",
+      "confirmCancel": "منسوخ کرنے کے لیے دوبارہ دبائیں"
     },
     "phoneOrder": {
       "open": "+ فون آرڈر",
@@ -90,6 +92,59 @@
     "meta": {
       "counter": "کاؤنٹر",
       "phoneOrder": "فون آرڈر"
+    },
+    "status": {
+      "new": "نیا",
+      "accepted": "تیار ہو رہا ہے",
+      "rejected": "انکار کیا",
+      "out_for_delivery": "ڈیلیوری پر",
+      "delivered": "ڈیلیور ہو گیا",
+      "cancelled": "منسوخ"
+    },
+    "records": {
+      "title": "حساب",
+      "back": "واپس",
+      "total": "کل",
+      "delivered": "ڈیلیور ہوئے آرڈر",
+      "download": "Excel ڈاؤن لوڈ",
+      "previousMonth": "پچھلا مہینہ",
+      "nextMonth": "اگلا مہینہ",
+      "emptyMonth": "اس مہینے کوئی آرڈر نہیں۔",
+      "orders": "{count, plural, one {# آرڈر} other {# آرڈر}}",
+      "close": "دن کا حساب بند کریں",
+      "closeAgain": "دوبارہ بند کریں",
+      "closedAt": "{time} پر بند ہوا",
+      "goToBoard": "بورڈ پر جائیں",
+      "breakdown": "لنک {link} · فون {phone} · انکار {rejected} · منسوخ {cancelled}",
+      "state": {
+        "open": "باقی آرڈر",
+        "ready": "بند نہیں ہوا",
+        "reopened": "نئے آرڈر",
+        "closed": "بند"
+      },
+      "stateHint": {
+        "open": "{count, plural, one {# آرڈر مکمل نہیں ہوا۔ بورڈ پر مکمل یا منسوخ کریں۔} other {# آرڈر مکمل نہیں ہوئے۔ بورڈ پر مکمل یا منسوخ کریں۔}}",
+        "ready": "تمام آرڈر مکمل ہو گئے۔ دن کا حساب بند کریں۔",
+        "reopened": "{count, plural, one {بند کرنے کے بعد # آرڈر آیا۔ دوبارہ بند کریں۔} other {بند کرنے کے بعد # آرڈر آئے۔ دوبارہ بند کریں۔}}"
+      },
+      "columns": {
+        "date": "تاریخ",
+        "number": "نمبر",
+        "time": "وقت",
+        "source": "ذریعہ",
+        "name": "نام",
+        "phone": "فون",
+        "address": "پتہ",
+        "customer": "گاہک",
+        "items": "آئٹم",
+        "payment": "ادائیگی",
+        "amount": "AED",
+        "status": "حالت"
+      },
+      "errors": {
+        "open_orders": "کچھ آرڈر ابھی مکمل نہیں ہوئے۔",
+        "generic": "بند نہیں ہوا۔ دوبارہ کوشش کریں۔"
+      }
     }
   }
 }

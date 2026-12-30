@@ -49,7 +49,9 @@
       "outForDelivery": "डिलीवरी पर भेजें",
       "delivered": "डिलीवर हो गया",
       "updateFailed": "बदलाव सेव नहीं हुआ। फिर कोशिश करें।",
-      "bringMachine": "कार्ड मशीन साथ ले जाएँ"
+      "bringMachine": "कार्ड मशीन साथ ले जाएँ",
+      "cancel": "ऑर्डर रद्द करें",
+      "confirmCancel": "रद्द करने के लिए फिर दबाएँ"
     },
     "phoneOrder": {
       "open": "+ फ़ोन ऑर्डर",
@@ -90,6 +92,59 @@
     "meta": {
       "counter": "काउंटर",
       "phoneOrder": "फ़ोन ऑर्डर"
+    },
+    "status": {
+      "new": "नया",
+      "accepted": "बन रहा है",
+      "rejected": "मना किया",
+      "out_for_delivery": "डिलीवरी पर",
+      "delivered": "डिलीवर हो गया",
+      "cancelled": "रद्द"
+    },
+    "records": {
+      "title": "हिसाब",
+      "back": "वापस",
+      "total": "कुल",
+      "delivered": "डिलीवर हुए ऑर्डर",
+      "download": "Excel डाउनलोड",
+      "previousMonth": "पिछला महीना",
+      "nextMonth": "अगला महीना",
+      "emptyMonth": "इस महीने कोई ऑर्डर नहीं।",
+      "orders": "{count, plural, one {# ऑर्डर} other {# ऑर्डर}}",
+      "close": "दिन का हिसाब बंद करें",
+      "closeAgain": "फिर से बंद करें",
+      "closedAt": "{time} पर बंद हुआ",
+      "goToBoard": "बोर्ड पर जाएँ",
+      "breakdown": "लिंक {link} · फ़ोन {phone} · मना किए {rejected} · रद्द {cancelled}",
+      "state": {
+        "open": "बाकी ऑर्डर",
+        "ready": "बंद नहीं हुआ",
+        "reopened": "नए ऑर्डर",
+        "closed": "बंद"
+      },
+      "stateHint": {
+        "open": "{count, plural, one {# ऑर्डर पूरा नहीं हुआ। बोर्ड पर पूरा या रद्द करें।} other {# ऑर्डर पूरे नहीं हुए। बोर्ड पर पूरा या रद्द करें।}}",
+        "ready": "सभी ऑर्डर पूरे हो गए। दिन का हिसाब बंद करें।",
+        "reopened": "{count, plural, one {बंद करने के बाद # ऑर्डर आया। फिर से बंद करें।} other {बंद करने के बाद # ऑर्डर आए। फिर से बंद करें।}}"
+      },
+      "columns": {
+        "date": "तारीख़",
+        "number": "नंबर",
+        "time": "समय",
+        "source": "कहाँ से",
+        "name": "नाम",
+        "phone": "फ़ोन",
+        "address": "पता",
+        "customer": "ग्राहक",
+        "items": "आइटम",
+        "payment": "भुगतान",
+        "amount": "AED",
+        "status": "स्थिति"
+      },
+      "errors": {
+        "open_orders": "कुछ ऑर्डर अभी पूरे नहीं हुए।",
+        "generic": "बंद नहीं हुआ। फिर कोशिश करें।"
+      }
     }
   }
 }

@@ -28,6 +28,7 @@ export function OrderCard({
   const locale = useLocale();
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [confirmCancel, setConfirmCancel] = useState(false);
   const [confirmReject, setConfirmReject] = useState(false);
   const minutes = elapsedMinutes(order.created_at, now);
   const isNew = order.status === "new";
@@ -130,6 +131,16 @@ export function OrderCard({
       {order.status === "out_for_delivery" && (
         <Button variant="success" size="lg" className="mt-1" disabled={busy} onClick={() => move("delivered")}>
           ✓ {t("delivered")}
+        </Button>
+      )}
+      {(order.status === "accepted" || order.status === "out_for_delivery") && (
+        <Button
+          variant={confirmCancel ? "danger" : "secondary"}
+          disabled={busy}
+          onClick={() => (confirmCancel ? move("cancelled") : setConfirmCancel(true))}
+          onBlur={() => setConfirmCancel(false)}
+        >
+          ✕ {confirmCancel ? t("confirmCancel") : t("cancel")}
         </Button>
       )}
     </article>

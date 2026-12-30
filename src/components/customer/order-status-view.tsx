@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { buttonClasses } from "@/components/ui/button";
 import { formatAed } from "@/lib/format";
 import { localized } from "@/lib/menu";
-import { customerStep, type OrderStatus } from "@/lib/orders/status";
+import { customerStep, isFinal, type OrderStatus } from "@/lib/orders/status";
 import type { CustomerOrder } from "@/lib/orders/types";
 import { useLiveOrder } from "./use-live-order";
 
@@ -17,6 +17,7 @@ const BADGE: Record<OrderStatus, { icon: string; className: string }> = {
   out_for_delivery: { icon: "→", className: "bg-green-100 text-green-700 rtl:-scale-x-100" },
   delivered: { icon: "✓", className: "bg-green-600 text-white" },
   rejected: { icon: "✕", className: "bg-red-100 text-red-600" },
+  cancelled: { icon: "✕", className: "bg-red-100 text-red-600" },
 };
 
 export function OrderStatusView({ token, initial }: { token: string; initial: CustomerOrder }) {
@@ -87,7 +88,7 @@ export function OrderStatusView({ token, initial }: { token: string; initial: Cu
             {t("call")}
           </a>
         )}
-        {(order.status === "delivered" || order.status === "rejected") && (
+        {isFinal(order.status) && (
           <Link href={`/${order.cafeteria.slug}`} className={buttonClasses("primary", "lg")}>
             {t("orderAgain")}
           </Link>
