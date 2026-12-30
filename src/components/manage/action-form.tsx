@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import { useActionState, useEffect, useRef, startTransition, type ReactNode } from "react";
 import { Icon } from "@/components/ui/icon";
 import { Notice } from "@/components/ui/notice";
-import type { ActionState } from "@/app/admin/actions";
+import type { ActionState } from "@/lib/manage/writes";
 
 const IDLE: ActionState = { status: "idle" };
 
@@ -27,12 +27,15 @@ export function ActionForm({
   resetOnSave?: boolean;
   quiet?: boolean;
 }) {
-  const t = useTranslations("admin");
+  const t = useTranslations("staff.manage");
   const [state, formAction, pending] = useActionState(action, IDLE);
   const ref = useRef<HTMLFormElement>(null);
 
   useEffect(() => {
-    if (state.status === "saved" && resetOnSave) ref.current?.reset();
+    if (state.status !== "saved" || !resetOnSave) return;
+    ref.current?.reset();
+    // Ready to type the next one.
+    ref.current?.querySelector<HTMLInputElement>("input:not([type=hidden])")?.focus();
   }, [state, resetOnSave]);
 
   return (

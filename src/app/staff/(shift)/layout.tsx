@@ -8,7 +8,7 @@ import { createClient } from "@/lib/supabase/server";
 // Shared by the board and the phone-order screen: loads the cafeteria's
 // active orders once and keeps them live across both.
 export default async function ShiftLayout({ children }: { children: ReactNode }) {
-  const { cafeteria } = await getStaffContext();
+  const { cafeteria, isOwner } = await getStaffContext();
 
   if (!cafeteria) redirect("/staff/setup");
 
@@ -22,7 +22,10 @@ export default async function ShiftLayout({ children }: { children: ReactNode })
   if (error) throw error;
 
   return (
-    <ShiftProvider cafeteria={{ id: cafeteria.id, name: cafeteria.name, isOpen: cafeteria.is_open }} initialOrders={data as BoardOrder[]}>
+    <ShiftProvider
+      cafeteria={{ id: cafeteria.id, name: cafeteria.name, isOpen: cafeteria.is_open, isOwner }}
+      initialOrders={data as BoardOrder[]}
+    >
       {children}
     </ShiftProvider>
   );

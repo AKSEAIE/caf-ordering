@@ -1,7 +1,7 @@
 import { LOCALES } from "@/i18n/locale";
 import type { LocalizedText } from "@/lib/menu";
 
-// Error codes map to admin.errors.* messages.
+// Error codes map to staff.manage.errors.* messages.
 export type AdminError =
   | "invalid_name"
   | "invalid_slug"
@@ -15,6 +15,7 @@ export type AdminError =
   | "invalid_email"
   | "weak_password"
   | "email_taken"
+  | "menu_full"
   | "generic";
 
 export type Parsed<T> = { ok: true; value: T } | { ok: false; error: AdminError };
@@ -46,24 +47,19 @@ export function slugify(name: string): string {
     .replace(/-+$/, "");
 }
 
-export type CafeteriaInput = {
+export type SettingsInput = {
   name: string;
-  slug: string;
   phone: string | null;
   delivery_minutes_min: number;
   delivery_minutes_max: number;
   default_staff_lang: string;
-  is_open: boolean;
   accepts_card: boolean;
 };
 
-export function parseCafeteria(form: FormData): Parsed<CafeteriaInput> {
+// What an owner can change themselves.
+export function parseSettings(form: FormData): Parsed<SettingsInput> {
   const name = text(form, "name");
   if (name.length < 1 || name.length > 80) return fail("invalid_name");
-
-  const slug = text(form, "slug").toLowerCase() || slugify(name);
-  if (!SLUG_RE.test(slug) || slug.length > 40) return fail("invalid_slug");
-  if (isReservedSlug(slug)) return fail("slug_taken");
 
   const rawPhone = text(form, "phone").replace(/[\s-]/g, "");
   if (rawPhone && !/^\+?[0-9]{7,15}$/.test(rawPhone)) return fail("invalid_phone");
@@ -81,15 +77,27 @@ export function parseCafeteria(form: FormData): Parsed<CafeteriaInput> {
     ok: true,
     value: {
       name,
-      slug,
       phone: rawPhone || null,
       delivery_minutes_min: min,
       delivery_minutes_max: max,
       default_staff_lang: lang,
-      is_open: form.get("is_open") === "on",
       accepts_card: form.get("accepts_card") === "on",
     },
   };
+}
+
+export type CafeteriaInput = SettingsInput & { slug: string; is_open: boolean };
+
+// The admin form: settings plus the web address and whether it is open.
+export function parseCafeteria(form: FormData): Parsed<CafeteriaInput> {
+  const settings = parseSettings(form);
+  if (!settings.ok) return settings;
+
+  const slug = text(form, "slug").toLowerCase() || slugify(settings.value.name);
+  if (!SLUG_RE.test(slug) || slug.length > 40) return fail("invalid_slug");
+  if (isReservedSlug(slug)) return fail("slug_taken");
+
+  return { ok: true, value: { ...settings.value, slug, is_open: form.get("is_open") === "on" } };
 }
 
 // Every language a name can be shown in: customer (en, ar) and staff (ml, hi, ur).

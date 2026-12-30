@@ -19,10 +19,13 @@ A commission-free ordering system for small UAE cafeterias, which today take mos
 
 **New clients** (`/staff/signup`)
 - Create their own account and cafeteria from an emailed link, with no approval step. The same link covers a forgotten password.
-- A new cafeteria starts closed, until its menu is ready.
+- A new cafeteria starts closed. The owner adds the menu, prints the QR poster and opens it.
+
+**Owners** (`/staff/menu`), in the staff languages
+- Add, edit, delete and mark items sold out; open and close for link orders; change the cafeteria's details.
 
 **Admin** (`/admin`)
-- Create cafeterias, edit menus and prices, mark items sold out, manage staff logins.
+- Everything an owner can do, for every cafeteria, plus staff logins and who counts as an owner.
 - Printable QR poster.
 - Daily link vs phone counts, with the link share that decides whether the pilot is working.
 
@@ -35,7 +38,7 @@ Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Supabase (Postgre
 - **The database enforces the rules.** Row-level security keeps each cafeteria's orders separate, and a trigger rejects invalid status changes, such as skipping from new to delivered.
 - **Prices are never trusted from the browser.** Orders are placed through Postgres functions that check each item and work out the total.
 - **Customers need no login.** Each order has a long random token, used both to read it and to receive its live updates.
-- **Staff can only change an order's status.** Column-level grants block everything else. Menu and settings changes go through admin-only server actions.
+- **Staff can only change an order's status.** Owners can also edit their own menu and settings. Row policies and column-level grants enforce both in the database, not only in the pages.
 - **Email comes before the password at sign-up.** The password is chosen after the emailed link is opened, so nobody can prepare an account on someone else's address.
 - **Right-to-left is built in.** Arabic and Urdu mirror the whole layout, and a test fails if any language is missing a string.
 

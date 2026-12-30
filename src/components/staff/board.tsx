@@ -25,6 +25,12 @@ export function Board() {
     <>
       <TopBar title={<h1>{cafeteria.name}</h1>}>
         <StaffLanguageSelect />
+        {cafeteria.isOwner && (
+          <Link href="/staff/menu" className={buttonClasses("bar")}>
+            <Icon name="menu" />
+            {t("manage.menu.title")}
+          </Link>
+        )}
         <Link href="/staff/records" className={buttonClasses("bar")}>
           <Icon name="book" />
           {t("records.title")}
@@ -42,7 +48,14 @@ export function Board() {
 
       {!cafeteria.isOpen && (
         <div className="px-4 pt-4">
-          <Notice tone="look">{t("board.closed")}</Notice>
+          <Notice tone="look">
+            {t("board.closed")}{" "}
+            {cafeteria.isOwner && (
+              <Link href="/staff/menu" className="font-semibold underline">
+                {t("manage.goToMenu")}
+              </Link>
+            )}
+          </Notice>
         </div>
       )}
       <main className="grid flex-1 grid-cols-1 divide-line max-md:divide-y md:grid-cols-3 md:divide-x">

@@ -5,6 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 export type StaffContext = {
   userId: string;
   email: string | undefined;
+  isOwner: boolean;
   cafeteria: { id: string; slug: string; name: string; default_staff_lang: string; accepts_card: boolean; is_open: boolean } | null;
 };
 
@@ -18,10 +19,10 @@ export async function getStaffContext(): Promise<StaffContext> {
 
   const { data, error } = await supabase
     .from("staff_users")
-    .select("cafeterias(id, slug, name, default_staff_lang, accepts_card, is_open)")
+    .select("role, cafeterias(id, slug, name, default_staff_lang, accepts_card, is_open)")
     .eq("user_id", userId)
     .maybeSingle();
   if (error) throw error;
 
-  return { userId, email: claims.claims.email, cafeteria: data?.cafeterias ?? null };
+  return { userId, email: claims.claims.email, isOwner: data?.role === "owner", cafeteria: data?.cafeterias ?? null };
 }

@@ -86,5 +86,5 @@ export async function createOwnCafeteria(_: AccountState, form: FormData): Promi
     console.error("create own cafeteria", error);
     return { error: "generic" };
   }
-  redirect("/staff");
+  redirect("/staff/menu");
 }

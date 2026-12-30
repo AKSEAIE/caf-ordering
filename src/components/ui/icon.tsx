@@ -15,6 +15,7 @@ const PATHS = {
   book: "M5 3h14v18H5zM9 3v18M12.5 8H16M12.5 12H16",
   download: "M12 4v11M7 10.5l5 5 5-5M4 20h16",
   pin: "M12 21s-7-6.5-7-11.5a7 7 0 0 1 14 0C19 14.5 12 21 12 21zM12 7.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4",
+  menu: "M4 6h10M4 12h10M4 18h10M18 6h2M18 12h2M18 18h2",
   repeat: "M4 11V9a3 3 0 0 1 3-3h12M16 3l3 3-3 3M20 13v2a3 3 0 0 1-3 3H5M8 21l-3-3 3-3",
   qr: "M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM18 14h2M14 20h2",
 } as const;

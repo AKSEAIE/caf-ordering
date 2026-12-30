@@ -9,8 +9,10 @@ import type { OrderStatus } from "@/lib/orders/status";
 import { Alarm, useRepeatingAlarm, useWakeLock } from "./alarm";
 import { useBoardOrders } from "./use-board-orders";
 
+type ShiftCafeteria = { id: string; name: string; isOpen: boolean; isOwner: boolean };
+
 type Shift = {
-  cafeteria: { id: string; name: string; isOpen: boolean };
+  cafeteria: ShiftCafeteria;
   orders: BoardOrder[];
   setStatus: (id: string, status: OrderStatus) => Promise<boolean>;
 };
@@ -31,7 +33,7 @@ export function ShiftProvider({
   initialOrders,
   children,
 }: {
-  cafeteria: { id: string; name: string; isOpen: boolean };
+  cafeteria: ShiftCafeteria;
   initialOrders: BoardOrder[];
   children: ReactNode;
 }) {
@@ -48,12 +50,12 @@ export function ShiftProvider({
     <ShiftContext value={{ cafeteria, orders, setStatus }}>
       <div className="flex min-h-dvh flex-col">
         {!online && (
-          <p role="status" className="bg-awning px-4 py-2 font-semibold">
+          <p role="status" className="bg-awning px-4 py-2 font-semibold print:hidden">
             {t("board.offline")}
           </p>
         )}
         {alert && (
-          <div role="alert" className="flex flex-wrap items-center gap-x-4 bg-sign px-4 py-3 text-white">
+          <div role="alert" className="flex flex-wrap items-center gap-x-4 bg-sign px-4 py-3 text-white print:hidden">
             <span className="text-xl font-bold">
               <Icon name="bell" className="me-2 inline size-7 align-middle" />
               {t("board.alert", {

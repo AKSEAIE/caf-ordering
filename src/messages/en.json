@@ -279,14 +279,74 @@
         "open_orders": "Some orders are not finished yet.",
         "generic": "Couldn't close the day. Try again."
       }
+    },
+    "manage": {
+      "goToMenu": "Go to your menu",
+      "back": "Back",
+      "save": "Save",
+      "saved": "Saved",
+      "customerLink": "Customer menu",
+      "open": {
+        "isOpen": "Open for link orders",
+        "isClosed": "Closed for link orders",
+        "open": "Open",
+        "close": "Close",
+        "firstItem": "Add your first item below, then open."
+      },
+      "cafeteria": {
+        "settings": "Settings",
+        "name": "Name",
+        "phone": "Phone (shown to customers)",
+        "minutes": "Delivery time (minutes)",
+        "minMinutes": "From",
+        "maxMinutes": "To",
+        "staffLang": "Staff language for new devices",
+        "acceptsCard": "Has a card machine"
+      },
+      "menu": {
+        "title": "Menu",
+        "empty": "No items yet. Add the first one below.",
+        "nameEn": "Name (English)",
+        "nameAr": "Name (Arabic)",
+        "name": "Name ({lang})",
+        "categoryEn": "Category (English)",
+        "categoryAr": "Category (Arabic)",
+        "price": "Price (AED)",
+        "sort": "Order",
+        "staffNames": "Staff language names",
+        "soldOut": "Sold out",
+        "markSoldOut": "Mark sold out",
+        "markAvailable": "Mark available",
+        "delete": "Delete",
+        "confirmDelete": "Delete {name}? Past orders keep their copy.",
+        "add": "Add item"
+      },
+      "qr": {
+        "title": "QR code",
+        "print": "Print",
+        "download": "Download SVG"
+      },
+      "errors": {
+        "invalid_name": "Enter a name (up to 80 characters).",
+        "invalid_slug": "Link name: use lowercase English letters, numbers and dashes.",
+        "slug_taken": "That link name is already used by another cafeteria.",
+        "invalid_phone": "Phone: digits only, with an optional + in front.",
+        "invalid_minutes": "Delivery time: whole minutes, “To” no smaller than “From”.",
+        "invalid_lang": "Pick a staff language.",
+        "missing_name_en": "The English name is required.",
+        "missing_category_en": "The English category is required.",
+        "invalid_price": "Price: a number like 8 or 2.50.",
+        "invalid_email": "Enter a valid email.",
+        "weak_password": "Password must be at least 8 characters.",
+        "email_taken": "That email already has a login.",
+        "menu_full": "The menu is full (300 items). Delete some first.",
+        "generic": "Couldn’t save. Try again."
+      }
     }
   },
   "admin": {
     "title": "Cafeteria admin",
     "signOut": "Sign out",
-    "saved": "Saved",
-    "save": "Save",
-    "saving": "Saving…",
     "back": "All cafeterias",
     "list": {
       "title": "Cafeterias",
@@ -298,39 +358,9 @@
     "cafeteria": {
       "newTitle": "New cafeteria",
       "create": "Create cafeteria",
-      "settings": "Settings",
-      "name": "Name",
       "slug": "Link name",
       "slugHint": "Lowercase letters, numbers and dashes. Left empty, it is made from the name. Changing it breaks printed QR codes.",
-      "phone": "Phone (shown to customers)",
-      "minutes": "Delivery time (minutes)",
-      "minMinutes": "From",
-      "maxMinutes": "To",
-      "staffLang": "Staff language for new devices",
-      "isOpen": "Taking orders",
-      "customerLink": "Customer menu",
-      "qr": "QR code",
-      "acceptsCard": "Has a card machine"
-    },
-    "menu": {
-      "title": "Menu",
-      "empty": "No items yet. Add the first one below.",
-      "nameEn": "Name (English)",
-      "nameAr": "Name (Arabic)",
-      "name": "Name ({lang})",
-      "categoryEn": "Category (English)",
-      "categoryAr": "Category (Arabic)",
-      "price": "Price (AED)",
-      "sort": "Order",
-      "staffNames": "Staff language names",
-      "available": "Available",
-      "soldOut": "Sold out",
-      "markSoldOut": "Mark sold out",
-      "markAvailable": "Mark available",
-      "delete": "Delete",
-      "confirmDelete": "Delete {name}? Past orders keep their copy.",
-      "addTitle": "Add item",
-      "add": "Add item"
+      "isOpen": "Taking orders"
     },
     "staff": {
       "title": "Staff logins",
@@ -343,28 +373,12 @@
       "setPassword": "Set password",
       "remove": "Remove",
       "confirmRemove": "Remove {email}? That login loses access to orders right away.",
-      "owner": "Owner"
+      "owner": "Owner",
+      "makeOwner": "Let this login edit the menu",
+      "makeStaff": "Stop menu editing"
     },
     "qr": {
-      "title": "QR code",
-      "print": "Print",
-      "download": "Download SVG",
       "localWarning": "This QR points to {url}, which phones can’t open. Set NEXT_PUBLIC_SITE_URL to the live address before printing."
-    },
-    "errors": {
-      "invalid_name": "Enter a name (up to 80 characters).",
-      "invalid_slug": "Link name: use lowercase English letters, numbers and dashes.",
-      "slug_taken": "That link name is already used by another cafeteria.",
-      "invalid_phone": "Phone: digits only, with an optional + in front.",
-      "invalid_minutes": "Delivery time: whole minutes, “To” no smaller than “From”.",
-      "invalid_lang": "Pick a staff language.",
-      "missing_name_en": "The English name is required.",
-      "missing_category_en": "The English category is required.",
-      "invalid_price": "Price: a number like 8 or 2.50.",
-      "invalid_email": "Enter a valid email.",
-      "weak_password": "Password must be at least 8 characters.",
-      "email_taken": "That email already has a login.",
-      "generic": "Couldn’t save. Try again."
     },
     "loginTitle": "Admin sign in",
     "stats": {
