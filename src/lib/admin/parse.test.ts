@@ -94,6 +94,11 @@ describe("parseMenuItem", () => {
   });
   it("requires English name and category", () => {
     expect(parseMenuItem(form({ ...item, name_en: " " }))).toMatchObject({ error: "missing_name_en" });
+    // Saving must not lose a language the category already had.
+    const all = { category_en: "Tea", category_ar: "شاي", category_hi: "चाय", category_ml: "ചായ", category_ur: "چائے" };
+    expect(parseMenuItem(form({ ...item, ...all }))).toMatchObject({
+      value: { category: { en: "Tea", ar: "شاي", hi: "चाय", ml: "ചായ", ur: "چائے" } },
+    });
     expect(parseMenuItem(form({ ...item, category_en: "" }))).toMatchObject({ error: "missing_category_en" });
   });
   it.each(["", "-1", "abc", "2.555", "10000"])("rejects price %j", (price) => {

@@ -103,10 +103,8 @@ export function parseCafeteria(form: FormData): Parsed<CafeteriaInput> {
   return { ok: true, value: { ...settings.value, slug, is_open: form.get("is_open") === "on" } };
 }
 
-// Every language a name can be shown in: customer (en, ar) and staff (ml, hi, ur).
-export const NAME_LANGS = [...new Set([...LOCALES.customer, ...LOCALES.staff])];
-// Categories only appear on the customer menu.
-export const CATEGORY_LANGS = LOCALES.customer;
+// Every language a dish or category can be shown in, to customers or to staff.
+export const MENU_LANGS = [...new Set([...LOCALES.customer, ...LOCALES.staff])];
 
 function localizedField(form: FormData, prefix: string, langs: readonly string[]): LocalizedText {
   const out: Record<string, string> = {};
@@ -125,9 +123,9 @@ export type MenuItemInput = {
 };
 
 export function parseMenuItem(form: FormData): Parsed<MenuItemInput> {
-  const name = localizedField(form, "name", NAME_LANGS);
+  const name = localizedField(form, "name", MENU_LANGS);
   if (!name.en) return fail("missing_name_en");
-  const category = localizedField(form, "category", CATEGORY_LANGS);
+  const category = localizedField(form, "category", MENU_LANGS);
   if (!category.en) return fail("missing_category_en");
 
   const priceText = text(form, "price_aed");

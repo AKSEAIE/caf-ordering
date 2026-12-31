@@ -9,7 +9,7 @@ import { Icon } from "@/components/ui/icon";
 import { Notice } from "@/components/ui/notice";
 import { TopBar } from "@/components/ui/top-bar";
 import { BOARD_COLUMNS, groupBoard } from "@/lib/orders/board";
-import { StaffLanguageSelect } from "./language-select";
+import { LanguageSelect } from "@/components/language-select";
 import { OrderCard } from "./order-card";
 import { useShift } from "./shift-provider";
 
@@ -24,7 +24,7 @@ export function Board() {
   return (
     <>
       <TopBar title={<h1>{cafeteria.name}</h1>}>
-        <StaffLanguageSelect />
+        <LanguageSelect area="staff" />
         {cafeteria.isOwner && (
           <Link href="/staff/menu" className={buttonClasses("bar")}>
             <Icon name="menu" />

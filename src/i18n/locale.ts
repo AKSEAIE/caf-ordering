@@ -2,7 +2,7 @@
 // each in its own cookie. Adding a language = a messages file + an entry here.
 
 export const LOCALES = {
-  customer: ["en", "ar"],
+  customer: ["en", "ar", "hi", "ml"],
   staff: ["en", "ml", "hi", "ur"],
   admin: ["en"],
 } as const;

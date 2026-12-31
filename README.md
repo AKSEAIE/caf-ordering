@@ -6,7 +6,7 @@ A commission-free ordering system for small UAE cafeterias, which today take mos
 
 ## What it does
 
-**Customers** (`/{cafeteria}`), in English and Arabic
+**Customers** (`/{cafeteria}`), in English, Arabic, Hindi and Malayalam
 - Browse the menu, drop a map pin, and pay the rider in cash or by card machine. No account or app needed.
 - Follow the order live, from accepted to delivered.
 - Repeat orders are quick: the address and pin are remembered on the device.

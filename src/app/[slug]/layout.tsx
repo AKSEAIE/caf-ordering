@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { LanguageToggle } from "@/components/language-toggle";
+import { LanguageSelect } from "@/components/language-select";
 import { getCafeteria } from "@/lib/cafeteria";
 
 export async function generateMetadata({ params }: LayoutProps<"/[slug]">): Promise<Metadata> {
@@ -35,7 +35,7 @@ export default async function CustomerLayout({ children, params }: LayoutProps<"
               : t("closed")}
           </p>
         </div>
-        <LanguageToggle area="customer" />
+        <LanguageSelect area="customer" />
       </header>
       {children}
     </div>

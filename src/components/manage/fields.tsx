@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { getTranslations } from "next-intl/server";
 import { Field, inputClass, labelClass } from "@/components/ui/field";
 import { LOCALES } from "@/i18n/locale";
+import { MENU_LANGS } from "@/lib/admin/parse";
 import type { LocalizedText } from "@/lib/menu";
 
 type SettingsDefaults = {
@@ -106,6 +107,8 @@ export async function CafeteriaFields({ value }: { value?: SettingsDefaults & { 
 // don't become two. MenuEditor renders the list.
 export const CATEGORY_LIST_ID = "menu-categories";
 
+const FOLDED_LANGS = MENU_LANGS.filter((lang) => lang !== "en" && lang !== "ar");
+
 type MenuItemDefaults = {
   name: LocalizedText;
   category: LocalizedText;
@@ -113,7 +116,7 @@ type MenuItemDefaults = {
   sort_order: number;
 };
 
-// English and Arabic up front (customers see them); staff languages folded away.
+// English and Arabic up front; the other languages folded away.
 export async function MenuItemFields({ value }: { value?: MenuItemDefaults }) {
   const t = await getTranslations("staff.manage.menu");
   const tc = await getTranslations("common.languageName");
@@ -162,22 +165,34 @@ export async function MenuItemFields({ value }: { value?: MenuItemDefaults }) {
         </Field>
       </div>
       <details>
-        <summary className="inline-flex min-h-11 items-center underline">{t("staffNames")}</summary>
+        <summary className="inline-flex min-h-11 items-center underline">{t("otherLanguages")}</summary>
         <div className="mt-2 grid gap-4 sm:grid-cols-3">
-          {LOCALES.staff
-            .filter((lang) => lang !== "en")
-            .map((lang) => (
-              <Field key={lang} label={t("name", { lang: tc(lang) })}>
-                <input
-                  name={`name_${lang}`}
-                  maxLength={80}
-                  lang={lang}
-                  dir="auto"
-                  defaultValue={name(lang)}
-                  className={inputClass}
-                />
-              </Field>
-            ))}
+          {FOLDED_LANGS.map((lang) => (
+            <Field key={lang} label={t("name", { lang: tc(lang) })}>
+              <input
+                name={`name_${lang}`}
+                maxLength={80}
+                lang={lang}
+                dir="auto"
+                defaultValue={name(lang)}
+                className={inputClass}
+              />
+            </Field>
+          ))}
+        </div>
+        <div className="mt-4 grid gap-4 sm:grid-cols-3">
+          {FOLDED_LANGS.map((lang) => (
+            <Field key={lang} label={t("category", { lang: tc(lang) })}>
+              <input
+                name={`category_${lang}`}
+                maxLength={80}
+                lang={lang}
+                dir="auto"
+                defaultValue={value?.category[lang] ?? ""}
+                className={inputClass}
+              />
+            </Field>
+          ))}
         </div>
       </details>
     </>

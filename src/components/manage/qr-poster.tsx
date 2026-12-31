@@ -6,6 +6,8 @@ import { Icon } from "@/components/ui/icon";
 import { siteUrl } from "@/lib/site-url";
 import ar from "@/messages/ar.json";
 import en from "@/messages/en.json";
+import hi from "@/messages/hi.json";
+import ml from "@/messages/ml.json";
 
 export async function loadQr(slug: string) {
   const url = `${await siteUrl()}/${slug}`;
@@ -29,8 +31,8 @@ export async function QrButtons({ slug, svg }: { slug: string; svg: string }) {
   );
 }
 
-// A printable A4 poster: QR to the customer menu, with English and Arabic
-// text (the two customer languages), whatever language the page is in.
+// A printable A4 poster: QR to the customer menu, with text in every
+// customer language (English and Arabic largest), whatever language the page is in.
 // The same signboard customers see on their phone.
 export function QrPoster({ name, url, svg }: { name: string; url: string; svg: string }) {
   return (
@@ -53,6 +55,10 @@ export function QrPoster({ name, url, svg }: { name: string; url: string; svg: s
         <p lang="ar" dir="rtl">
           {ar.customer.poster.hint}
         </p>
+        <p lang="hi" className="mt-3">
+          {hi.customer.poster.scan}
+        </p>
+        <p lang="ml">{ml.customer.poster.scan}</p>
         <p className="mt-3" dir="ltr">
           {url.replace(/^https?:\/\//, "")}
         </p>

@@ -7,12 +7,13 @@ describe("resolveLocale", () => {
   });
 
   it("ignores a cookie from another area's languages", () => {
-    // Malayalam is a staff language, not a customer one.
-    expect(resolveLocale("customer", "ml", null)).toBe("en");
+    // Urdu is a staff language, not a customer one.
+    expect(resolveLocale("customer", "ur", null)).toBe("en");
   });
 
   it("falls back to the browser's languages, then English", () => {
     expect(resolveLocale("customer", undefined, "ar-AE,ar;q=0.9,en;q=0.8")).toBe("ar");
+    expect(resolveLocale("customer", undefined, "hi-IN,en;q=0.8")).toBe("hi");
     expect(resolveLocale("staff", undefined, "fr-FR,ml;q=0.5")).toBe("ml");
     expect(resolveLocale("staff", undefined, "fr-FR")).toBe("en");
   });

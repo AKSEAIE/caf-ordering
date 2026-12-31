@@ -2,8 +2,8 @@
   "common": {
     "language": "Language",
     "languageName": {
-      "en": "EN",
-      "ar": "عربي",
+      "en": "English",
+      "ar": "العربية",
       "ml": "മലയാളം",
       "hi": "हिन्दी",
       "ur": "اردو"
@@ -332,13 +332,14 @@
         "categoryAr": "Category (Arabic)",
         "price": "Price (AED)",
         "sort": "Order",
-        "staffNames": "Staff language names",
         "soldOut": "Sold out",
         "markSoldOut": "Mark sold out",
         "markAvailable": "Mark available",
         "delete": "Delete",
         "confirmDelete": "Delete {name}? Past orders keep their copy.",
-        "add": "Add item"
+        "add": "Add item",
+        "otherLanguages": "Names in other languages",
+        "category": "Category ({lang})"
       },
       "qr": {
         "title": "QR code",

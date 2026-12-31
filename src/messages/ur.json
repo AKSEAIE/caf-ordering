@@ -242,13 +242,14 @@
         "categoryAr": "زمرہ (عربی)",
         "price": "قیمت (AED)",
         "sort": "ترتیب",
-        "staffNames": "اسٹاف کی زبانوں میں نام",
         "soldOut": "ختم",
         "markSoldOut": "ختم دکھائیں",
         "markAvailable": "دستیاب دکھائیں",
         "delete": "حذف کریں",
         "confirmDelete": "{name} حذف کریں؟ پرانے آرڈرز میں یہ برقرار رہے گا۔",
-        "add": "آئٹم شامل کریں"
+        "add": "آئٹم شامل کریں",
+        "otherLanguages": "دوسری زبانوں میں نام",
+        "category": "زمرہ ({lang})"
       },
       "qr": {
         "title": "QR کوڈ",
