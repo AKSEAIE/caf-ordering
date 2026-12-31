@@ -6,7 +6,8 @@ function cell(value: string | number): string {
   // Customers type names and addresses. A leading = + - @ would run as a
   // formula in Excel, so it is forced to plain text.
   const safe = /^[\s]*[=+\-@]/.test(value) ? `'${value}` : value;
-  return /[",\r\n]/.test(safe) ? `"${safe.replaceAll('"', '""')}"` : safe;
+  // Some countries' Excel splits on ; instead of a comma.
+  return /[",;\t\r\n]/.test(safe) ? `"${safe.replaceAll('"', '""')}"` : safe;
 }
 
 export function toCsv(rows: (string | number)[][]): string {

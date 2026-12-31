@@ -31,8 +31,13 @@ export function areaForPath(pathname: string): Area {
   return "customer";
 }
 
+// The area can come from a request, so it may be anything.
+export function isArea(value: unknown): value is Area {
+  return typeof value === "string" && Object.hasOwn(LOCALES, value);
+}
+
 export function isLocaleFor(area: Area, value: string | undefined): value is Locale {
-  return !!value && (LOCALES[area] as readonly string[]).includes(value);
+  return !!value && isArea(area) && (LOCALES[area] as readonly string[]).includes(value);
 }
 
 // Cookie first, then the browser's preferred languages, then English.

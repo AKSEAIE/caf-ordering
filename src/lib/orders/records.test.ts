@@ -45,6 +45,7 @@ describe("dates", () => {
     expect(isDay("2028-02-29")).toBe(true);
     expect(isDay("2026-02-30")).toBe(false);
     expect(isDay("2026-2-3")).toBe(false);
+    expect(isDay("0000-01-01")).toBe(false);
     expect(isDay(undefined)).toBe(false);
     expect(isMonth("2026-12")).toBe(true);
     expect(isMonth("2026-13")).toBe(false);
@@ -63,6 +64,9 @@ describe("toCsv", () => {
   });
   it("stops typed text from running as a formula", () => {
     expect(toCsv([["=1+1", "@x", " -2"]])).toBe("\uFEFF'=1+1,'@x,' -2\r\n");
+  });
+  it("keeps text with a semicolon in one cell", () => {
+    expect(toCsv([["Flat 1;=1+1"]])).toBe('\uFEFF"Flat 1;=1+1"\r\n');
   });
   it("keeps the phone's leading zero", () => {
     expect(spacedPhone("0501234567")).toBe("050 123 4567");

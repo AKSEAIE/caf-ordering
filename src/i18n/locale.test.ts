@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { areaForPath, dirFor, resolveLocale } from "./locale";
+import { areaForPath, dirFor, isArea, isLocaleFor, resolveLocale, type Area } from "./locale";
 
 describe("resolveLocale", () => {
   it("prefers a valid cookie", () => {
@@ -27,6 +27,11 @@ describe("areaForPath", () => {
     expect(areaForPath("/staffroom")).toBe("customer");
     expect(areaForPath("/admin/menu")).toBe("admin");
   });
+});
+
+it.each(["evil", "constructor", "__proto__", null, {}])("refuses the made-up area %j", (area) => {
+  expect(isArea(area)).toBe(false);
+  expect(isLocaleFor(area as Area, "en")).toBe(false);
 });
 
 describe("dirFor", () => {
