@@ -419,7 +419,6 @@
     "list": {
       "title": "Cafeterias",
       "empty": "No cafeterias yet.",
-      "open": "Open",
       "closed": "Closed",
       "items": "{count, plural, one {# item} other {# items}}"
     },

@@ -6,16 +6,15 @@ import { QrButtons, QrPoster, loadQr } from "@/components/manage/qr-poster";
 import { Icon } from "@/components/ui/icon";
 import { Notice } from "@/components/ui/notice";
 import { requireAdmin } from "@/lib/admin/require-admin";
+import { isUuid } from "@/lib/uuid";
 
 export async function generateMetadata(): Promise<Metadata> {
   return { title: (await getTranslations("staff.manage"))("qr.title") };
 }
 
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
 export default async function QrPage({ params }: PageProps<"/admin/[id]/qr">) {
   const { id } = await params;
-  if (!UUID.test(id)) notFound();
+  if (!isUuid(id)) notFound();
   const db = await requireAdmin();
   const { data: cafeteria } = await db.from("cafeterias").select("id, name, slug").eq("id", id).maybeSingle();
   if (!cafeteria) notFound();

@@ -13,7 +13,6 @@ export function useCart(slug: string) {
     cart,
     add: (id: string) => writeStored(key, addOne(cart, id)),
     remove: (id: string) => writeStored(key, removeOne(cart, id)),
-    replace: (next: Cart) => writeStored(key, next),
     clear: () => writeStored<Cart>(key, null),
   };
 }

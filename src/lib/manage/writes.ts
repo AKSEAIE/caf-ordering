@@ -3,6 +3,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { refresh } from "next/cache";
 import { parseMenuItem, type AdminError } from "@/lib/admin/parse";
 import type { Database } from "@/lib/supabase/database.types";
+import { isUuid } from "@/lib/uuid";
 
 // Menu edits shared by the admin and owner pages. The caller's client decides
 // what they may touch: admins bypass row level security, owners don't.
@@ -16,11 +17,9 @@ export const saved = (): ActionState => {
 };
 export const failed = (error: AdminError): ActionState => ({ status: "error", error, at: Date.now() });
 
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-
 export function formId(form: FormData, key = "id"): string {
   const value = String(form.get(key) ?? "");
-  if (!UUID.test(value)) throw new Error(`bad ${key}`);
+  if (!isUuid(value)) throw new Error(`bad ${key}`);
   return value;
 }
 

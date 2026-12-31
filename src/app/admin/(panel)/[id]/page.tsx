@@ -27,11 +27,10 @@ import { requireAdmin } from "@/lib/admin/require-admin";
 import { loadLogins } from "@/lib/manage/logins";
 import { loginLabel } from "@/lib/manage/worker-login";
 import { WINDOW_DAYS, dubaiDate, fillDays } from "@/lib/orders/pilot-stats";
-
-const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+import { isUuid } from "@/lib/uuid";
 
 async function load(id: string) {
-  if (!UUID.test(id)) notFound();
+  if (!isUuid(id)) notFound();
   const db = await requireAdmin();
   const [cafeteria, menu, logins, counts] = await Promise.all([
     db.from("cafeterias").select("*").eq("id", id).maybeSingle(),
