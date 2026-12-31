@@ -1,5 +1,7 @@
 # Cafeteria Ordering
 
+[![Tests](https://github.com/AKSEAIE/caf-ordering/actions/workflows/tests.yml/badge.svg?branch=main)](https://github.com/AKSEAIE/caf-ordering/actions/workflows/tests.yml)
+
 A commission-free ordering system for small UAE cafeterias, which today take most of their orders by phone. Customers order from a link or QR code. Staff handle link orders and phone calls on one live counter board, in their own language.
 
 **Status:** pilot MVP. It runs locally and is not deployed yet.
@@ -107,3 +109,5 @@ npm run typecheck
 npm test         # unit tests
 npm run test:db  # database tests: access rules, status changes, counts
 ```
+
+GitHub runs all of these, and a production build, on every push to `main` and every pull request.
