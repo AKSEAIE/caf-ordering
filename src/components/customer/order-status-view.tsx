@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { useLocale, useTranslations } from "next-intl";
 import { buttonClasses } from "@/components/ui/button";
 import { Icon } from "@/components/ui/icon";
@@ -9,6 +8,7 @@ import { formatAed } from "@/lib/format";
 import { localized } from "@/lib/menu";
 import { customerStep, isFinal } from "@/lib/orders/status";
 import type { CustomerOrder } from "@/lib/orders/types";
+import { OrderAgain } from "./order-again";
 import { useLiveOrder } from "./use-live-order";
 
 const STEPS = ["sent", "accepted", "onTheWay", "delivered"] as const;
@@ -79,9 +79,7 @@ export function OrderStatusView({ token, initial }: { token: string; initial: Cu
           </a>
         )}
         {isFinal(order.status) && (
-          <Link href={`/${order.cafeteria.slug}`} className={buttonClasses("primary", "lg")}>
-            {t("orderAgain")}
-          </Link>
+          <OrderAgain slug={order.cafeteria.slug} token={token} className={buttonClasses("primary", "lg")} />
         )}
       </div>
     </main>

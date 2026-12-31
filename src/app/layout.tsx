@@ -2,7 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Sans, IBM_Plex_Sans_Arabic, IBM_Plex_Sans_Devanagari, Noto_Sans_Malayalam } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
-import { dirFor } from "@/i18n/locale";
+import { headers } from "next/headers";
+import { AREA_HEADER, dirFor } from "@/i18n/locale";
 import "./globals.css";
 
 // One family for three scripts; Plex has no Malayalam, so Noto covers it.
@@ -32,7 +33,13 @@ const malayalam = Noto_Sans_Malayalam({
 });
 
 export async function generateMetadata(): Promise<Metadata> {
-  return { title: (await getTranslations("common"))("appName") };
+  const area = (await headers()).get(AREA_HEADER);
+  return {
+    title: (await getTranslations("common"))("appName"),
+    // Installing from the counter gives the counter. Customer pages add their
+    // own link (CustomerManifest).
+    manifest: area === "staff" ? "/staff.webmanifest" : undefined,
+  };
 }
 
 export const viewport: Viewport = {

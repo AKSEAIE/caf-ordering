@@ -7,5 +7,12 @@ export default async function CheckoutPage({ params }: PageProps<"/[slug]/checko
   if (!cafeteria) notFound();
   const menu = await getMenu(cafeteria.id);
 
-  return <CheckoutClient slug={cafeteria.slug} menu={menu} acceptsCard={cafeteria.accepts_card} />;
+  return (
+    <CheckoutClient
+      slug={cafeteria.slug}
+      menu={menu}
+      acceptsCard={cafeteria.accepts_card}
+      isOpen={cafeteria.is_open}
+    />
+  );
 }

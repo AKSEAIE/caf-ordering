@@ -67,7 +67,9 @@
         "card_unavailable": "This cafeteria has no card machine. Please choose cash."
       },
       "payment": "Pay the rider with",
-      "cardHint": "The rider will bring the card machine."
+      "cardHint": "The rider will bring the card machine.",
+      "leftOut": "Some items are sold out today, so we left them out.",
+      "allLeftOut": "Everything from this order is sold out today."
     },
     "order": {
       "title": {
@@ -99,6 +101,36 @@
     "poster": {
       "scan": "Scan to order",
       "hint": "Delivered to your flat. Pay at the door"
+    },
+    "home": {
+      "title": "My cafeterias",
+      "notFound": "No longer available",
+      "edit": "Edit list",
+      "done": "Done",
+      "remove": "Remove",
+      "removeName": "Remove {name}",
+      "track": "Track order",
+      "offline": "Couldn’t check what’s open. Check your internet.",
+      "add": "Add a cafeteria",
+      "scan": "Scan a QR code",
+      "stopScan": "Stop scanning",
+      "aim": "Point the camera at the cafeteria’s QR code.",
+      "noCamera": "The camera didn’t open. Allow camera use, or type the cafeteria’s link below.",
+      "link": "Or type the cafeteria’s link",
+      "linkPlaceholder": "al-noor",
+      "open": "Open",
+      "notACafeteria": "That isn’t a cafeteria’s code. Try the QR code on their poster.",
+      "unknown": "No cafeteria uses this link. Check it and try again.",
+      "failed": "Couldn’t check. Check your internet and try again.",
+      "installTitle": "Keep this on your phone",
+      "install": "Add to home screen",
+      "installIos": "Tap Share in Safari, then Add to Home Screen.",
+      "step1": "Scan the QR code at your cafeteria",
+      "step2": "Choose your food and send the order",
+      "step3": "Next time, just open it from here",
+      "latest": "Your last order",
+      "earlier": "Earlier orders",
+      "scanHere": "To add another cafeteria, scan its code here in the app."
     }
   },
   "staff": {

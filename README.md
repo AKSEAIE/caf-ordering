@@ -10,6 +10,7 @@ A commission-free ordering system for small UAE cafeterias, which today take mos
 - Browse the menu, drop a map pin, and pay the rider in cash or by card machine. No account or app needed.
 - Follow the order live, from accepted to delivered.
 - Repeat orders are quick: the address and pin are remembered on the device.
+- "My cafeterias" (`/`) keeps the cafeterias they have opened, with recent orders, "order again" and a QR scanner. It can be added to the phone's home screen. It never lists cafeterias they haven't opened.
 
 **Counter staff** (`/staff`), in English, Malayalam, Hindi and Urdu
 - Three-column board (New, Preparing, Out for delivery) that updates in real time.
@@ -58,6 +59,7 @@ Set `ADMIN_EMAIL=admin@caf.test` in `.env.local` to use the sample admin login.
 
 | Page | URL |
 | --- | --- |
+| Customer home | http://localhost:3000/ |
 | Customer menu | http://localhost:3000/al-noor |
 | Other sample menus | http://localhost:3000/karak-corner, http://localhost:3000/malabar-kitchen |
 | Counter board | http://localhost:3000/staff |

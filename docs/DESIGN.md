@@ -13,7 +13,7 @@ default palette, shadows and radii are switched off, so nothing else is availabl
 | `ink-soft` | Secondary text |
 | `line`, `wash` | Dividers and quiet backgrounds |
 | `alert` | Red, and nothing else is: new-order alerts, errors, destructive actions |
-| `awning` | "Look here": the category strip, waiting states, card payments |
+| `awning` | "Look here": the category strip, waiting states, card payments, the panel under the sign on the customer's home screen, the initials of an open cafeteria |
 | `go` | Accept, delivered, saved |
 
 No gradients, no tinted decoration, no colour that carries no meaning.

@@ -12,8 +12,9 @@ import { Icon } from "@/components/ui/icon";
 import { Notice } from "@/components/ui/notice";
 import { cartTotal, pruneCart, toOrderItems } from "@/lib/cart";
 import { formatAed } from "@/lib/format";
-import { storageKeys, writeStored } from "@/lib/local-store";
+import { NO_ORDERS, readStored, storageKeys, writeStored } from "@/lib/local-store";
 import { localized, type MenuItem } from "@/lib/menu";
+import { saveOrder } from "@/lib/my-cafeterias";
 import { resolvePayment, type PaymentMethod } from "@/lib/orders/payment";
 import MapPicker, { type LatLng } from "./map-picker";
 import { QtyStepper } from "./qty-stepper";
@@ -32,7 +33,7 @@ type SavedDetails = {
 function loadDetails(slug: string): SavedDetails {
   const empty: SavedDetails = { name: "", phone: "", buildingFlat: "", area: "", pin: null };
   try {
-    const raw = localStorage.getItem(storageKeys.details(slug));
+    const raw = localStorage.getItem(storageKeys.details(slug)) ?? localStorage.getItem(storageKeys.latestDetails);
     // Details saved by an older version may miss a field.
     if (raw) return { ...empty, ...(JSON.parse(raw) as Partial<SavedDetails>) };
   } catch {
@@ -47,9 +48,11 @@ export function CheckoutForm({
   slug,
   menu,
   acceptsCard,
+  isOpen,
 }: {
   slug: string;
   menu: MenuItem[];
+  isOpen: boolean;
   acceptsCard: boolean;
 }) {
   const t = useTranslations("customer.checkout");
@@ -73,6 +76,8 @@ export function CheckoutForm({
   const lines = pruneCart(cart, available);
   const total = cartTotal(lines, prices);
   const payment = resolvePayment(details.payment, acceptsCard);
+  // Mostly after "order again": something from last time is sold out today.
+  const leftOut = Object.keys(lines).length < Object.keys(cart).length;
   const isEmpty = Object.keys(lines).length === 0;
 
   const update = (patch: Partial<SavedDetails>) => setDetails((d) => ({ ...d, ...patch }));
@@ -116,7 +121,12 @@ export function CheckoutForm({
       return;
     }
     writeStored(storageKeys.details(slug), details);
+    writeStored(storageKeys.latestDetails, details);
     writeStored(storageKeys.lastOrder(slug), result.token);
+    writeStored(
+      storageKeys.orders,
+      saveOrder(readStored(storageKeys.orders, NO_ORDERS), { slug, token: result.token, cart: lines }),
+    );
     clear();
     router.replace(`/${slug}/order/${result.token}`);
   }
@@ -125,7 +135,7 @@ export function CheckoutForm({
     return (
       <main className="flex flex-1 flex-col items-start gap-4 px-4 pt-6">
         <h2 className="text-xl">{t("title")}</h2>
-        <p>{t("empty")}</p>
+        <p>{leftOut ? t("allLeftOut") : t("empty")}</p>
         <Link href={`/${slug}`} className={buttonClasses()}>
           {t("backToMenu")}
         </Link>
@@ -141,6 +151,8 @@ export function CheckoutForm({
           {t("backToMenu")}
         </Link>
         <h2 className="text-xl">{t("title")}</h2>
+        {!isOpen && <Notice>{t("errors.cafeteria_closed")}</Notice>}
+        {leftOut && <Notice tone="look">{t("leftOut")}</Notice>}
         <ul className="divide-y divide-line">
           {Object.entries(lines).map(([id, qty]) => {
             const item = byId.get(id)!;

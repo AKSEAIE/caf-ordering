@@ -102,6 +102,10 @@ poster**, because a printed code can't be changed.
 4. Order from a phone using the QR code, not Wi-Fi if you can. Check that the alarm
    rings on the counter, and that the phone's order page updates when you accept.
 5. Add a worker and sign in as them.
+6. On an iPhone, scan a cafeteria's QR code with the normal camera, then tap Share and
+   **Add to Home Screen**. Open the new icon: that cafeteria should already be in the
+   list. Then test **Scan a QR code** inside the app. Neither can be tested before the
+   site is online.
 
 ## 8. Back up
 

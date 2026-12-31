@@ -9,6 +9,6 @@ const CheckoutForm = dynamic(() => import("./checkout-form").then((m) => m.Check
   ssr: false,
 });
 
-export function CheckoutClient(props: { slug: string; menu: MenuItem[]; acceptsCard: boolean }) {
+export function CheckoutClient(props: { slug: string; menu: MenuItem[]; acceptsCard: boolean; isOpen: boolean }) {
   return <CheckoutForm {...props} />;
 }

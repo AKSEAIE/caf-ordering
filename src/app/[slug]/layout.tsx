@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
+import { RememberCafeteria } from "@/components/customer/remember-cafeteria";
+import { CustomerManifest } from "@/components/home/customer-manifest";
 import { LanguageSelect } from "@/components/language-select";
 import { getCafeteria } from "@/lib/cafeteria";
 
@@ -17,12 +19,20 @@ export const viewport: Viewport = { themeColor: "#1d1b1a" };
 export default async function CustomerLayout({ children, params }: LayoutProps<"/[slug]">) {
   const cafeteria = await getCafeteria((await params).slug);
   if (!cafeteria) notFound();
-  const t = await getTranslations("customer.header");
+  const [t, th] = await Promise.all([getTranslations("customer.header"), getTranslations("customer.home")]);
 
   return (
     <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col">
-      <header className="flex items-start justify-between gap-3 bg-ink px-4 pt-4 pb-3 text-white">
-        <div className="min-w-0">
+      <CustomerManifest />
+      <RememberCafeteria slug={cafeteria.slug} name={cafeteria.name} />
+      <header className="flex flex-col gap-1 bg-ink px-4 pt-2 pb-3 text-white">
+        <div className="flex items-center justify-between gap-3">
+          <Link href="/" className="inline-flex min-h-11 items-center underline">
+            {th("title")}
+          </Link>
+          <LanguageSelect area="customer" />
+        </div>
+        <div>
           <h1 className="text-2xl">
             <Link href={`/${cafeteria.slug}`}>{cafeteria.name}</Link>
           </h1>
@@ -35,7 +45,6 @@ export default async function CustomerLayout({ children, params }: LayoutProps<"
               : t("closed")}
           </p>
         </div>
-        <LanguageSelect area="customer" />
       </header>
       {children}
     </div>
