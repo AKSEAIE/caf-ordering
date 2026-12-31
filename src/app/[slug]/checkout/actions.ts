@@ -1,5 +1,6 @@
 "use server";
 
+import { logError } from "@/lib/log";
 import type { PaymentMethod } from "@/lib/orders/payment";
 import { createClient } from "@/lib/supabase/server";
 
@@ -46,7 +47,7 @@ export async function placeOrder(input: PlaceOrderInput): Promise<PlaceOrderResu
 
   if (error) {
     const code = KNOWN_ERRORS.find((c) => c === error.message);
-    if (!code) console.error("place_order failed", error);
+    if (!code) logError("place_order failed", error);
     return { ok: false, error: code ?? "generic" };
   }
   return { ok: true, token: (data as { token: string }).token };

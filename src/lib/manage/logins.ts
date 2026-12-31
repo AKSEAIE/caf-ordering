@@ -1,5 +1,6 @@
 import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { logError } from "@/lib/log";
 import type { Database } from "@/lib/supabase/database.types";
 import { dbFailure, failed, saved, type ActionState } from "./writes";
 
@@ -36,7 +37,7 @@ export async function createLogin(
   if (error) {
     if (error.code === "email_exists") return failed(takenError);
     if (error.code === "weak_password") return failed("weak_password");
-    console.error("create login", error);
+    logError("create login", error);
     return failed("generic");
   }
   const link = await db.from("staff_users").insert({ user_id: data.user.id, cafeteria_id: cafeteriaId });

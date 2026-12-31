@@ -1,6 +1,7 @@
 "use server";
 
 import { redirect } from "next/navigation";
+import { logError } from "@/lib/log";
 import type { PaymentMethod } from "@/lib/orders/payment";
 import { createClient } from "@/lib/supabase/server";
 
@@ -30,7 +31,7 @@ export async function createPhoneOrder(input: PhoneOrderInput): Promise<{ error:
 
   if (error) {
     const code = KNOWN_ERRORS.find((c) => c === error.message);
-    if (!code) console.error("create_phone_order failed", error);
+    if (!code) logError("create_phone_order failed", error);
     return { error: code ?? "generic" };
   }
   redirect("/staff");

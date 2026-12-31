@@ -2,6 +2,7 @@ import "server-only";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { refresh } from "next/cache";
 import { parseMenuItem, type AdminError } from "@/lib/admin/parse";
+import { logError } from "@/lib/log";
 import type { Database } from "@/lib/supabase/database.types";
 import { isUuid } from "@/lib/uuid";
 
@@ -26,7 +27,7 @@ export function formId(form: FormData, key = "id"): string {
 export function dbFailure(error: { code?: string; message: string }, context: string): ActionState {
   if (error.code === "23505") return failed("slug_taken");
   if (error.message === "menu_full") return failed("menu_full");
-  console.error(context, error);
+  logError(context, error);
   return failed("generic");
 }
 

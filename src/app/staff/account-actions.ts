@@ -2,6 +2,7 @@
 
 import { getLocale } from "next-intl/server";
 import { redirect } from "next/navigation";
+import { logError } from "@/lib/log";
 import { getStaffContext } from "@/lib/staff";
 import { parseEmail, parseNewPassword, parseSetup, type AccountError } from "@/lib/signup/parse";
 import { createClient } from "@/lib/supabase/server";
@@ -23,7 +24,7 @@ export async function sendLink(_: AccountState, form: FormData): Promise<Account
   if (error && error.code !== "otp_disabled") {
     if (error.status === 429) return { error: "too_many" };
     if (error.code === "email_address_invalid") return { error: "invalid_email" };
-    console.error("send link", error);
+    logError("send link", error);
     return { error: "generic" };
   }
   return { sentTo: email.value };
@@ -50,7 +51,7 @@ async function savePassword(password: string): Promise<AccountError | null> {
   // Same password again (a second try at the form) is fine.
   if (!error || error.code === "same_password") return null;
   if (error.code === "weak_password") return "weak_password";
-  console.error("save password", error);
+  logError("save password", error);
   return "generic";
 }
 
@@ -83,7 +84,7 @@ export async function createOwnCafeteria(_: AccountState, form: FormData): Promi
   });
   if (error && error.message !== "already_linked") {
     if (error.code === "23505" && error.message.includes("slug")) return { error: "slug_taken" };
-    console.error("create own cafeteria", error);
+    logError("create own cafeteria", error);
     return { error: "generic" };
   }
   redirect("/staff/menu");
