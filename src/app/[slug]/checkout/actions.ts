@@ -26,6 +26,7 @@ const KNOWN_ERRORS = [
   "missing_address",
   "empty_cart",
   "card_unavailable",
+  "too_many_orders",
 ] as const;
 export type PlaceOrderError = (typeof KNOWN_ERRORS)[number] | "generic";
 

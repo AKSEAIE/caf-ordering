@@ -64,7 +64,8 @@
         "missing_address": "Please enter your building and flat.",
         "empty_cart": "Your cart is empty.",
         "generic": "Something went wrong. Please try again.",
-        "card_unavailable": "This cafeteria has no card machine. Please choose cash."
+        "card_unavailable": "This cafeteria has no card machine. Please choose cash.",
+        "too_many_orders": "The cafeteria has a lot of orders waiting. Try again in a few minutes, or call them."
       },
       "payment": "Pay the rider with",
       "cardHint": "The rider will bring the card machine.",

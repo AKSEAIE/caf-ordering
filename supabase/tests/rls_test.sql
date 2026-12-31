@@ -53,9 +53,9 @@ select is(public.get_order_by_token(current_setting('test.token')) ->> 'total_ae
 select is(public.get_order_by_token('not-a-real-token'), null,
   'unknown token returns nothing');
 
-select is_empty('select 1 from public.orders', 'anon cannot read orders');
-select is_empty('select 1 from public.order_items', 'anon cannot read order items');
-select is_empty('select 1 from public.customers', 'anon cannot read customers');
+select throws_ok('select 1 from public.orders', '42501', null, 'anon cannot read orders');
+select throws_ok('select 1 from public.order_items', '42501', null, 'anon cannot read order items');
+select throws_ok('select 1 from public.customers', '42501', null, 'anon cannot read customers');
 
 select throws_ok($$ update public.orders set status = 'accepted' $$, '42501', null,
   'anon cannot update orders');
