@@ -47,6 +47,11 @@ from (values
   )
 ) as m(category, name, price, sort_order);
 
+-- Temporary drawings (public/sample-food) until there are real photos.
+update public.menu_items
+set photo_url = '/sample-food/' || replace(lower(name->>'en'), ' ', '-') || '.svg'
+where cafeteria_id = '00000000-0000-4000-8000-000000000001';
+
 -- Local-only staff login for Al Noor (never used outside `supabase db reset`).
 -- Real staff accounts are created from the admin screen (milestone f).
 do $$

@@ -59,6 +59,7 @@ Set `ADMIN_EMAIL=admin@caf.test` in `.env.local` to use the sample admin login.
 | Page | URL |
 | --- | --- |
 | Customer menu | http://localhost:3000/al-noor |
+| Other sample menus | http://localhost:3000/karak-corner, http://localhost:3000/malabar-kitchen |
 | Counter board | http://localhost:3000/staff |
 | Admin | http://localhost:3000/admin |
 
