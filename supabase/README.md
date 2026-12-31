@@ -1,7 +1,18 @@
-# Supabase
+# Database
 
-This directory holds the local configuration for your Supabase project, along with the migrations, functions, and seed data you add over time. Commit it to version control, but leave out local CLI state such as `.temp/` and any file with secrets, like `functions/.env`.
+Postgres on Supabase. The rules that matter are enforced here, so they hold even if someone skips the pages and calls the API directly.
 
-Run `supabase --help` to see what the CLI can do, or read the [local development guide](https://supabase.com/docs/guides/local-development).
+| Path | What's in it |
+| --- | --- |
+| `migrations/` | Every change to the database, applied in order. Add a new file rather than editing an old one. |
+| `tests/` | pgTAP tests: who can read and change what, order statuses, records, sign-up and order limits |
+| `seed.sql`, `seed_samples.sql` | Sample cafeterias and logins. **Local use only: never run them against a live database.** |
+| `templates/` | The sign-in email |
+| `config.jsonc` | Settings for the local copy |
 
-[Supabase](https://supabase.com) is an open source Postgres development platform.
+```bash
+npx supabase start          # start the local database
+npx supabase migration up   # apply new migrations
+npm run test:db             # run the tests
+npm run gen:types           # update the TypeScript types after changing tables or functions
+```

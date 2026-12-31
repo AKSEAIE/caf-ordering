@@ -4,6 +4,17 @@ A commission-free ordering system for small UAE cafeterias, which today take mos
 
 **Status:** pilot MVP. It runs locally and is not deployed yet.
 
+<p>
+  <img src="docs/images/home.png" width="24%" alt="My cafeterias: the customer's saved cafeterias and a QR scanner">
+  <img src="docs/images/menu.png" width="24%" alt="A cafeteria's menu with one item in the cart">
+  <img src="docs/images/order.png" width="24%" alt="An order being followed: sent, accepted, on the way, delivered">
+  <img src="docs/images/menu-malayalam.png" width="24%" alt="The same menu in Malayalam">
+</p>
+
+<img src="docs/images/counter.png" alt="The counter board: a red alert for a new order, and columns for new, preparing and out for delivery">
+
+Sample cafeterias and made-up customers.
+
 ## What it does
 
 **Customers** (`/{cafeteria}`), in English, Arabic, Hindi and Malayalam
@@ -35,10 +46,25 @@ A commission-free ordering system for small UAE cafeterias, which today take mos
 
 Next.js 16 (App Router), React 19, TypeScript, Tailwind CSS 4, Supabase (Postgres, Auth, Realtime), next-intl, Leaflet, Vitest and pgTAP.
 
+## Where things are
+
+| Folder | What's in it |
+| --- | --- |
+| `src/app` | The pages: customer (`[slug]`), `staff` and `admin` |
+| `src/components` | The parts pages are built from, grouped by who uses them |
+| `src/lib` | Rules and calculations, with unit tests beside them |
+| `src/i18n`, `src/messages` | Language handling, and the text in each language |
+| `src/proxy.ts` | Runs before every page: language, sign-in check and security policy |
+| `supabase` | Database setup, access rules, tests and sample data ([guide](supabase/README.md)) |
+| `docs` | [Deployment guide](docs/DEPLOY.md) and [design rules](docs/DESIGN.md) |
+| `public` | App icons and food drawings |
+
 ## Design decisions
 
 - **The database enforces the rules.** Row-level security keeps each cafeteria's orders separate, and a trigger rejects invalid status changes, such as skipping from new to delivered.
 - **Prices are never trusted from the browser.** Orders are placed through Postgres functions that check each item and work out the total.
+- **Strangers can send anything, so the database is ready for it.** It strips hidden characters, refuses oversized details, and limits link orders to 5 waiting per phone and 20 a minute per cafeteria.
+- **Injected scripts don't run.** Every page has a strict content security policy with a one-time code, and the app keeps customers' details out of its error logs.
 - **Customers need no login.** Each order has a long random token, used both to read it and to receive its live updates.
 - **Staff can only change an order's status.** Owners can also edit their own menu and settings. Row policies and column-level grants enforce both in the database, not only in the pages.
 - **Email comes before the password at sign-up.** The password is chosen after the emailed link is opened, so nobody can prepare an account on someone else's address.
