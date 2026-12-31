@@ -30,8 +30,11 @@ const nextConfig: NextConfig = {
       {
         source: "/:path*",
         headers: [
-          // No other site may show these pages in a frame and trick staff into taps.
-          { key: "Content-Security-Policy", value: "frame-ancestors 'none'" },
+          // Pages get a full Content-Security-Policy from src/proxy.ts.
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Strict-Transport-Security", value: "max-age=31536000" },
+          // Only our own pages may ask: the QR scanner and "Use my location".
+          { key: "Permissions-Policy", value: "camera=(self), geolocation=(self), microphone=(), payment=(), usb=()" },
           { key: "X-Content-Type-Options", value: "nosniff" },
           // Keeps order links private. The map tiles need the site's origin, so not "no-referrer".
           { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
