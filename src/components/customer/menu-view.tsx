@@ -7,7 +7,7 @@ import { inputClass } from "@/components/ui/field";
 import { Icon } from "@/components/ui/icon";
 import { Notice } from "@/components/ui/notice";
 import { Tag } from "@/components/ui/tag";
-import { cartCount, cartTotal } from "@/lib/cart";
+import { cartCount, cartTotal, pruneCart } from "@/lib/cart";
 import { formatAed } from "@/lib/format";
 import { storageKeys, useStored } from "@/lib/local-store";
 import { groupByCategory, localized, matchesSearch, type MenuItem } from "@/lib/menu";
@@ -40,7 +40,9 @@ export function MenuView({
       ),
     [menu, query, locale],
   );
-  const count = cartCount(cart);
+  // Only what can still be ordered, as at checkout.
+  const lines = pruneCart(cart, new Set(menu.filter((m) => m.is_available).map((m) => m.id)));
+  const count = cartCount(lines);
 
   // A new cafeteria that hasn't added anything yet.
   if (menu.length === 0) {
@@ -121,7 +123,7 @@ export function MenuView({
           >
             <span>{t("viewCart")}</span>
             <span className="text-base">{t("cartSummary", { count })}</span>
-            <span className="ms-auto tabular-nums">{formatAed(cartTotal(cart, prices), locale)}</span>
+            <span className="ms-auto tabular-nums">{formatAed(cartTotal(lines, prices), locale)}</span>
           </Link>
         </div>
       )}
