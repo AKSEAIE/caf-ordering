@@ -26,7 +26,7 @@ export function PaymentChoice({
         {methods.map((method) => (
           <label
             key={method}
-            className="flex min-h-14 cursor-pointer items-center justify-center gap-2 rounded border border-line-strong bg-white px-3 text-center leading-tight font-semibold has-checked:border-ink has-checked:bg-ink has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink"
+            className="flex min-h-14 cursor-pointer items-center justify-center gap-2 rounded border border-line-strong bg-white px-3 text-center leading-tight has-checked:border-ink has-checked:bg-ink has-checked:text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-ink"
           >
             <input
               type="radio"

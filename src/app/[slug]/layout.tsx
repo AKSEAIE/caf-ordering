@@ -23,7 +23,7 @@ export default async function CustomerLayout({ children, params }: LayoutProps<"
     <div className="mx-auto flex min-h-dvh w-full max-w-md flex-col">
       <header className="flex items-start justify-between gap-3 bg-ink px-4 pt-4 pb-3 text-white">
         <div className="min-w-0">
-          <h1 className="text-2xl font-bold">
+          <h1 className="text-2xl">
             <Link href={`/${cafeteria.slug}`}>{cafeteria.name}</Link>
           </h1>
           <p>

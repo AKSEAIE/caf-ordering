@@ -117,7 +117,7 @@ export function PhoneOrderForm({ menu, acceptsCard }: { menu: MenuItem[]; accept
           {lookup.state === "found" && (
             <div className="flex flex-wrap items-center gap-3 rounded bg-wash p-3">
               <div className="min-w-0 flex-1">
-                <p className="font-bold">{t("regular", { count: lookup.regular.order_count })}</p>
+                <p>{t("regular", { count: lookup.regular.order_count })}</p>
                 {lookup.regular.last_order_items.length > 0 && (
                   <p>
                     {t("lastOrder", {
@@ -164,7 +164,7 @@ export function PhoneOrderForm({ menu, acceptsCard }: { menu: MenuItem[]; accept
                 onClick={() => setCart((c) => addOne(c, item.id))}
                 className="flex min-h-18 flex-col items-start justify-between rounded border border-line-strong px-3 py-2 text-start hover:bg-wash active:bg-line disabled:border-line disabled:text-ink-soft"
               >
-                <span className="text-lg leading-tight font-semibold">{localized(item.name, locale)}</span>
+                <span className="text-lg leading-tight">{localized(item.name, locale)}</span>
                 <span className="text-sm tabular-nums">
                   {item.is_available ? formatAed(item.price_aed, locale) : t("soldOut")}
                 </span>
@@ -174,7 +174,7 @@ export function PhoneOrderForm({ menu, acceptsCard }: { menu: MenuItem[]; accept
         </section>
 
         <aside className="flex flex-col gap-4 border-line p-4 max-md:border-t md:border-s">
-          <h2 className="text-lg font-bold">{t("order")}</h2>
+          <h2 className="text-lg">{t("order")}</h2>
           {Object.keys(cart).length === 0 && <p className="text-ink-soft">{t("empty")}</p>}
           <ul className="divide-y divide-line">
             {Object.entries(cart).map(([id, qty]) => {
@@ -183,7 +183,7 @@ export function PhoneOrderForm({ menu, acceptsCard }: { menu: MenuItem[]; accept
               return (
                 <li key={id} className="flex items-center gap-2 py-2">
                   <span className="min-w-0 flex-1">
-                    <span className="block font-semibold">{itemName}</span>
+                    <span className="block">{itemName}</span>
                     <span className="tabular-nums">{formatAed(item.price_aed * qty, locale)}</span>
                   </span>
                   <QtyStepper
@@ -203,7 +203,7 @@ export function PhoneOrderForm({ menu, acceptsCard }: { menu: MenuItem[]; accept
             onChange={setPayment}
             acceptsCard={acceptsCard}
           />
-          <p className="flex justify-between border-t-2 border-ink pt-3 text-lg font-bold">
+          <p className="flex justify-between border-t-2 border-ink pt-3 text-lg">
             <span>{t("total")}</span>
             <span className="tabular-nums">{formatAed(total, locale)}</span>
           </p>

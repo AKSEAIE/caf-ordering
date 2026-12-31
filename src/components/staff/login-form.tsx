@@ -16,7 +16,7 @@ export function LoginForm({ area = "staff" }: { area?: "staff" | "admin" }) {
 
   return (
     <form action={action} className="flex w-full flex-col gap-5">
-      <h1 className="text-2xl font-bold">{area === "admin" ? ta("loginTitle") : t("title")}</h1>
+      <h1 className="text-2xl">{area === "admin" ? ta("loginTitle") : t("title")}</h1>
       <input type="hidden" name="area" value={area} />
       <Field label={area === "admin" ? t("email") : t("emailOrLogin")}>
         <input

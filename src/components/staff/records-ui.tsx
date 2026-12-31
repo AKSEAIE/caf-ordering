@@ -42,12 +42,12 @@ export function MoneyTotals({ delivered, cash, card }: { delivered: number; cash
     <dl className="flex flex-wrap items-end gap-x-8 gap-y-3">
       <div className="max-sm:basis-full">
         <dt>{t("total")}</dt>
-        <dd className="text-3xl font-bold tabular-nums">{formatAed(cash + card, locale)}</dd>
+        <dd className="text-3xl tabular-nums">{formatAed(cash + card, locale)}</dd>
       </div>
       {parts.map((part) => (
         <div key={part.label}>
           <dt className="text-ink-soft">{part.label}</dt>
-          <dd className="text-xl font-semibold tabular-nums">{part.value}</dd>
+          <dd className="text-xl tabular-nums">{part.value}</dd>
         </div>
       ))}
     </dl>

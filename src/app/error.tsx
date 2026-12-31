@@ -10,7 +10,7 @@ export default function ErrorPage({ error, retry }: { error: unknown; retry: () 
   useEffect(() => console.error(error), [error]);
   return (
     <main className="mx-auto flex w-full max-w-md flex-col items-start gap-4 px-4 pt-12">
-      <p className="text-xl font-bold">{t("loadFailed")}</p>
+      <p className="text-xl">{t("loadFailed")}</p>
       <Button onClick={() => retry()}>{t("tryAgain")}</Button>
     </main>
   );

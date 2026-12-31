@@ -51,7 +51,7 @@ export function Board() {
           <Notice tone="look">
             {t("board.closed")}{" "}
             {cafeteria.isOwner && (
-              <Link href="/staff/menu" className="font-semibold underline">
+              <Link href="/staff/menu" className="underline">
                 {t("manage.goToMenu")}
               </Link>
             )}
@@ -61,7 +61,7 @@ export function Board() {
       <main className="grid flex-1 grid-cols-1 divide-line max-md:divide-y md:grid-cols-3 md:divide-x">
         {BOARD_COLUMNS.map((column) => (
           <section key={column} className="flex flex-col gap-3 p-4">
-            <h2 className="text-lg font-bold">
+            <h2 className="text-lg">
               {t(`board.columns.${column}`, { count: columns[column].length })}
             </h2>
             {columns[column].length === 0 && <p className="text-ink-soft">{t("board.empty")}</p>}

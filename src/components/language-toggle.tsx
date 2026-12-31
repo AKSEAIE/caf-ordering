@@ -23,7 +23,7 @@ export function LanguageToggle({ area }: { area: Area }) {
             lang={locale}
             disabled={pending}
             onClick={() => startTransition(() => setLocale(area, locale))}
-            className="min-h-11 min-w-11 rounded border border-white/60 px-3 font-semibold hover:bg-ink-hover"
+            className="min-h-11 min-w-11 rounded border border-white/60 px-3 hover:bg-ink-hover"
           >
             {t(`languageName.${locale}`)}
           </button>

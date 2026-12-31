@@ -39,7 +39,7 @@ export function AccountForm({
         startTransition(() => formAction(data));
       }}
     >
-      <h1 className="text-2xl font-bold">{title}</h1>
+      <h1 className="text-2xl">{title}</h1>
       {intro && <p>{intro}</p>}
       {children}
       {state.error && <Notice tone="error">{t(`errors.${state.error}`)}</Notice>}

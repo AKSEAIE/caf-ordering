@@ -23,8 +23,8 @@ export function OrderStatusView({ token, initial }: { token: string; initial: Cu
   return (
     <main className="flex flex-1 flex-col gap-6 px-4 pt-6 pb-4">
       <div aria-live="polite">
-        <p className="font-semibold">{t("number", { number: order.short_number })}</p>
-        <h2 className={`text-2xl font-bold ${step === null ? "text-alert" : ""}`}>{t(`title.${order.status}`)}</h2>
+        <p>{t("number", { number: order.short_number })}</p>
+        <h2 className={`text-2xl ${step === null ? "text-alert" : ""}`}>{t(`title.${order.status}`)}</h2>
         <p className="text-lg">{t(`subtitle.${order.status}`)}</p>
       </div>
 
@@ -48,7 +48,7 @@ export function OrderStatusView({ token, initial }: { token: string; initial: Cu
                 >
                   {done && <Icon name="check" className="size-4" />}
                 </span>
-                <span className={i === step ? "font-bold" : done ? "" : "text-ink-soft"}>{t(`steps.${key}`)}</span>
+                <span className={i === step ? "text-lg" : "text-ink-soft"}>{t(`steps.${key}`)}</span>
               </li>
             );
           })}
@@ -59,11 +59,11 @@ export function OrderStatusView({ token, initial }: { token: string; initial: Cu
         <ul>
           {order.items.map((item, i) => (
             <li key={i}>
-              <span className="font-semibold tabular-nums">{item.qty}×</span> {localized(item.name, locale)}
+              <span className="tabular-nums">{item.qty}×</span> {localized(item.name, locale)}
             </li>
           ))}
         </ul>
-        <p className="mt-2 flex items-center gap-2 text-lg font-bold">
+        <p className="mt-2 flex items-center gap-2 text-lg">
           <Icon name={order.payment} />
           {tc(`payment.${order.payment}`)}
           <span className="ms-auto tabular-nums">{formatAed(order.total_aed, locale)}</span>

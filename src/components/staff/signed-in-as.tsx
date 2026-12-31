@@ -13,7 +13,7 @@ export async function SignedInAs() {
   const t = await getTranslations("staff.login");
   return (
     <Notice tone="look">
-      {t.rich("signedInAs", { email: loginLabel(email), b: (text) => <bdi className="font-semibold">{text}</bdi> })}
+      {t.rich("signedInAs", { email: loginLabel(email), b: (text) => <bdi>{text}</bdi> })}
     </Notice>
   );
 }

@@ -18,8 +18,8 @@ export function EmailLinkForm({ mode }: { mode: "new" | "forgot" }) {
         action={sendLink}
         sent={(email) => (
           <div className="flex flex-col gap-3" role="status">
-            <h1 className="text-2xl font-bold">{t("sent.title")}</h1>
-            <p>{t.rich(`sent.${mode}`, { email, b: (text) => <bdi className="font-semibold">{text}</bdi> })}</p>
+            <h1 className="text-2xl">{t("sent.title")}</h1>
+            <p>{t.rich(`sent.${mode}`, { email, b: (text) => <bdi>{text}</bdi> })}</p>
             <p>{t("sent.missing")}</p>
           </div>
         )}

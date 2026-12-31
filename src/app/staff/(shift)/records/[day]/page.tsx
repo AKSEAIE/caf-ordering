@@ -79,7 +79,7 @@ export default async function DayPage({ params }: PageProps<"/staff/records/[day
             <thead>
               <tr className="border-b-2 border-ink">
                 {(["number", "time", "customer", "items", "payment", "amount", "status"] as const).map((key) => (
-                  <th key={key} className={`py-2 pe-4 font-semibold ${key === "amount" ? "text-end" : "text-start"}`}>
+                  <th key={key} className={`py-2 pe-4 ${key === "amount" ? "text-end" : "text-start"}`}>
                     {t(`columns.${key}`)}
                   </th>
                 ))}
@@ -90,13 +90,13 @@ export default async function DayPage({ params }: PageProps<"/staff/records/[day
                 const lost = o.status === "rejected" || o.status === "cancelled";
                 return (
                   <tr key={o.short_number} className={`align-top ${lost ? "text-ink-soft" : ""}`}>
-                    <td className="py-3 pe-4 text-lg font-bold tabular-nums">{o.short_number}</td>
+                    <td className="py-3 pe-4 text-lg tabular-nums">{o.short_number}</td>
                     <td className="py-3 pe-4 whitespace-nowrap">
                       {formatTime(o.created_at, locale)}
                       <span className="block text-sm text-ink-soft">{ts(`source.${o.source}`)}</span>
                     </td>
                     <td className="py-3 pe-4">
-                      {o.customer_name && <span className="block font-semibold">{o.customer_name}</span>}
+                      {o.customer_name && <span className="block">{o.customer_name}</span>}
                       <span className="block">
                         <span className="text-ink-soft">{ts("order.buildingFlat")}:</span> {o.building_flat}
                       </span>
@@ -118,7 +118,7 @@ export default async function DayPage({ params }: PageProps<"/staff/records/[day
                       ))}
                     </td>
                     <td className="py-3 pe-4 whitespace-nowrap">{tc(`payment.${o.payment}`)}</td>
-                    <td className={`py-3 pe-4 text-end font-bold tabular-nums ${lost ? "line-through" : ""}`}>
+                    <td className={`py-3 pe-4 text-end tabular-nums ${lost ? "line-through" : ""}`}>
                       {formatAed(o.total_aed, locale)}
                     </td>
                     <td className="py-3">{ts(`status.${o.status}`)}</td>

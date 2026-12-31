@@ -57,7 +57,7 @@ export function ActionForm({
         <Notice tone="error">{t(`errors.${state.error}`)}</Notice>
       )}
       {state.status === "saved" && !quiet && (
-        <p role="status" className="flex basis-full items-center gap-2 font-semibold text-go">
+        <p role="status" className="flex basis-full items-center gap-2 text-go">
           <Icon name="check" />
           {t("saved")}
         </p>

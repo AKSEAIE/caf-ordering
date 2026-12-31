@@ -21,7 +21,7 @@ export function StaffLanguageSelect() {
         const locale = e.target.value;
         startTransition(() => setLocale("staff", locale));
       }}
-      className="min-h-11 rounded border border-line-strong bg-white px-3 font-semibold text-ink"
+      className="min-h-11 rounded border border-line-strong bg-white px-3 text-ink"
     >
       {LOCALES.staff.map((locale) => (
         <option key={locale} value={locale} lang={locale}>

@@ -55,7 +55,7 @@ export function MenuView({
             key={c.key}
             href={`#cat-${encodeURIComponent(c.key)}`}
             onClick={() => setActiveCategory(c.key)}
-            className={`flex min-h-12 shrink-0 items-center border-b-4 pt-1 font-semibold ${
+            className={`flex min-h-12 shrink-0 items-center border-b-4 pt-1 ${
               activeCategory === c.key ? "border-ink" : "border-transparent"
             }`}
           >
@@ -67,7 +67,7 @@ export function MenuView({
       <div className="flex flex-col gap-3 px-4 pt-4">
         {!isOpen && <Notice>{t("closedBanner")}</Notice>}
         {lastOrder && (
-          <Link href={`/${slug}/order/${lastOrder}`} className="flex min-h-11 items-center gap-2 font-semibold underline">
+          <Link href={`/${slug}/order/${lastOrder}`} className="flex min-h-11 items-center gap-2 underline">
             <Icon name="scooter" />
             {t("trackOrder")}
           </Link>
@@ -85,14 +85,14 @@ export function MenuView({
 
       {categories.map((c) => (
         <section key={c.key} id={`cat-${encodeURIComponent(c.key)}`} className="scroll-mt-12 px-4 pt-6">
-          <h2 className="text-xl font-bold">{c.label}</h2>
+          <h2 className="text-xl">{c.label}</h2>
           <ul className="divide-y divide-line">
             {c.items.map((item) => {
               const name = localized(item.name, locale);
               return (
                 <li key={item.id} className="flex min-h-18 items-center gap-3 py-3">
                   <div className={`min-w-0 flex-1 ${item.is_available ? "" : "text-ink-soft"}`}>
-                    <p className="text-lg font-semibold">{name}</p>
+                    <p className="text-lg">{name}</p>
                     <p className="tabular-nums">{formatAed(item.price_aed, locale)}</p>
                   </div>
                   {item.photo_url && <ItemPhoto url={item.photo_url} />}
@@ -117,10 +117,10 @@ export function MenuView({
         <div className="fixed inset-x-0 bottom-0 z-10 mx-auto w-full max-w-md border-t border-line bg-white p-3">
           <Link
             href={`/${slug}/checkout`}
-            className="flex min-h-14 items-center gap-3 rounded bg-ink px-4 text-lg font-semibold text-white hover:bg-ink-hover"
+            className="flex min-h-14 items-center gap-3 rounded bg-ink px-4 text-lg text-white hover:bg-ink-hover"
           >
             <span>{t("viewCart")}</span>
-            <span className="text-base font-normal">{t("cartSummary", { count })}</span>
+            <span className="text-base">{t("cartSummary", { count })}</span>
             <span className="ms-auto tabular-nums">{formatAed(cartTotal(cart, prices), locale)}</span>
           </Link>
         </div>

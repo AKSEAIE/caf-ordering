@@ -25,7 +25,7 @@ export function QtyStepper({
           <button type="button" aria-label={removeLabel} onClick={onRemove} className={btn}>
             <Icon name="minus" />
           </button>
-          <span className="min-w-6 text-center text-lg font-bold tabular-nums" aria-live="polite">
+          <span className="min-w-6 text-center text-lg tabular-nums" aria-live="polite">
             {qty}
           </span>
         </>

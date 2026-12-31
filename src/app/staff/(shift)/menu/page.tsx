@@ -50,7 +50,7 @@ export default async function OwnerMenuPage() {
       <main className="mx-auto flex w-full max-w-5xl flex-1 flex-col gap-10 px-4 pt-6 pb-16">
         <section className="flex flex-wrap items-center gap-x-4 gap-y-3">
           <div className="me-auto">
-            <p className="text-2xl font-bold">{isOpen ? t("open.isOpen") : t("open.isClosed")}</p>
+            <p className="text-2xl">{isOpen ? t("open.isOpen") : t("open.isClosed")}</p>
             {isEmpty && !isOpen && <p>{t("open.firstItem")}</p>}
             <Link href={`/${own.slug}`} target="_blank" className="inline-flex min-h-11 items-center underline">
               {t("customerLink")}
@@ -73,7 +73,7 @@ export default async function OwnerMenuPage() {
         <Workers slug={own.slug} logins={logins} />
 
         <section className="flex flex-col gap-3">
-          <h2 className="text-xl font-bold">{t("cafeteria.settings")}</h2>
+          <h2 className="text-xl">{t("cafeteria.settings")}</h2>
           <ActionForm action={updateOwnSettings} className="flex flex-col gap-4">
             <SettingsFields value={cafeteria.data} phoneRequired />
             <Button type="submit" className="self-start">

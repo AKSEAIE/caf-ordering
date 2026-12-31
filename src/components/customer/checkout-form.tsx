@@ -124,7 +124,7 @@ export function CheckoutForm({
   if (isEmpty && !pending) {
     return (
       <main className="flex flex-1 flex-col items-start gap-4 px-4 pt-6">
-        <h2 className="text-xl font-bold">{t("title")}</h2>
+        <h2 className="text-xl">{t("title")}</h2>
         <p>{t("empty")}</p>
         <Link href={`/${slug}`} className={buttonClasses()}>
           {t("backToMenu")}
@@ -140,7 +140,7 @@ export function CheckoutForm({
           <Icon name="back" />
           {t("backToMenu")}
         </Link>
-        <h2 className="text-xl font-bold">{t("title")}</h2>
+        <h2 className="text-xl">{t("title")}</h2>
         <ul className="divide-y divide-line">
           {Object.entries(lines).map(([id, qty]) => {
             const item = byId.get(id)!;
@@ -148,7 +148,7 @@ export function CheckoutForm({
             return (
               <li key={id} className="flex items-center gap-3 py-3">
                 <div className="min-w-0 flex-1">
-                  <p className="text-lg font-semibold">{name}</p>
+                  <p className="text-lg">{name}</p>
                   <p className="tabular-nums">{formatAed(item.price_aed * qty, locale)}</p>
                 </div>
                 <QtyStepper
@@ -162,7 +162,7 @@ export function CheckoutForm({
             );
           })}
         </ul>
-        <p className="flex justify-between border-t-2 border-ink pt-3 text-lg font-bold">
+        <p className="flex justify-between border-t-2 border-ink pt-3 text-lg">
           <span>{t("total")}</span>
           <span className="tabular-nums">{formatAed(total, locale)}</span>
         </p>

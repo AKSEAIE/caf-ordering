@@ -46,7 +46,7 @@ export function SetupForm({ host }: { host: string }) {
           />
         </Field>
         {slug && (
-          <p className="mt-1 font-semibold break-all" dir="ltr">
+          <p className="mt-1 break-all" dir="ltr">
             {host}/{slug}
           </p>
         )}

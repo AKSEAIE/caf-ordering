@@ -21,7 +21,7 @@ export function buttonClasses(
   size: keyof typeof SIZES = "md",
   extra = "",
 ) {
-  return `inline-flex items-center justify-center gap-2 rounded font-semibold disabled:cursor-not-allowed disabled:opacity-50 ${VARIANTS[variant]} ${SIZES[size]} ${extra}`;
+  return `inline-flex items-center justify-center gap-2 rounded disabled:cursor-not-allowed disabled:opacity-50 ${VARIANTS[variant]} ${SIZES[size]} ${extra}`;
 }
 
 type Props = ComponentProps<"button"> & {

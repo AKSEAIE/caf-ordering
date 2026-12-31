@@ -38,7 +38,7 @@ export default async function RecordsPage({ searchParams }: PageProps<"/staff/re
       <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-6 p-4">
         <nav className="flex items-center justify-between gap-3">
           <MonthLink month={shiftMonth(month, -1)} label={t("previousMonth")} icon="back" />
-          <h2 className="text-xl font-bold">{formatMonth(month, locale)}</h2>
+          <h2 className="text-xl">{formatMonth(month, locale)}</h2>
           {month < thisMonth ? (
             <MonthLink month={shiftMonth(month, 1)} label={t("nextMonth")} icon="next" />
           ) : (
@@ -58,10 +58,10 @@ export default async function RecordsPage({ searchParams }: PageProps<"/staff/re
                     href={`/staff/records/${day.order_date}`}
                     className="flex min-h-16 flex-wrap items-center gap-x-4 gap-y-1 py-3 hover:bg-wash"
                   >
-                    <span className="text-lg font-semibold">{formatDay(day.order_date, locale)}</span>
+                    <span className="text-lg">{formatDay(day.order_date, locale)}</span>
                     <DayStateMark state={dayState(day)} />
                     <span className="ms-auto text-ink-soft">{t("orders", { count: day.delivered })}</span>
-                    <span className="min-w-20 text-end text-lg font-bold tabular-nums">
+                    <span className="min-w-20 text-end text-lg tabular-nums">
                       {formatAed(day.cash_aed + day.card_aed, locale)}
                     </span>
                     <Icon name="next" />

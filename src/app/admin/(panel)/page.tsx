@@ -26,13 +26,13 @@ export default async function AdminHome() {
   return (
     <>
       <section className="flex flex-col gap-3">
-        <h1 className="text-2xl font-bold">{t("list.title")}</h1>
+        <h1 className="text-2xl">{t("list.title")}</h1>
         {data.length === 0 && <p>{t("list.empty")}</p>}
         <ul className="divide-y divide-line border-y border-line">
           {data.map((c) => (
             <li key={c.id}>
               <Link href={`/admin/${c.id}`} className="flex min-h-16 flex-wrap items-center gap-x-4 gap-y-1 py-3 hover:bg-wash">
-                <span className="text-lg font-semibold">{c.name}</span>
+                <span className="text-lg">{c.name}</span>
                 <span className="text-ink-soft" dir="ltr">
                   /{c.slug}
                 </span>

@@ -65,7 +65,7 @@ export default async function CafeteriaAdminPage({ params }: PageProps<"/admin/[
           <Icon name="back" />
           {t("back")}
         </Link>
-        <h1 className="me-auto text-2xl font-bold">{cafeteria.name}</h1>
+        <h1 className="me-auto text-2xl">{cafeteria.name}</h1>
         <Link href={`/${cafeteria.slug}`} target="_blank" className={buttonClasses("secondary")}>
           {tm("customerLink")}
         </Link>
@@ -89,7 +89,7 @@ export default async function CafeteriaAdminPage({ params }: PageProps<"/admin/[
       />
 
       <section className="flex flex-col gap-3">
-        <h2 className="text-xl font-bold">{t("staff.title")}</h2>
+        <h2 className="text-xl">{t("staff.title")}</h2>
         {logins.length === 0 && <Notice tone="look">{t("staff.empty")}</Notice>}
         <div>
           {logins.map((login) => (
@@ -139,7 +139,7 @@ export default async function CafeteriaAdminPage({ params }: PageProps<"/admin/[
       </section>
 
       <section className="flex flex-col gap-3">
-        <h2 className="text-xl font-bold">{tm("cafeteria.settings")}</h2>
+        <h2 className="text-xl">{tm("cafeteria.settings")}</h2>
         <ActionForm action={updateCafeteria} className="flex flex-col gap-4">
           <input type="hidden" name="id" value={cafeteria.id} />
           <CafeteriaFields value={cafeteria} />

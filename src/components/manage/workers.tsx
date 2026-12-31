@@ -16,7 +16,7 @@ export async function Workers({ slug, logins }: { slug: string; logins: Login[] 
 
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="text-xl font-bold">{t("title")}</h2>
+      <h2 className="text-xl">{t("title")}</h2>
       <p>{t("intro")}</p>
       <div>
         {workers.map((worker) => {

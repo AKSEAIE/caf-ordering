@@ -1,6 +1,6 @@
 # Design rules
 
-The look comes from the cafeterias themselves: a dark signboard with bold white
+The look comes from the cafeterias themselves: a dark signboard with large white
 lettering, a saffron panel under it, and a plain price list. Every page follows
 these rules. The colours and sizes live in `src/app/globals.css`; Tailwind's
 default palette, shadows and radii are switched off, so nothing else is available.
@@ -21,8 +21,9 @@ Text contrast is at least 4.5:1 (checked in `src/app/design.test.ts`).
 
 ## Type
 
-Anek for Latin, Malayalam and Devanagari (one family, drawn together) and Noto
-Sans Arabic for Arabic and Urdu. Six sizes only: `sm base lg xl 2xl 3xl`. Scripts with
+IBM Plex Sans for Latin, Arabic, Urdu and Devanagari, and Noto Sans for Malayalam.
+Regular weight only, never bold: importance comes from size, and `ink-soft` for
+what matters less. Six sizes only: `sm base lg xl 2xl 3xl`. Scripts with
 tall letters get more line height automatically. Sentence case everywhere.
 
 ## Layout

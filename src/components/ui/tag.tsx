@@ -10,7 +10,7 @@ const TONES = {
 export function Tag({ tone, children }: { tone: keyof typeof TONES; children: ReactNode }) {
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded px-2 py-0.5 text-sm font-semibold whitespace-nowrap ${TONES[tone]}`}
+      className={`inline-flex items-center gap-1.5 rounded px-2 py-0.5 text-sm whitespace-nowrap ${TONES[tone]}`}
     >
       {children}
     </span>

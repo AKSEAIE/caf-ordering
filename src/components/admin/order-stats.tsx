@@ -17,18 +17,18 @@ export async function OrderStats({ days }: { days: DayCount[] }) {
 
   return (
     <section className="flex flex-col gap-5">
-      <h2 className="text-xl font-bold">{t("title")}</h2>
+      <h2 className="text-xl">{t("title")}</h2>
 
       <div className="flex flex-wrap items-end gap-x-10 gap-y-4">
         <div>
           <p>{t("shareNow", { days: WINDOW_DAYS })}</p>
-          <p className="text-3xl font-bold tabular-nums">{percent(summary.current)}</p>
+          <p className="text-3xl tabular-nums">{percent(summary.current)}</p>
           <p className="text-ink-soft">{t("sharePrevious", { share: percent(summary.previous), days: WINDOW_DAYS })}</p>
         </div>
         <div className="min-w-64 flex-1">
           {summary.verdict ? (
             <>
-              <p className="text-lg font-bold">{t(`verdict.${summary.verdict}.label`)}</p>
+              <p className="text-lg">{t(`verdict.${summary.verdict}.label`)}</p>
               <p>{t(`verdict.${summary.verdict}.body`)}</p>
             </>
           ) : (
@@ -41,12 +41,12 @@ export async function OrderStats({ days }: { days: DayCount[] }) {
         <table className="w-full tabular-nums">
           <thead>
             <tr className="border-b-2 border-ink">
-              <th className="py-1.5 text-start font-semibold">{t("date")}</th>
-              <th className="py-1.5 text-end font-semibold">{t("link")}</th>
-              <th className="py-1.5 text-end font-semibold">{t("phone")}</th>
-              <th className="py-1.5 text-end font-semibold">{t("total")}</th>
-              <th className="py-1.5 text-end font-semibold">{t("share")}</th>
-              <th className="py-1.5 text-end font-semibold">{t("rejected")}</th>
+              <th className="py-1.5 text-start">{t("date")}</th>
+              <th className="py-1.5 text-end">{t("link")}</th>
+              <th className="py-1.5 text-end">{t("phone")}</th>
+              <th className="py-1.5 text-end">{t("total")}</th>
+              <th className="py-1.5 text-end">{t("share")}</th>
+              <th className="py-1.5 text-end">{t("rejected")}</th>
             </tr>
           </thead>
           <tbody>
@@ -60,13 +60,13 @@ export async function OrderStats({ days }: { days: DayCount[] }) {
                 <td className="py-1.5">{i === 0 ? t("today") : dayLabel(d.date)}</td>
                 <td className="py-1.5 text-end">{d.link}</td>
                 <td className="py-1.5 text-end">{d.phone}</td>
-                <td className="py-1.5 text-end font-semibold">{d.link + d.phone}</td>
+                <td className="py-1.5 text-end">{d.link + d.phone}</td>
                 <td className="py-1.5 text-end">{percent(linkShare([d]))}</td>
                 <td className="py-1.5 text-end">{d.rejected || ""}</td>
               </tr>
             ))}
           </tbody>
-          <tfoot className="font-bold">
+          <tfoot>
             <tr className="border-t-2 border-ink">
               <td className="py-1.5">{t("allDays", { days: days.length })}</td>
               <td className="py-1.5 text-end">{all.link}</td>

@@ -1,27 +1,31 @@
 import type { Metadata, Viewport } from "next";
-import { Anek_Devanagari, Anek_Latin, Anek_Malayalam, Noto_Sans_Arabic } from "next/font/google";
+import { IBM_Plex_Sans, IBM_Plex_Sans_Arabic, IBM_Plex_Sans_Devanagari, Noto_Sans_Malayalam } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale, getTranslations } from "next-intl/server";
 import { dirFor } from "@/i18n/locale";
 import "./globals.css";
 
-// Anek covers three of the scripts in one design; it has no Arabic. The browser picks per glyph via unicode-range,
-// so script fonts only download when that script is on screen. No adjusted
-// fallbacks: those are Arial, which would claim the Arabic letters first.
-const latin = Anek_Latin({ subsets: ["latin"], variable: "--font-latin", adjustFontFallback: false });
-const arabic = Noto_Sans_Arabic({
+// One family for three scripts; Plex has no Malayalam, so Noto covers it.
+// Regular weight only: the design has no bold (docs/DESIGN.md). The browser
+// picks per glyph via unicode-range, so a script's font only downloads when
+// that script is on screen. No adjusted fallbacks: those are Arial, which
+// would claim the Arabic letters first.
+const latin = IBM_Plex_Sans({ subsets: ["latin"], weight: "400", variable: "--font-latin", adjustFontFallback: false });
+const arabic = IBM_Plex_Sans_Arabic({
   subsets: ["arabic"],
+  weight: "400",
   variable: "--font-arabic",
   preload: false,
 });
-const devanagari = Anek_Devanagari({
+const devanagari = IBM_Plex_Sans_Devanagari({
   subsets: ["devanagari"],
+  weight: "400",
   variable: "--font-devanagari",
-  adjustFontFallback: false,
   preload: false,
 });
-const malayalam = Anek_Malayalam({
+const malayalam = Noto_Sans_Malayalam({
   subsets: ["malayalam"],
+  weight: "400",
   variable: "--font-malayalam",
   adjustFontFallback: false,
   preload: false,

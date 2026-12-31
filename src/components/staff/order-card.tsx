@@ -20,7 +20,7 @@ function Detail({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="flex flex-wrap items-center justify-between gap-x-4 py-2">
       <dt className="text-ink-soft">{label}:</dt>
-      <dd className="font-semibold">{children}</dd>
+      <dd>{children}</dd>
     </div>
   );
 }
@@ -58,8 +58,8 @@ export function OrderCard({
   return (
     <article className={`overflow-hidden rounded border-2 bg-white ${alerting ? "border-alert" : "border-line-strong"}`}>
       <header className={`flex items-center gap-3 px-3 py-1 ${alerting ? "bg-alert text-white" : "bg-wash"}`}>
-        <span className="text-2xl font-bold tabular-nums">{t("number", { number: order.short_number })}</span>
-        <span className="flex items-center gap-1.5 font-semibold">
+        <span className="text-2xl tabular-nums">{t("number", { number: order.short_number })}</span>
+        <span className="flex items-center gap-1.5">
           {order.source === "phone" && <Icon name="phone" />}
           {t(`from.${order.source}`)}
         </span>
@@ -73,7 +73,7 @@ export function OrderCard({
           <div className="pb-2">
             <dt className="text-ink-soft">{t("items")}:</dt>
             {order.order_items.map((item, i) => (
-              <dd key={i} className="text-lg font-semibold">
+              <dd key={i} className="text-lg">
                 <span className="tabular-nums">{item.qty}×</span> {localized(item.name, locale)}
               </dd>
             ))}
@@ -100,7 +100,7 @@ export function OrderCard({
             )}
           </Detail>
           <Detail label={t("total")}>
-            <span className="text-lg font-bold tabular-nums">{formatAed(order.total_aed, locale)}</span>
+            <span className="text-lg tabular-nums">{formatAed(order.total_aed, locale)}</span>
           </Detail>
         </dl>
         <a href={mapsUrl(order)} target="_blank" rel="noreferrer" className={buttonClasses("secondary")}>

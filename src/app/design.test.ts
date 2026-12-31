@@ -52,6 +52,7 @@ describe("pages stay within the design", () => {
     ["shadows and gradients", /\bshadow-(?:sm|md|lg|xl)\b|\bbg-(?:linear|gradient)-/],
     ["other corner sizes", /\brounded-(?:xs|sm|md|lg|xl|2xl|3xl)\b/],
     ["other text sizes", /\btext-(?:xs|[4-9]xl)\b/],
+    ["bold text", /\bfont-(?:medium|semibold|bold|extrabold|black)\b/],
     ["emoji or symbol icons", /[\p{Extended_Pictographic}←→↗↻▦✓✕]/u],
   ];
   it.each(banned)("no %s", (_, pattern) => {

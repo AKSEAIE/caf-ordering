@@ -23,7 +23,7 @@ export function Fold({
     <details open={initiallyOpen} className="group border-b border-line first:border-t">
       <summary className="flex min-h-14 list-none flex-wrap items-center gap-x-4 gap-y-1 py-2 hover:bg-wash [&::-webkit-details-marker]:hidden">
         {icon && <Icon name={icon} />}
-        <span className="me-auto text-lg font-semibold">{title}</span>
+        <span className="me-auto text-lg">{title}</span>
         {aside}
         <Icon name="next" className="size-5 group-open:rotate-90 rtl:group-open:rotate-90" />
       </summary>

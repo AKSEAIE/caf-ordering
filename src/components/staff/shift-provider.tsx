@@ -50,13 +50,13 @@ export function ShiftProvider({
     <ShiftContext value={{ cafeteria, orders, setStatus }}>
       <div className="flex min-h-dvh flex-col">
         {!online && (
-          <p role="status" className="bg-awning px-4 py-2 font-semibold print:hidden">
+          <p role="status" className="bg-awning px-4 py-2 print:hidden">
             {t("board.offline")}
           </p>
         )}
         {alert && (
           <div role="alert" className="flex flex-wrap items-center gap-x-4 bg-alert px-4 py-3 text-white print:hidden">
-            <span className="text-xl font-bold">
+            <span className="text-xl">
               <Icon name="bell" className="me-2 inline size-7 align-middle" />
               {t("board.alert", {
                 number: alert.newest.short_number,
@@ -73,7 +73,7 @@ export function ShiftProvider({
         {!started && (
           <div className="fixed inset-0 z-[1000] flex items-center justify-center bg-ink/80 p-4">
             <div className="flex w-full max-w-sm flex-col gap-3 rounded bg-white p-6">
-              <h2 className="text-2xl font-bold">{t("shift.title")}</h2>
+              <h2 className="text-2xl">{t("shift.title")}</h2>
               <p className="text-lg">{t("shift.body")}</p>
               <Button
                 size="lg"

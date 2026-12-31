@@ -36,7 +36,7 @@ export async function MenuEditor({
 
   return (
     <section className="flex flex-col gap-3">
-      <h2 className="text-xl font-bold">{t("menu.title")}</h2>
+      <h2 className="text-xl">{t("menu.title")}</h2>
       {items.length === 0 && <p>{t("menu.empty")}</p>}
       <datalist id={CATEGORY_LIST_ID}>
         {categories.map((c) => (
@@ -56,7 +56,7 @@ export async function MenuEditor({
                   <span className="text-ink-soft max-sm:hidden">
                     {localized(item.category as LocalizedText, locale)}
                   </span>
-                  <span className="min-w-20 text-end font-semibold tabular-nums">
+                  <span className="min-w-20 text-end tabular-nums">
                     {formatAed(item.price_aed, locale)}
                   </span>
                 </>
